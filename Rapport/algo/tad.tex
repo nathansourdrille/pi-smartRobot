@@ -1,6 +1,29 @@
 \section{TAD}
 
-\Nous allons représenter le labyrinthe sous forme de dictionnaire.
+Nous allons représenter le labyrinthe sous forme de dictionnaire.#à faire sur main
 \Nouvelle ligne
 
+\newcommand{\Labyrinthe}{\textbf{Labyrinthe}}
+
+\begin{tad}
+    \tadNom{\Labyrinthe}
+    \tadDependances{\naturelnonnul, Direction, Ensemble}
+    \begin{tadOperations}{}
+        \tadOperation{labyrinthe}{\tadParams{\naturelnonnul}}{Labyrinthe}
+        \tadOperation{caseDEntree}{\tadParams{Labyrinthe}{\naturelnonnul}}
+        \tadOperation{estCaseDeSortie}{Labyrinthe,\naturelnonnul}{\booleen}
+        \tadOperation{directionsPossible}{Labyrinthe,\naturelnonnul}{Liste<Direction>}
+        \tadOperationAvecPreconditions{caseDestination}{Labyrinthe,\naturelnonnul,Direction}{\naturelnonnul}
+    \end{tadOperations}
+    \begin{tadSemantiques}{}
+        \tadSemantique{labyrinthe}{Créer un labyrinthe de taille n².}
+        \tadSemantique{caseDEntree}{Renvoie la case d'entrée.}
+        \tadSemantique{estCaseDeSortie}{Renvoi c'est bien la case de sortie du labyrinthe.}
+        \tadSemantique{directionsPossible}{Renvoi les direction possible depuis une case.}
+        \tadSemantique{caseDestination}{renvoie la case arrivé après l'emprunt de la direction depuis la case précédente.}
+    \end{tadSemantiques}
+    \begin{tadPreconditions}{}
+        \tadPrecondition{caseDestination(l,c,d)}{estPresent(directionsPossible(l,c),d)}
+    \end{tadPreconditions}
+\end{tad}
 

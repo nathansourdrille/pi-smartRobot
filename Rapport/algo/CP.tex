@@ -44,5 +44,49 @@
             {Laby : \Labyrinthe, caseActuelle : \NaturelNonNul , directionEnvisagee : \direction}
             {\NaturelNonNul}
     \end{algorithme}
-
+    \begin{algorithme}
+        \signaturefonction
+            {analyseFichier}
+            {Fichier : \txt}
+            {\NaturelNonNul, \NaturelNonNul, \NaturelNonNul, \liste<Chaine de Caractère>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {labyrinthe}
+            {longueur : \NaturelNonNul,caseDeDepart : \NaturelNonNul,caseDeFin \NaturelNonNul}
+            {\Labyrinthe}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {EstCaseAccessible}
+            {caseDeDepart : \NaturelNonNul, caseDArrivee : \NaturelNonNul, Laby : \Labyrinthe}
+            {\Labyrinthe}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {creerLabyrinthe}
+            {caseDeDepart : \NaturelNonNul,caseDArrivee : \NaturelNonNul,longueur: \NaturelNonNul, listeChaine : \liste<Chaine de Caractère>}
+            {\Labyrinthe}
+    \end{algorithme}
+    \begin{algorithme}
+        \signatureprocedure
+            {creerPassage}
+            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{listeChaine : \liste<Chaine de Caractère>}}
+    \end{algorithme}
+    \begin{algorithme}
+        \signatureprocedure
+            {casserMur}
+            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{case1 : \NaturelNonNul , case2 : \NaturelNonNul}}
+    \end{algorithme}
+    \begin{algorithme}
+        \signatureprocedure
+            {enfiler}
+            {\paramEntreeSortie{file : \File}, \paramEntree{case : \NaturelNonNul}}
+    \end{algorithme}
+    \begin{algorithme}
+        \signatureprocedure
+            {dénfiler}
+            {\paramEntreeSortie{file : \File}, \paramEntree{case : \NaturelNonNul}}
+    \end{algorithme}
+    
 \end(cp)

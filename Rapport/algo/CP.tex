@@ -1,0 +1,48 @@
+\section{CP}
+
+
+\begin{cp}
+    \begin{algorithme}
+        \signaturefonction
+            {caseDeSortie}
+            {Laby : \Labyrinthe}
+            {\NaturelNonNul}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {caseDEntree}
+            {Laby : \Labyrinthe}
+            {\NaturelNonNul}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {directionsPossible}
+            {Laby : \Labyrinthe , case : \NaturelNonNul}
+            {\Direction}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {Resolution}
+            {Laby : \Labyrinthe}
+            {\liste <ordres>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {ConversionDirectionEnOrdre}
+            {ListeDesDirections : \liste <direction>}
+            {\liste <ordres>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {TrouverChemin}
+            {Laby : \Labyrinthe}
+            {\liste <direction>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {caseDestination}
+            {Laby : \Labyrinthe, caseActuelle : \NaturelNonNul , directionEnvisagee : \direction}
+            {\NaturelNonNul}
+    \end{algorithme}
+
+\end(cp)

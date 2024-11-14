@@ -10,5 +10,4 @@ fi
 
 find . -name "*.aux" -type f -delete
 find . -name "*.toc" -type f -delete
-find . -name "*.fls" -type f -delete
 rm *.log

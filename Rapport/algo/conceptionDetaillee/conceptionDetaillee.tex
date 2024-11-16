@@ -1,7 +1,7 @@
 \chapter{Conception détaillée}
 
 \input{conceptionDetaillee/analyseFichier.tex}
-
+\input{conceptionDetaillee/CreerPassage.tex}
 
 \begin{algorithme}
     \fonction{analyseFichier}{fichier : fichier.txt}{\nnn,\nnn,\nnn,Liste<ChaineDeCaracteres>}{}
@@ -16,6 +16,28 @@
            \retourner{taille, entree, sortie, passages}
         }
 \end{algorithme}
+
+
+
+\begin{algorithme}
+    \procedure{creerPassage}
+        {\paramEntreeSortie{Laby : \Labyrinthe} , \paramEntree{case1 : \nnn , case2 : \nnn}}
+        {}
+        {}
+        {
+           \sialors{EstCaseAccessible(Laby , case1 , case2)}
+                {casserMur(Laby,case1,case2)}
+
+
+        }
+
+\end{algorithme}
+
+
+
+
+
+
 
 
 \begin{cd}

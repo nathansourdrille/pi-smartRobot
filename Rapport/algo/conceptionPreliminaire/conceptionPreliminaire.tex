@@ -6,87 +6,87 @@
         \signaturefonction
             {caseDeSortie}
             {Laby : \Labyrinthe}
-            {\NaturelNonNul}
+            {\nnn}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {caseDEntree}
             {Laby : \Labyrinthe}
-            {\NaturelNonNul}
+            {\nnn}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {directionsPossible}
-            {Laby : \Labyrinthe , case : \NaturelNonNul}
-            {\Direction}
+            {Laby : \Labyrinthe , case : \nnn}
+            {Direction}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {Resolution}
             {Laby : \Labyrinthe}
-            {\liste <ordres>}
+            {liste <ordres>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {ConversionDirectionEnOrdre}
-            {ListeDesDirections : \liste <direction>}
-            {\liste <ordres>}
+            {ListeDesDirections : liste <direction>}
+            {liste <ordres>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {TrouverChemin}
             {Laby : \Labyrinthe}
-            {\liste <direction>}
+            {liste <direction>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {caseDestination}
-            {Laby : \Labyrinthe, caseActuelle : \NaturelNonNul , directionEnvisagee : \direction}
-            {\NaturelNonNul}
+            {Laby : \Labyrinthe, caseActuelle : \nnn , directionEnvisagee : direction}
+            {\nnn}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {analyseFichier}
-            {Fichier : \txt}
-            {\NaturelNonNul, \NaturelNonNul, \NaturelNonNul, \liste<Chaine de Caractère>}
+            {Fichier : txt}
+            {\nnn, \nnn, \nnn, liste<Chaine de Caractère>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {labyrinthe}
-            {longueur : \NaturelNonNul,caseDeDepart : \NaturelNonNul,caseDeFin \NaturelNonNul}
+            {\Labyrinthe}
+            {longueur : \nnn,caseDeDepart : \nnn,caseDeFin \nnn}
             {\Labyrinthe}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
             {EstCaseAccessible}
-            {caseDeDepart : \NaturelNonNul, caseDArrivee : \NaturelNonNul, Laby : \Labyrinthe}
+            {caseDeDepart : \nnn, caseDArrivee : \nnn, Laby : \Labyrinthe}
             {\Labyrinthe}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {creerLabyrinthe}
-            {caseDeDepart : \NaturelNonNul,caseDArrivee : \NaturelNonNul,longueur: \NaturelNonNul, listeChaine : \liste<Chaine de Caractère>}
+            {creer\Labyrinthe}
+            {caseDeDepart : \nnn,caseDArrivee : \nnn,longueur: \nnn, listeChaine : liste<\cdc>}
             {\Labyrinthe}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
             {creerPassage}
-            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{listeChaine : \liste<Chaine de Caractère>}}
+            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{listeChaine : liste<\cdc>}}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
             {casserMur}
-            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{case1 : \NaturelNonNul , case2 : \NaturelNonNul}}
+            {\paramEntreeSortie{Laby : \Labyrinthe}, \paramEntree{case1 : \nnn , case2 : \nnn}}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
             {enfiler}
-            {\paramEntreeSortie{file : \File}, \paramEntree{case : \NaturelNonNul}}
+            {\paramEntreeSortie{file : File}, \paramEntree{case : \nnn}}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
             {dénfiler}
-            {\paramEntreeSortie{file : \File}, \paramEntree{case : \NaturelNonNul}}
+            {\paramEntreeSortie{file : File}, \paramEntree{case : \nnn}}
     \end{algorithme}
     
 \end(cp)

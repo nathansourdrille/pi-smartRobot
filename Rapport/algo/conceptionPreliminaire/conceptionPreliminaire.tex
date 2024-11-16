@@ -28,8 +28,8 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {ConversionDirectionEnOrdre}
-            {ListeDesDirections : liste <direction>}
+            {ConversionNoeudEnOrdre}
+            {pile : Pile<noeud>}
             {liste <ordres>}
     \end{algorithme}
     \begin{algorithme}
@@ -52,7 +52,7 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {\Labyrinthe}
+            {Labyrinthe}
             {longueur : \nnn,caseDeDepart : \nnn,caseDeFin \nnn}
             {\Labyrinthe}
     \end{algorithme}
@@ -64,9 +64,45 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {creer\Labyrinthe}
+            {creerLabyrinthe}
             {caseDeDepart : \nnn,caseDArrivee : \nnn,longueur: \nnn, listeChaine : liste<\cdc>}
             {\Labyrinthe}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {estVide}
+            {pile : Pile<noeud>}
+            {\booleen}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {copiePile}
+            {pile : Pile<noeud>}
+            {pile : Pile<noeud>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {Pile}
+            {}
+            {pile : Pile<noeud>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {CasesEstPresenteDansLaPile}
+            {pileCase : Pile<noeud> , pile : Pile<noeud>}
+            {\booleen}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {ComparaisonChemins}
+            {lesPiles : Ensemble<Pile<noeud>>}
+            {Pile<noeud>}
+    \end{algorithme}
+    \begin{algorithme}
+        \signaturefonction
+            {Longueur}
+            {pile : <Pile<noeud>}
+            {\nnn}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure

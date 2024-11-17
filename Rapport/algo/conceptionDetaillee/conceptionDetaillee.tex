@@ -56,6 +56,91 @@
 
 \end{algorithme}
 
+\begin{algorithme}
+    \fonction{ComparaisonChemins}
+    {pile : Pile<noeud>}
+    {\nnn}
+    {longueurDeLaPile : \naturel}
+    {}
+    {   
+        \affecter{longueurDeLaPile}{0} 
+        \tantque{non estVide(pile)}
+            {
+                \affecter{longeurDeLaPile}{longeurDeLaPile + 1}
+                \instruction{dépiler(pile)}
+            }
+        \retourner{longeurDeLaPile}
+    }         
+\end{algorithme}
+
+\begin{algorithme}
+    \fonction{CopiePile}
+    {pile : Pile<noeud>}
+    {Pile<noeud>}
+    {}
+    {}
+    {   
+        \affecter{pileCopie}{Pile()} 
+        \tantque{non estVide(pile)}
+            {
+                \instruction{empiler(pileCopie , obtenirElement(pile))}
+                \instruction{déplier(pile)}
+            }
+        \retourner{pileCopie}
+    }         
+\end{algorithme}
+
+\begin{algorithme}
+    \fonction{CasesEstPresenteDansPile}
+    {pileCase : Pile<noeud> , pile : Pile<noeud>}
+    {\booleen}
+    {}
+    {estPresent : \booleen , pileCaseTemp,pileTemp : Pile<noeud>}
+    {   
+        \affecter{estPresent}{Faux}
+        \tantque{non estVide(pile) ou estPresent = Vrai}
+            {
+                \sialorssinon{obtenirElement(pile) = obtenirElement(pileCase)}
+                    {   
+                        \affecter{pileCaseTemp}{CopiePile(pileCase)}
+                        \affecter{pileTemp}{CopiePile(pile)}
+                        \tantque{non estVide(pileCaseTemp) et obtenirElement(pileTemp) = obtenirElement(pileCaseTemp)}
+                            {
+                                \instruction{dépiler(pile)}
+                                \instruction{dépiler(pileCase)}
+
+                            }
+                        \sialors{estVide(pileCaseTemp)}
+                            {
+                                \affecter{estPresent}{Vrai}
+                            }                     
+                    }
+                    {
+                        \instruction{dépiler(pile)}
+                    }
+            }
+        \retourner{estPresent}
+    }         
+\end{algorithme}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,0 +1,16 @@
+\begin{algorithme}
+    \fonction{ComparaisonChemins}
+    {pile : Pile<noeud>}
+    {\nnn}
+    {longueurDeLaPile : \naturel}
+    {}
+    {   
+        \affecter{longueurDeLaPile}{0} 
+        \tantque{non estVide(pile)}
+            {
+                \affecter{longeurDeLaPile}{longeurDeLaPile + 1}
+                \instruction{dépiler(pile)}
+            }
+        \retourner{longeurDeLaPile}
+    }         
+\end{algorithme}

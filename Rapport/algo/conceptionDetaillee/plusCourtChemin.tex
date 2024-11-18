@@ -1,0 +1,34 @@
+\begin{algorithme}
+    \fonction{trouverPlusCourtChemin}{labyrinthe : Labyrinthe}{Pile<noeud>}{}
+        {cheminCourant : Pile<noeud>, premierNoeud : Noeud, cheminsPossibles : Ensemble<Pile<Noeud>>, cheminLeplusCourt : Pile<Neoud>}
+        {
+           \affecter{cheminCourant}{pile()}
+           \affecter{premierNoeud}{noeud(caseEntree(labyrinthe),casesAccessibles(labyrinthe,caseEntree(labyrinthe)))}
+           \affecter{cheminCourant}{empiler(cheminCourant,premierNoeud)}
+           \affecter{cheminsPossibles}{ensemble}
+           \ {trouverPlusCourtCheminR(labyrinthe,cheminCourant,cheminsPossibles)}
+           \affecter{cheminLePlusCourt}{comparaisonChemins(cheminsPossibles)}
+           \retourner{cheminLePlusCourt}
+        }
+        
+    \procedure{trouverPlusCourtCheminR}{\paramEntree {labyrinthe : Labyrinthe}, \paramEntreeSortie {cheminCourant : Pile<Noeud>, cheminsPossibles : Ensemble<Pile<noeud>>}}{uneCase : NNN, nouveauNoeud : Noeud}{}
+        {
+           \si {non(estVide(cheminCourant)}{
+           		\si {case(obtenirElement(cheminCourant)) = caseSortie(labyrinthe)}{
+           			\ ajouter(cheminsPossibles, cheminCourant)
+           		}
+           		\sinon {
+           			\Pour {uneCase dans voisins(obtenirElement(cheminCourant))}{
+           				\si {non(estPresent(cheminCourant, uneCase))} {
+           					\affecter {nouveauNoeud}{uneCase, casesAccessibles(uneCase)}
+           					\ empiler(cheminCourant,nouveauNoeud)
+           					\ trouverPlusCourtCheminR(labyrinthe,cheminCourant,cheminsPossibles)
+           				}
+           			}
+           			\ depiler(cheminCourant)
+           		}
+           	}
+        }
+           
+       
+\end{algorithme}

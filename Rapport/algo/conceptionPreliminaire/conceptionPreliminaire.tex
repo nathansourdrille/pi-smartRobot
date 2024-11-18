@@ -22,19 +22,19 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {Resolution}
+            {resolution}
             {Laby : \Labyrinthe}
             {liste <ordres>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {ConversionNoeudEnOrdre}
+            {conversionNoeudEnOrdre}
             {pile : Pile<noeud>}
             {liste <ordres>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {TrouverChemin}
+            {trouverChemin}
             {Laby : \Labyrinthe}
             {liste <direction>}
     \end{algorithme}
@@ -52,13 +52,13 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {Labyrinthe}
+            {labyrinthe}
             {longueur : \nnn,caseDeDepart : \nnn,caseDeFin \nnn}
             {\Labyrinthe}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {EstCaseAccessible}
+            {estCaseAccessible}
             {caseDeDepart : \nnn, caseDArrivee : \nnn, Laby : \Labyrinthe}
             {\Labyrinthe}
     \end{algorithme}
@@ -82,25 +82,25 @@
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {Pile}
+            {pile}
             {}
             {Pile<noeud>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {CasesEstPresenteDansLaPile}
+            {caseEstPresenteDansLaPile}
             {pileCase : Pile<noeud> , pile : Pile<noeud>}
             {\booleen}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {ComparaisonChemins}
+            {comparaisonChemins}
             {lesPiles : Ensemble<Pile<noeud>>}
             {Pile<noeud>}
     \end{algorithme}
     \begin{algorithme}
         \signaturefonction
-            {Longueur}
+            {longueur}
             {pile : <Pile<noeud>>}
             {\nnn}
     \end{algorithme}
@@ -116,13 +116,23 @@
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
-            {enfiler}
-            {\paramEntreeSortie{file : File}, \paramEntree{case : \nnn}}
+            {empiler}
+            {\paramEntreeSortie{pile : Pile}, \paramEntree{case : \nnn}}
     \end{algorithme}
     \begin{algorithme}
         \signatureprocedure
-            {dénfiler}
-            {\paramEntreeSortie{file : File}, \paramEntree{case : \nnn}}
+            {depiler}
+            {\paramEntreeSortie{pile : Pile}, \paramEntree{case : \nnn}}
     \end{algorithme}
-    
+    \begin{algorithme}
+        \signaturefonction
+            {casesAccessibles}
+            {uneCase : \nnn}
+            {lesVoisins : Liste<\nnn>}
+    \end{algorithme}
+    \begin{algorithme}
+       \signatureprocedure
+            {trouverPlusCourtCheminR}
+            {\paramEntree {labyrinthe : Labyrinthe}, \paramEntreeSortie {cheminCourant : Pile<Noeud>, cheminsPossibles : Ensemble<Pile<noeud>>}}
+    \end{algorithme}
 \end(cp)

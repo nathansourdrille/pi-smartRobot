@@ -1,0 +1,80 @@
+\begin{algorithm}
+\procedure{choixOrdre}{E/S ordres : Liste<Ordre>, E l : Labyrinthe, E directionCasePrecedente : Direction, E directionCaseActuelle : Direction, E caseActuelle : NNN}
+    {
+        o : Ordre,
+        directionsPossibles : Ensemble<Direction>,
+        d : Direction,
+        estIntersection : Booléen
+    }
+    {
+        \si{directionCasePrecedente = directionCaseActuelle}{
+            \affecter{directionsPossibles}{labyrinthe.obtenirDirectionsPossibles(l, caseActuelle)}
+            \affecter{estIntersection}{Vrai}
+            \pour{d \text{ dans } directionsPossibles}{
+                \cas{directionCaseActuelle}{
+                    \case{H}{
+                        \si{non(d = H \ou d = B)}{
+                            \affecter{estIntersection}{Faux}
+                        }
+                    }
+                    \case{B}{
+                        \si{non(d = H \ou d = B)}{
+                            \affecter{estIntersection}{Faux}
+                        }
+                    }
+                    \case{G}{
+                        \si{non(d = G \ou d = D)}{
+                            \affecter{estIntersection}{Faux}
+                        }
+                    }
+                    \case{D}{
+                        \si{non(d = G \ou d = D)}{
+                            \affecter{estIntersection}{Faux}
+                        }
+                    }
+                }
+            }
+            \si{non estIntersection}{
+                \affecter{listeChainee.ajouter(ordres, AV)}
+            }
+        }
+        \sinon{
+            \cas{directionCasePrecedente}{
+                \case{H}{
+                    \si{directionCaseActuelle = G}{
+                        \affecter{o}{TG}
+                    }
+                    \sinon{
+                        \affecter{o}{TD}
+                    }
+                }
+                \case{B}{
+                    \si{directionCaseActuelle = D}{
+                        \affecter{o}{TG}
+                    }
+                    \sinon{
+                        \affecter{o}{TD}
+                    }
+                }
+                \case{G}{
+                    \si{directionCaseActuelle = B}{
+                        \affecter{o}{TG}
+                    }
+                    \sinon{
+                        \affecter{o}{TD}
+                    }
+                }
+                \case{D}{
+                    \si{directionCaseActuelle = H}{
+                        \affecter{o}{TG}
+                    }
+                    \sinon{
+                        \affecter{o}{TD}
+                    }
+                }
+            }
+            \affecter{listeChainee.ajouter(ordres, o)}
+            \affecter{listeChainee.ajouter(ordres, AV)}
+        }
+    }
+\end{algorithm}

@@ -1,0 +1,40 @@
+\begin{algorithm}
+\fonction{conversionNoeudsEnDirections}{p : Pile<Noeud>}{Liste<caseEtDirection>}
+    {
+        casesDirections : Liste<caseEtDirection>,
+        caseActuelle, casePrecedente : NNN,
+        cd : caseEtDirection
+    }
+    {
+        \affecter{caseActuelle}{noeud.obtenirCase(pile.obtenirElement(p))}
+        \affecter{pile}{depiler(p)}
+        \affecter{casesDirections}{listeChainee.listeVide()}
+        \tantque{non(pile.estVide(p))}{
+            \affecter{casePrecedente}{noeud.obtenirCase(pile.ObtenirElement(p))}
+            \affecter{caseEtDirection.fixerCase(cd, casePrecedente)}
+            \si{casePrecedente < caseActuelle}{
+                \si{casePrecedente + 1 = caseActuelle}{
+                    \affecter{caseEtDirection.fixerDirection(cd, D)}
+                    \affecter{listeChainee.ajouter(casesDirections, cd)}
+                }
+                \sinon{
+                    \affecter{caseEtDirection.fixerDirection(cd, B)}
+                    \affecter{listeChainee.ajouter(casesDirections, cd)}
+                }
+            }
+            \sinon{
+                \si{casePrecedente - 1 = caseActuelle}{
+                    \affecter{caseEtDirection.fixerDirection(cd, G)}
+                    \affecter{listeChainee.ajouter(casesDirections, cd)}
+                }
+                \sinon{
+                    \affecter{caseEtDirection.fixerDirection(cd, H)}
+                    \affecter{listeChainee.ajouter(casesDirections, cd)}
+                }
+            }
+            \affecter{pile}{depiler(p)}
+            \affecter{caseActuelle}{casePrecedente}
+        }
+        \retourner{casesDirections}
+    }
+\end{algorithm}

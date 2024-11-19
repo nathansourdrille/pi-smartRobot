@@ -25,16 +25,16 @@
            nouveauNoeud : Noeud
         }
         {
-           \si{non(estVide(cheminCourant))}{
-              \si{case(obtenirElement(cheminCourant)) = caseSortie(labyrinthe)}{
+           \sialors{non(estVide(cheminCourant))}{
+              \sialorssinon{case(obtenirElement(cheminCourant)) = caseSortie(labyrinthe)}{
                  ajouter(cheminsPossibles, cheminCourant)
               }
-              \sinon{
+              {
                  \pourChaque{uneCase}{voisins(obtenirElement(cheminCourant))}{
-                    \si{non(estPresent(cheminCourant, uneCase))}{
+                    \sialors{non(estPresent(cheminCourant, uneCase))}{
                        \affecter{nouveauNoeud}{noeud(uneCase, casesAccessibles(uneCase))}
                        \affecter{cheminCourant}{empiler(cheminCourant, nouveauNoeud)}
-                       \trouverPlusCourtCheminR{labyrinthe, cheminCourant, cheminsPossibles}
+                       trouverPlusCourtCheminR(labyrinthe, cheminCourant, cheminsPossibles)
                     }
                  }
                  \affecter{cheminCourant}{depiler(cheminCourant)}

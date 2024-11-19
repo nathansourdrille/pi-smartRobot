@@ -1,6 +1,7 @@
-enum direction {Droite,Gauche,Haut,Bas};
+enum Direction {Droite,Gauche,Haut,Bas};
 
 Typedef struct Labyrinthe{
     int case;
-    direction directions;
+    int 
+    Direction directions;
 }Labyrinthe;

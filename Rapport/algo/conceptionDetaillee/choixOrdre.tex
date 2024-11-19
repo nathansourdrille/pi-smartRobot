@@ -7,41 +7,41 @@
         estIntersection : Booléen
     }
     {
-        \si{directionCasePrecedente = directionCaseActuelle}{
+        \sialors{directionCasePrecedente = directionCaseActuelle}{
             \affecter{directionsPossibles}{labyrinthe.obtenirDirectionsPossibles(l, caseActuelle)}
             \affecter{estIntersection}{Vrai}
             \pour{d \text{ dans } directionsPossibles}{
                 \cas{directionCaseActuelle}{
                     \case{H}{
-                        \si{non(d = H \ou d = B)}{
+                        \sialors{non(d = H \ou d = B)}{
                             \affecter{estIntersection}{Faux}
                         }
                     }
                     \case{B}{
-                        \si{non(d = H \ou d = B)}{
+                        \sialors{non(d = H \ou d = B)}{
                             \affecter{estIntersection}{Faux}
                         }
                     }
                     \case{G}{
-                        \si{non(d = G \ou d = D)}{
+                        \sialors{non(d = G \ou d = D)}{
                             \affecter{estIntersection}{Faux}
                         }
                     }
                     \case{D}{
-                        \si{non(d = G \ou d = D)}{
+                        \sialors{non(d = G \ou d = D)}{
                             \affecter{estIntersection}{Faux}
                         }
                     }
                 }
             }
-            \si{non estIntersection}{
+            \sialors{non estIntersection}{
                 \affecter{listeChainee.ajouter(ordres, AV)}
             }
         }
         \sinon{
             \cas{directionCasePrecedente}{
                 \case{H}{
-                    \si{directionCaseActuelle = G}{
+                    \sialors{directionCaseActuelle = G}{
                         \affecter{o}{TG}
                     }
                     \sinon{
@@ -49,7 +49,7 @@
                     }
                 }
                 \case{B}{
-                    \si{directionCaseActuelle = D}{
+                    \sialors{directionCaseActuelle = D}{
                         \affecter{o}{TG}
                     }
                     \sinon{
@@ -57,7 +57,7 @@
                     }
                 }
                 \case{G}{
-                    \si{directionCaseActuelle = B}{
+                    \sialors{directionCaseActuelle = B}{
                         \affecter{o}{TG}
                     }
                     \sinon{
@@ -65,7 +65,7 @@
                     }
                 }
                 \case{D}{
-                    \si{directionCaseActuelle = H}{
+                    \sialors{directionCaseActuelle = H}{
                         \affecter{o}{TG}
                     }
                     \sinon{

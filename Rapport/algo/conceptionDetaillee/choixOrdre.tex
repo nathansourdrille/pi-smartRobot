@@ -1,80 +1,91 @@
 \begin{algorithm}
-\procedure{choixOrdre}{E/S ordres : Liste<Ordre>, E l : Labyrinthe, E directionCasePrecedente : Direction, E directionCaseActuelle : Direction, E caseActuelle : NNN}
-    {
-        o : Ordre,
-        directionsPossibles : Ensemble<Direction>,
-        d : Direction,
-        estIntersection : Booléen
-    }
-    {
-        \sialors{directionCasePrecedente = directionCaseActuelle}{
-            \affecter{directionsPossibles}{labyrinthe.obtenirDirectionsPossibles(l, caseActuelle)}
-            \affecter{estIntersection}{Vrai}
-            \pour{d \text{ dans } directionsPossibles}{
-                \cas{directionCaseActuelle}{
-                    \case{H}{
-                        \sialors{non(d = H \ou d = B)}{
-                            \affecter{estIntersection}{Faux}
-                        }
-                    }
-                    \case{B}{
-                        \sialors{non(d = H \ou d = B)}{
-                            \affecter{estIntersection}{Faux}
-                        }
-                    }
-                    \case{G}{
-                        \sialors{non(d = G \ou d = D)}{
-                            \affecter{estIntersection}{Faux}
-                        }
-                    }
-                    \case{D}{
-                        \sialors{non(d = G \ou d = D)}{
-                            \affecter{estIntersection}{Faux}
-                        }
-                    }
+    \procedure{choixOrdre}
+        {\paramEntreeSortie{ordres : Liste<Ordre>} \paramEntree{ l : \Labyrinthe, directionCasePrecedente : Direction, directionCaseActuelle : Direction, caseActuelle : \nnn}}
+        {o : Ordre, directionsPossibles : Ensemble<Direction>, d : Direction, estIntersection : \booleen}
+        {
+            \sialorssinon{directionCasePrecedente = directionCaseActuelle}
+            {
+                \affecter{directionsPossibles}{labyrinthe.obtenirDirectionsPossibles(l, caseActuelle)}
+                \affecter{estIntersection}{Vrai}
+                \pour{d}{}{}{directionsPossibles}
+                {
+                        \sialors{directionCaseActuelle = H}
+                            {
+                                \sialors{non(d = H ou d = B)}
+                                    {
+                                        \affecter{estIntersection}{Faux}
+                                    }
+                            }
+                        \sialors{directionCaseActuelle = B}
+                            {
+                                \sialors{non(d = H ou d = B)}
+                                    {
+                                        \affecter{estIntersection}{Faux}
+                                    }
+                            }
+                        \sialors{directionCaseActuelle = G}
+                            {
+                                \sialors{non(d = G ou d = D)}
+                                    {
+                                        \affecter{estIntersection}{Faux}
+                                    }
+                            }
+                            \sialors{directionCaseActuelle = D}
+                            {
+                                \sialors{non(d = G ou d = D)}
+                                    {
+                                        \affecter{estIntersection}{Faux}
+                                    }
+                            }
                 }
+                
+                \sialors{non estIntersection}
+                    {
+                        \instruction{listeChainee.ajouter(ordres, AV)}
+                    }
             }
-            \sialors{non estIntersection}{
-                \affecter{listeChainee.ajouter(ordres, AV)}
+            {
+                \sialors{directionCasePrecedente}
+                    {
+                        \sialors{directionCasePrecedente = H}{
+                            \sialorssinon{directionCaseActuelle = G}
+                                {
+                                    \affecter{o}{TG}
+                                }
+                                {
+                                    \affecter{o}{TD}
+                                }
+                        }
+                        \sialors{directionCasePrecedente = B}{
+                            \sialorssinon{directionCaseActuelle = D}
+                                {
+                                    \affecter{o}{TG}
+                                }
+                                {
+                                    \affecter{o}{TD}
+                                }
+                        }
+                        \sialors{directionCasePrecedente = G}{
+                            \sialorssinon{directionCaseActuelle = B}
+                                {
+                                    \affecter{o}{TG}
+                                }
+                                {
+                                    \affecter{o}{TD}
+                                }
+                        }
+                        \sialors{directionCasePrecedente = D}{
+                            \sialorssinon{directionCaseActuelle = H}
+                                {
+                                    \affecter{o}{TG}
+                                }
+                                {
+                                    \affecter{o}{TD}
+                                }
+                        }
+                    }
+                \instruction{listeChainee.ajouter(ordres, o)}
+                \instruction{listeChainee.ajouter(ordres, AV)}
             }
         }
-        \sinon{
-            \cas{directionCasePrecedente}{
-                \case{H}{
-                    \sialors{directionCaseActuelle = G}{
-                        \affecter{o}{TG}
-                    }
-                    \sinon{
-                        \affecter{o}{TD}
-                    }
-                }
-                \case{B}{
-                    \sialors{directionCaseActuelle = D}{
-                        \affecter{o}{TG}
-                    }
-                    \sinon{
-                        \affecter{o}{TD}
-                    }
-                }
-                \case{G}{
-                    \sialors{directionCaseActuelle = B}{
-                        \affecter{o}{TG}
-                    }
-                    \sinon{
-                        \affecter{o}{TD}
-                    }
-                }
-                \case{D}{
-                    \sialors{directionCaseActuelle = H}{
-                        \affecter{o}{TG}
-                    }
-                    \sinon{
-                        \affecter{o}{TD}
-                    }
-                }
-            }
-            \affecter{listeChainee.ajouter(ordres, o)}
-            \affecter{listeChainee.ajouter(ordres, AV)}
-        }
-    }
 \end{algorithm}

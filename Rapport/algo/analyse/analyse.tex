@@ -10,50 +10,7 @@ On considère, sans plus de démonstration, les types fondamentaux suivants:
     \typeEnumere{Ordre}{AV,TD,TG}
 \end{algorithme}
 
-\input{TadNoeud.tex}
-\input{analyse/TadLabyrinthe.tex}
-
-
-\subsection{Labyrinthe}
-
-\begin{tad}
-    \tadNom{\Labyrinthe}
-    \tadDependances{NaturelNonNul, Direction, Ensemble}
-    \begin{tadOperations}{}
-        \tadOperationAvecPreconditions{labyrinthe}{NaturelNonNul, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperationAvecPreconditions{casserMur}{Labyrinthe, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperation{largeur}{Labyrinthe}{NaturelNonNul}
-        \tadOperation{caseDEntree}{Labyrinthe}{NaturelNonNul}
-        \tadOperation{caseDeSortie}{Labyrinthe,NaturelNonNul}{NaturelNonNul}
-        \tadOperation{directionsPossible}{Labyrinthe,NaturelNonNul}{Ensemble<Direction>}
-        \tadOperationAvecPreconditions{caseDestination}{Labyrinthe,NaturelNonNul,Direction}{NaturelNonNul}
-        \tadOperationAvecPreconditions{casesAdjacentes}{NaturelNonNul, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperationAvecPreconditions{casesAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
-        \tadOperationAvecPreconditions{casesNonAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
-    \end{tadOperations}
-    \begin{tadSemantiques}{}
-        \tadSemantique{labyrinthe}{Créer un labyrinthe de taille n².}
-        \tadSemantique{casserMur}{Crée un accès d'une case a une autre.}
-        \tadSemantique{largeur}{Renvoie la largeur d'un labyrinthe.}
-        \tadSemantique{caseDEntree}{Renvoie la case d'entrée.}
-        \tadSemantique{caseDeSortie}{Renvoie la case de sortie du labyrinthe.}
-        \tadSemantique{directionsPossible}{Renvoie les direction possible depuis une case.}
-        \tadSemantique{caseDestination}{Renvoie la case arrivé après l'emprunt de la direction depuis la case précédente.}
-        \tadSemantique{casesAdjacentes}{Renvoie les cases adjacente a une case.}
-        \tadSemantique{casesAccessibles}{Renvoie les cases accessible depuis une case.}
-        \tadSemantique{casesNonAccessibles}{Renvoie les cases non accessible depuis une case.}
-    \end{tadSemantiques}
-    \begin{tadPreconditions}{}
-        \tadPrecondition{labyrinthe(n,entree,sortie)}{entree != sortie , $entree \in [|1,n|]+[|n²-n,n²|] + \{ k \in [|1,n|]  (k \times n) \} +  \{ k \in [|1,n|]  (k \times n)+1 \}$\\$et , sortie \in [|1,n|]+[|n²-n,n²|] + \{k \in [|1,n|]  (k \times n) \} + \{k \in [|1,n|]  (k \times n)+1 \} $}
-        \tadPrecondition{casserMur(c1,c2,l)}{c1 != c2 et c1 <= largeur(l)² et c2 <= largeur(l)²}
-        \tadPrecondition{caseDestination(l,c,d)}{estPresent(directionsPossible(l,c),d)}
-        \tadPrecondition{casesAdjacentes(l,c)}{c<=largeur(l)²}
-        \tadPrecondition{casesAccessibles(l,c)}{c<=largeur(l)²}
-        \tadPrecondition{casesNonAccessibles(l,c)}{c<=largeur(l)²}
-    \end{tadPreconditions}
-\end{tad}
-
-
+\input{algo/analyse/TadLabyrinthe.tex}
 \section{Analyse descendante}
 
 %\usepackage{graphicx}

@@ -27,14 +27,14 @@
         {
            \sialors{non(estVide(cheminCourant))}{
               \sialorssinon{case(obtenirElement(cheminCourant)) = caseSortie(labyrinthe)}{
-                 ajouter(cheminsPossibles, cheminCourant)
+                 \instruction {ajouter(cheminsPossibles, cheminCourant)}
               }
               {
                  \pourChaque{uneCase}{voisins(obtenirElement(cheminCourant))}{
                     \sialors{non(estPresent(cheminCourant, uneCase))}{
                        \affecter{nouveauNoeud}{noeud(uneCase, casesAccessibles(uneCase))}
                        \affecter{cheminCourant}{empiler(cheminCourant, nouveauNoeud)}
-                       trouverPlusCourtCheminR(labyrinthe, cheminCourant, cheminsPossibles)
+                       \instruction {trouverPlusCourtCheminR(labyrinthe, cheminCourant, cheminsPossibles)}
                     }
                  }
                  \affecter{cheminCourant}{depiler(cheminCourant)}

@@ -2,19 +2,19 @@
 
 \begin{tad}
     \tadNom{\Labyrinthe}
-    \tadDependances{NaturelNonNul, Direction, Ensemble}
+    \tadDependances{{\nnn}, Direction, Ensemble}
     \begin{tadOperations}{}
-        \tadOperationAvecPreconditions{labyrinthe}{NaturelNonNul, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperationAvecPreconditions{casserMur}{Labyrinthe, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperation{largeur}{Labyrinthe}{NaturelNonNul}
-        \tadOperation{caseDEntree}{Labyrinthe}{NaturelNonNul}
-        \tadOperation{caseDeSortie}{Labyrinthe,NaturelNonNul}{NaturelNonNul}
-        \tadOperation{directionsPossible}{Labyrinthe,NaturelNonNul}{Ensemble<Direction>}
-        \tadOperationAvecPreconditions{caseDestination}{Labyrinthe,NaturelNonNul,Direction}{NaturelNonNul}
-        \tadOperationAvecPreconditions{casesAdjacentes}{NaturelNonNul, NaturelNonNul, NaturelNonNul}{Labyrinthe}
-        \tadOperationAvecPreconditions{casesAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
-        \tadOperationAvecPreconditions{casesNonAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
-        \tadOperation{directionEntreeEtSortie}{Labyrinthe}{Direction, Direction}
+        \tadOperationAvecPreconditions{labyrinthe}{\tadTroisParams{\nnn}{\nnn}{\nnn}}{\tadUnParam{\Labyrinthe}}
+        %\tadOperationAvecPreconditions{casserMur}{Labyrinthe, NaturelNonNul, NaturelNonNul}{Labyrinthe}
+        %\tadOperation{largeur}{Labyrinthe}{NaturelNonNul}
+        %\tadOperation{caseDEntree}{Labyrinthe}{NaturelNonNul}
+        %\tadOperation{caseDeSortie}{Labyrinthe,NaturelNonNul}{NaturelNonNul}
+        %\tadOperation{directionsPossible}{Labyrinthe,NaturelNonNul}{Ensemble<Direction>}}
+        %\tadOperationAvecPreconditions{caseDestination}{Labyrinthe,NaturelNonNul,Direction}{NaturelNonNul}
+        %\tadOperationAvecPreconditions{casesAdjacentes}{NaturelNonNul, NaturelNonNul, NaturelNonNul}{Labyrinthe}
+        %\tadOperationAvecPreconditions{casesAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
+        %\tadOperationAvecPreconditions{casesNonAccessibles}{Labyrinthe, NaturelNonNul}{Ensemble<NaturelNonNul>}
+        %\tadOperation{directionEntreeEtSortie}{Labyrinthe}{{\Direction}, {\Direction}
     \end{tadOperations}
     \begin{tadSemantiques}{}
         \tadSemantique{labyrinthe}{Créer un labyrinthe muré de taille n².}

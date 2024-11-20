@@ -5,9 +5,9 @@
         {
             \sialorssinon{directionCasePrecedente = directionCaseActuelle}
             {
-                \affecter{directionsPossibles}{labyrinthe.obtenirDirectionsPossibles(l, caseActuelle)}
+                \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)}
                 \affecter{estIntersection}{Vrai}
-                \pour{d}{}{}{directionsPossibles}
+                \pourChaque{d}{directionsPossibles}
                 {
                         \sialors{directionCaseActuelle = H}
                             {
@@ -41,7 +41,7 @@
                 
                 \sialors{non estIntersection}
                     {
-                        \instruction{listeChainee.ajouter(ordres, AV)}
+                        \instruction{ajouter(ordres, AV)}
                     }
             }
             {
@@ -84,8 +84,8 @@
                                 }
                         }
                     }
-                \instruction{listeChainee.ajouter(ordres, o)}
-                \instruction{listeChainee.ajouter(ordres, AV)}
+                \instruction{ajouter(ordres, o)}
+                \instruction{ajouter(ordres, AV)}
             }
         }
 \end{algorithm}

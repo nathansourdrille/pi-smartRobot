@@ -3,24 +3,24 @@
     {
         ordres : Liste<Ordre>, 
         directionCaseActuelle, directionCasePrecedente, entree, sortie : Direction,
-        caseActuelle : NNN
+        caseActuelle : \nnn,
     }
     {
-        \affecter{ordres}{listeChainee.listeVide()}
-        \affecter{listeChainee.ajouter(ordres, AV)}
-        \affecter{entree, sortie}{labyrinthe.positionPortesEntreeEtSortie(l)}
+        \affecter{ordres}{listeVide()}
+        \instruction{ajouter(ordres, AV)}
+        \affecter{entree, sortie}{positionPortesEntreeEtSortie(l)}
         \affecter{entree}{positionPorteEnOrdre(entree)}
         \affecter{sortie}{positionPorteEnOrdre(sortie)}
         \affecter{directionCasePrecedente}{entree}
-        \tantque{non(listeChainee.estVide(casesDirections))}{
-            \affecter{directionCaseActuelle}{caseDirection.obtenirDirection(listeChainee.obtenirElement(casesDirections))}
-            \affecter{caseActuelle}{caseDirection.obtenirCase(listeChainee.obtenirElement(casesDirections))}
-            \affecter{choixOrdre(ordres, l, directionCasePrecedente, directionCaseActuelle, caseActuelle)}
-            \affecter{casesDirections}{listeChainee.obtenirListeSuivante(casesDirections)}
+        \tantque{non(estVide(casesDirections))}{
+            \affecter{directionCaseActuelle}{obtenirDirection(obtenirElement(casesDirections))}
+            \affecter{caseActuelle}{obtenirCase(obtenirElement(casesDirections))}
+            \instruction{choixOrdre(ordres, l, directionCasePrecedente, directionCaseActuelle, caseActuelle)}
+            \affecter{casesDirections}{obtenirListeSuivante(casesDirections)}
             \affecter{directionCasePrecedente}{directionCaseActuelle}
         }
-        \affecter{choixOrdre(ordres, directionCasePrecedente, sortie)}
-        \affecter{inverser(ordres)}
+        \instruction{choixOrdre(ordres, directionCasePrecedente, sortie)}
+        \instruction{inverser(ordres)}
         \retourner{ordres}
     }
 \end{algorithm}

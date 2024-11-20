@@ -1,0 +1,23 @@
+\begin{algorithme}
+    \fonction{positionPorteEnOrdre}{d : Direction}{Direction}
+    {
+        res : Direction
+    }
+    {
+        \sialors{d = H}{
+        	\affecter{res}{B}
+        }
+        \sialors{d = B}{
+        	\affecter{res}{H}
+        }
+        \sialors{d = G}{
+        	\affecter{res}{D}
+        }
+        \sialors{d = D}{
+        	\affecter{res}{G}
+        }
+
+        \retourner{res}
+    }
+\end{algorithme}
+

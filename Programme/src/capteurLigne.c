@@ -11,7 +11,7 @@ int detectionIntersection() {
 
 
 int sortieLabyrinthe() {
-	if (capteurAr == 0) {
+	if ((capteurAr == 0) && (capteurAv == 0) && (capteurG == 0) && (capteurD == 0)) {
 		return 1;
 	}
 	else {

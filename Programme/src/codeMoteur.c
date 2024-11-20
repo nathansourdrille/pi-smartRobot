@@ -15,12 +15,12 @@ void rotation(Sens sensRotation) {
 		avanceMoteurD = 0;
 	}
 	int stop = 0;
-	setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	while (digitalRead(capteurAr) != 1) {
+		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
 	vitesseMoteurD = 0;
-	setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+	//setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 }
 
 void virage(Sens sensVirage) {
@@ -41,8 +41,8 @@ void virage(Sens sensVirage) {
 		avanceMoteurD = 1;
 	}
 	int stop = 0;
-	setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	while (digitalRead(capteurAr) != 1) {
+		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
 	vitesseMoteurD = 0;
@@ -63,8 +63,8 @@ void avancer() {
 	int avanceMoteurD = 1;
 	int stop = 0;
 	Sens sensRedressage;
-	setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	while (!detectionIntersection() && !sortieLabyrinthe()) {
+		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 		if (seRedresser() == 1) {
 			if (capteurG == 1) {
 				sensRedressage = GAUCHE;

@@ -6,7 +6,7 @@ void ultraInit()
 	pinMode(Trig, OUTPUT);  
 }  
 
-float disMeasure()  
+float distanceMesure()  
 {  
 	struct timeval tv1;  
 	struct timeval tv2;  

@@ -5,6 +5,6 @@
 #define  Echo    16 
 
 void ultraInit() ;
-float disMeasure() ;
+float distanceMesure() ;
 
 #endif

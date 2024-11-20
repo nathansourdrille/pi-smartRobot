@@ -1,18 +1,40 @@
 #include "pacoursLabyrinthe.h"
+#include "capteurLigne.h"
+#include "capteurObstacle.h"
+#include "buzz.h"
+#include "codeMoteur.h"
+#include "lcdr.h"
+#include "setup.h"
 
-PI_THREAD(arretDUrgence);
+int obstacle = 0;
+float distance = 0;
+
+PI_THREAD(arretDUrgence){
+while(1){
+      distance = distanceMesure();
+      if(distance > 15){
+          debuzz();
+          obstacle = 0;
+      }
+      else{
+          setup_moteur(0,0,0,0,1);
+          buzz();
+          obstacle = 1;
+      }
+    }
+    return 0;
+}
 
 
 void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
+  
+  piThreadCreate(arretDUrgence);
 
   ordre unOrdre;
   unsigned int i = 1;
   
   setupBranchement();
   
-  // Démarrage du thread de détection de mur
-  if (piThreadCreate(arretDUrgence) != 0) {
-    printf("Erreur : Impossible de créer le thread de détection de mur.\n");
     return;void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
 
   
@@ -46,7 +68,7 @@ void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
 
 
 
-PI_THREAD(arretDUrgence) {
+PI_THREAD(arretDUrgence) 
   //affectation d'un pin
   // Boucle while(1)
     //si valeur depassée

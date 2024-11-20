@@ -1,3 +1,4 @@
+#include "pacoursLabyrinthe.h"
 
 PI_THREAD(arretDUrgence);
 
@@ -12,8 +13,7 @@ void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
   // Démarrage du thread de détection de mur
   if (piThreadCreate(arretDUrgence) != 0) {
     printf("Erreur : Impossible de créer le thread de détection de mur.\n");
-    return;
-  }
+    return;void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
 
   
   do{

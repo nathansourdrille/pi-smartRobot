@@ -1,3 +1,6 @@
+#ifndef __SETUP__
+#define __SETUP__
+
 #define moteurEnG 35
 #define moteurEnD 32
 #define moteurGb1 7 //avancer
@@ -11,5 +14,7 @@
 #define VITESSEROUEEXT 80
 #define VITESSEROUEINT 40
 
-typedef enum {GAUCHE, DROITE} Sens;
+void setupBranchement();
+void setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop);
 
+#endif

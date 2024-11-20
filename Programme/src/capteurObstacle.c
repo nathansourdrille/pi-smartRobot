@@ -1,15 +1,12 @@
-#include "capteurobstacle.h"
+#include "capteurobstacle.h" 
 
-#define  Trig    18  
-#define  Echo    16  
-
-void ultraInit(void)  
+void ultraInit()  
 {  
 	pinMode(Echo, INPUT);  
 	pinMode(Trig, OUTPUT);  
 }  
 
-float disMeasure(void)  
+float disMeasure()  
 {  
 	struct timeval tv1;  
 	struct timeval tv2;  

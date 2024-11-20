@@ -54,45 +54,32 @@ int initLcd(){
     return lcdHandle;
 }
 
-//Procedure qui permet d'écrire la distance provenant du capteur ultrason
-void WriteDistance(float distance, int lcdHandle) {
-    lcdClear(lcdHandle);
-    char buffer[16];
-    snprintf(buffer, sizeof(buffer), "Dist: %.2fcm", distance);
-    lcdPosition(lcdHandle, 0, 0);
-    lcdPuts(lcdHandle, buffer);
-}
-//Procedures permettant d'écrire les différent modes du robot c.a.d :
-//avance, reculer, tourner à droite/gauche, ecrire le nom du robot, 
-//la détection d'obstacle et d'intersection, l'utilisation d'une emote 
-void Writeforward( int lcdHandle) {
+void afficherAvancer( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
-    lcdPuts(lcdHandle, "Go Forward"); 
+    lcdPuts(lcdHandle, "En avant !"); 
 }
 
-void Writeright( int lcdHandle) {
+void afficherVirageDroite( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
-    lcdPuts(lcdHandle, "Go Right"); 
+    lcdPuts(lcdHandle, "Virage a droite"); 
 }
 
-void Writeleft( int lcdHandle) {
+void afficherVirageGauche( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
-    lcdPuts(lcdHandle, "Go Left"); 
+    lcdPuts(lcdHandle, "Virage a gauche"); 
 }
 
-void Writeintersection(int lcdHandle) {
+void afficherIntersection(int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
-    lcdPuts(lcdHandle, "Intersection detected"); 
+    lcdPuts(lcdHandle, "Intersection detectee"); 
 }
 
-void Writeobstacle( int lcdHandle, float distance) {
+void afficherArretUrgence(int lcdHandle) {
     lcdClear(lcdHandle);
-    char buffer[16];
-    snprintf(buffer, sizeof(buffer), "Dist: %.2fcm  OBSTACLE FRONT STOP!!", distance);
     lcdPosition(lcdHandle, 0, 1);
-    lcdPuts(lcdHandle, buffer); 
+    lcdPuts(lcdHandle, "Arret d'urgence"); 
 }

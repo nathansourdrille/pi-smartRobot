@@ -1,4 +1,4 @@
-include "capteurLigne.h"
+#include "capteurLigne.h"
 
 int detectionIntersection() {
 	if ((capteurAv == 1) && ((capteurG == 1) || (capteurD == 1))) {

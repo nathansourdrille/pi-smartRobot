@@ -1,27 +1,26 @@
-#ifndef LISTE
-#define LISTE
+#ifndef LISTEDENNN
+#define LISTEDENNN
 
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
+#include "ListeChaineeDeNNN.h" 
 
-typedef unsigned int Element;
+typedef struct LDNNN_ListeDeNNN{
+    LCDNNN_ListeChaineeDeNNN lesElements;  
+    unsigned int nbElements;               
+} LDNNN_ListeDeNNN;
 
-typedef struct Liste{
-    Element *elements;   
-    unsigned int nbElements; // longueur de la liste 
-}Liste;
+LDNNN_ListeDeNNN LDNNN_listeDeNNN();
 
-Liste listeVide();
+bool LDNNN_estVide(LDNNN_ListeDeNNN liste);
 
-bool liste_estVide(const Liste *liste);
+void LDNNN_inserer(LDNNN_ListeDeNNN *liste, unsigned int element, unsigned int position); /* assertion : position = 0 || position > nbElements + 1 || element=0 */
 
-void liste_inserer(Liste *liste, unsigned int i, Element e); /* i<=longueur(liste)+1 */
+void LDNNN_supprimer(LDNNN_ListeDeNNN *liste, unsigned int position);/* assertion : position=0 || position > nbElements */
 
-void liste_supprimer(Liste *liste, unsigned int i); /* assert : i<=longueur(liste) */
+unsigned int LDNNN_obtenirElement(LDNNN_ListeDeNNN liste, unsigned int position); /* assertion : position = 0 || position > nbElements */
 
-Element liste_obtenirElement(const Liste *liste, unsigned int i); /* assert : i<=longueur(liste) */
+unsigned int LDNNN_longueur(LDNNN_ListeDeNNN liste);
 
-unsigned int longueur(const Liste *l);
-
-#endif
+#endif 

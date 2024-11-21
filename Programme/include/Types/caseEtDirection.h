@@ -3,6 +3,7 @@
 #include <errno.h>
 #include <assert.h>
 #include "Direction.h"
+#include "labyrinthe.h"
 
 typedef struct CD_caseEtDirection{
   unsigned int laCase;
@@ -10,11 +11,11 @@ typedef struct CD_caseEtDirection{
 }CD_caseEtDirection;
 
 
-caseEtDirection CD_caseEtDirection(unsigned int c, Direction d); 
+CD_CaseEtDirection CD_caseEtDirection(unsigned int c, Direction d); 
 
-caseEtDirection CD_fixerCase(CD_caseEtDirection* cd, unsigned int c); /*assertion: c <= largeur(labyrinthe)² */
+CD_CaseEtDirection CD_fixerCase(CD_caseEtDirection* cd, unsigned int c); /*assertion: c > largeur(labyrinthe)² */
 
-caseEtDirection CD_fixerDirection(CD_caseEtDirection* cd, Direction d); /*assertion: d dans Direction */
+CD_CaseEtDirection CD_fixerDirection(CD_caseEtDirection* cd, Direction d); /*assertion: d pas dans Direction */
 
 unsigned int CD_obtenirCase(CD_caseEtDirection cd); 
 

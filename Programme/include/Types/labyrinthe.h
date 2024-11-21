@@ -1,4 +1,4 @@
-#ifndef LABYRITHE
+#ifndef LABYRINTHE
 #define LABYRINTHE
 #include <errno.h>
 #include <assert.h>

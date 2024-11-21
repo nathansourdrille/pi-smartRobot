@@ -5,13 +5,12 @@
 #include <stddef.h>  
 #include <assert.h>
 
-typedef unsigned int i;
+typedef unsigned int Element;
 
-typedef struct Liste Liste{
+typedef struct Liste{
     Element *elements;   
-    unsigned int nbElements;
-    unsigned int longueurListe;
-};
+    unsigned int nbElements; // longueur de la liste 
+}Liste;
 
 Liste listeVide();
 

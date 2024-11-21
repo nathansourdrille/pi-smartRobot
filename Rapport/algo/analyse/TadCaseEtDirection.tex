@@ -1,19 +1,19 @@
 \subsection{CaseEtDirection}
 
 \begin{tad}
-    \tadNom{\caseEtDirection}
+    \tadNom{caseEtDirection}
     \tadDependances{NNN, Direction}
     \begin{tadOperations}{}
-        \tadOperationAvecPreconditions{fixerCase}{caseEtDirection, NNN}{}
-        \tadOperationAvecPreconditions{fixerDirection}{caseEtDirection, Direction}{}
-        \tadOperation{obtenirCase}{caseEtDirection}{NNN}
-        \tadOperation{obtenirDirection}{caseEtDirection}{Direction}
+        \tadOperationAvecPreconditions{fixerCase}{\tadDeuxParams{caseEtDirection}{NNN}}{\tadUnParam{caseEtDirection}}
+        \tadOperationAvecPreconditions{fixerDirection}{\tadDeuxParams{caseEtDirection}{Direction}}{\tadUnParam{caseEtDirection}}
+        \tadOperation{obtenirCase}{\tadUnParam{caseEtDirection}}{\tadUnParam{NNN}}
+        \tadOperation{obtenirDirection}{\tadUnParam{caseEtDirection}}{\tadUnParam{Direction}}
     \end{tadOperations}
     \begin{tadSemantiques}{}
-        \tadSemantique{fixerCase}{Attribue une case à un objet de type \caseEtDirection.}
-        \tadSemantique{fixerDirection}{Attribue une direction à un objet de type \caseEtDirection.}
-        \tadSemantique{obtenirCase}{Renvoie la case associée à un objet de type \caseEtDirection.}
-        \tadSemantique{obtenirDirection}{Renvoie la direction associée à un objet de type \caseEtDirection.}
+        \tadSemantique{fixerCase}{Attribue une case à un objet de type caseEtDirection.}
+        \tadSemantique{fixerDirection}{Attribue une direction à un objet de type caseEtDirection.}
+        \tadSemantique{obtenirCase}{Renvoie la case associée à un objet de type caseEtDirection.}
+        \tadSemantique{obtenirDirection}{Renvoie la direction associée à un objet de type caseEtDirection.}
     \end{tadSemantiques}
     \begin{tadPreconditions}{}
         \tadPrecondition{fixerCase(cd, c)}{c <= largeur(labyrinthe)²}

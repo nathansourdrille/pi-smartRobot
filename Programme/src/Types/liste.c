@@ -20,37 +20,37 @@ for (j=i;j<(*liste).nbElements;j++){
 }
 }
 
-Liste listeVide(){
+LDNNN_ListeDeNNN LDNNN_listeDeNNN(){
 	Liste liste;
 	liste.nbElements = 0;
 	return liste;
 }
 
-bool liste_estVide(const Liste *liste){
-	return (*liste).nbElements == 0;
+bool LDNNN_estVide(LDNNN_ListeDeNNN liste){
+	return liste.nbElements == 0;
 }
 
 
-void liste_inserer(Liste *liste, unsigned int i, Element e){ 
+void LDNNN_inserer(LDNNN_ListeDeNNN *liste, unsigned int element, unsigned int position){ 
 
-decalerVersLaDroite(liste,i);
-(*liste).elements[i-1] = e;
+decalerVersLaDroite(liste,position);
+(*liste).elements[position-1] = element;
 (*liste).nbElements = (*liste).nbElements + 1;
 }
 
 
-void liste_supprimer(Liste *liste, unsigned int i){ 
+void LDNNN_supprimer(LDNNN_ListeDeNNN *liste, unsigned int position){ 
 
-decalerVersLaGauche(liste, i);
+decalerVersLaGauche(liste, position);
 (*liste).nbElements = (*liste).nbElements - 1;
 
 }
 
-Element liste_obtenirElement(const Liste *liste, unsigned int i){
-	return (*liste).elements[i-1];
+Element LDNNN_obtenirElement(LDNNN_ListeDeNNN liste, unsigned int position){
+	return liste.elements[position-1];
 }
 
 
-unsigned int longueur(const Liste *liste){
-	return (*liste).nbElements;
+unsigned int LDNNN_longueur(LDNNN_ListeDeNNN liste){
+	return liste.nbElements;
 }

@@ -4,17 +4,18 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
+
 typedef struct LCDNNN_Noeud {
     unsigned int element;              
-    struct Noeud *listeSuivante;  
-} Noeud;
+    struct LCDNNN_Noeud *listeSuivante;  
+} LCDNNN_Noeud;
 
 
 typedef Noeud* LCDNNN_ListeChainee;
 
 
 
-LCDNNN_ListeChainee listeVide();
+LCDNNN_ListeChainee LCDNNN_listeVide();
 
 bool LCDNNN_estVide(LCDNNN_ListeChainee uneListe);
 

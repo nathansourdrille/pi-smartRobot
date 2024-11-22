@@ -3,15 +3,15 @@
 
 #include <stdbool.h>
 #include "Direction.h"
-#include "ListeChaineeDeNNN.h"
+#include "ListeChaineeDeDirection.h"
 
 
 typedef struct EDD_EnsembleDeDirection{
-    LCDNNN_ListeChaineeDeNNN lesElements; 
+    LCDD_ListeChaineeDeDirection lesElements; 
     unsigned int nbElements;            
 } EDD_EnsembleDeDirection;
 
-EDD_EnsembleDeDirection EDD_ensemble(void);
+EDD_EnsembleDeDirection EDD_ensemble();
 
 void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction);
 

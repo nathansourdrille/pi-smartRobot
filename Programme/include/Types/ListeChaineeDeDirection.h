@@ -12,7 +12,7 @@ typedef struct LCDD_Noeud {
 } LCDD_Noeud;
 
 
-typedef Noeud* LCDD_ListeChainee;
+typedef LCDD_Noeud* LCDD_ListeChainee;
 
 
 

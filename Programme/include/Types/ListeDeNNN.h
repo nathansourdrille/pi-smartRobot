@@ -11,7 +11,7 @@ typedef struct LDNNN_ListeDeNNN{
     unsigned int nbElements;               
 } LDNNN_ListeDeNNN;
 
-LDNNN_ListeDeNNN LDNNN_listeDeNNN();
+LDNNN_ListeDeNNN LDNNN_liste();
 
 bool LDNNN_estVide(LDNNN_ListeDeNNN liste);
 

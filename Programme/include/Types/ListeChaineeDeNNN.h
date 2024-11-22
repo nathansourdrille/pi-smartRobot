@@ -11,7 +11,7 @@ typedef struct LCDNNN_Noeud {
 } LCDNNN_Noeud;
 
 
-typedef Noeud* LCDNNN_ListeChainee;
+typedef LCDNNN_Noeud* LCDNNN_ListeChainee;
 
 
 

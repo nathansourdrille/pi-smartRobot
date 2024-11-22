@@ -1,45 +1,142 @@
+/**
+ * @file Labyrinthe.h
+ * @brief Gestion des labyrinthes, leurs caractéristiques et leurs opérations.
+ */
+
 #ifndef LABYRINTHE
 #define LABYRINTHE
+
 #include <errno.h>
 #include <assert.h>
 #include "Direction.h"
 #include "EnsembleDeNNN.h"
 #include "EnsembleDeDirection.h"
 #include "MatriceDAdjacence.h"
+#include "CaseEtDirection.h"
 
-typedef struct LAB_Labyrinthe{
-  unsigned int entree;
-  unsigned int sortie;
-  Direction directionEntree;
-  Direction directionSortie;
-  unsigned int largeurLabyrinthe;
-  MDA_MatriceDAdjacence liaisonsCases;
-}LAB_Labyrinthe;
+/**
+ * @struct LAB_Labyrinthe
+ * @brief Représente un labyrinthe avec ses propriétés et liaisons.
+ * 
+ * Contient les informations suivantes :
+ * - `entree` : Case et direction d'entrée du labyrinthe.
+ * - `sortie` : Case et direction de sortie du labyrinthe.
+ * - `largeurLabyrinthe` : Largeur du labyrinthe.
+ * - `liaisonsCases` : Matrice d'adjacence représentant les liaisons entre les cases.
+ */
+typedef struct LAB_Labyrinthe {
+    CD_CaseEtDirection entree; 
+    CD_CaseEtDirection sortie;
+    unsigned int largeurLabyrinthe; 
+    MDA_MatriceDAdjacence liaisonsCases; 
+} LAB_Labyrinthe;
 
+/**
+ * @def LAB_ERREUR_MEMOIRE
+ * @brief Code d'erreur utilisé pour signaler une erreur de mémoire.
+ */
 #define LAB_ERREUR_MEMOIRE 1
 
-LAB_Labyrinthe LAB_labyrinthe( unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree,Direction directionSortie); /*errno = LAB_ERREUR_MEMOIRE: si pas assez de memoire | assertion: entree = sortie ou entree != bordure ou sortie != bordure*/
+/**
+ * @brief Initialise un labyrinthe avec ses caractéristiques principales.
+ * @param largeurLabyrinthe [E] Largeur du labyrinthe.
+ * @param entree [E] Case d'entrée.
+ * @param sortie [E] Case de sortie.
+ * @param directionEntree [E] Direction à l'entrée.
+ * @param directionSortie [E] Direction à la sortie.
+ * @return Le labyrinthe initialisé.
+ * @pre 
+ *   - `entree != sortie`
+ *   - `entree` et `sortie` doivent être sur la bordure.
+ * @post `errno = LAB_ERREUR_MEMOIRE` si la mémoire est insuffisante.
+ */
+LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie);
 
-void LAB_casserMur(LAB_Labyrinthe* laby, unsigned int case1, unisgned int case2); /*assertion: case1 = case2 et case1 > largeur(l)² et case2 > largeur(l)² et non(estPresent(LAB_casesAdjacentes(laby,case1),case2)) */
+/**
+ * @brief Casse un mur entre deux cases pour les relier.
+ * @param laby [E/S] Pointeur vers le labyrinthe.
+ * @param case1 [E] Première case.
+ * @param case2 [E] Deuxième case.
+ * @pre 
+ *   - `case1 != case2`
+ *   - `case1` et `case2` doivent être inférieures à `largeur(labyrinthe)²`.
+ *   - La liaison entre `case1` et `case2` ne doit pas déjà exister.
+ */
+void LAB_casserMur(LAB_Labyrinthe* laby, unsigned int case1, unsigned int case2);
 
+/**
+ * @brief Retourne la largeur du labyrinthe.
+ * @param laby [E] Le labyrinthe.
+ * @return La largeur du labyrinthe.
+ */
 int LAB_largeur(LAB_Labyrinthe laby);
 
+/**
+ * @brief Retourne la case d'entrée du labyrinthe.
+ * @param laby [E] Le labyrinthe.
+ * @return La case d'entrée.
+ */
 int LAB_caseDEntree(LAB_Labyrinthe laby);
 
+/**
+ * @brief Retourne la case de sortie du labyrinthe.
+ * @param laby [E] Le labyrinthe.
+ * @return La case de sortie.
+ */
 int LAB_caseDeSortie(LAB_Labyrinthe laby);
 
-EDD_EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby,unsigned int uneCase); /*assertion: uneCase > largeur(l)² */
+/**
+ * @brief Retourne les directions possibles depuis une case.
+ * @param laby [E] Le labyrinthe.
+ * @param uneCase [E] La case concernée.
+ * @return Un ensemble de directions possibles.
+ * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
+ */
+EDD_EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase);
 
-EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby,unsigned int uneCase); /*assertion: uneCase > largeur(l)² */
+/**
+ * @brief Retourne les cases accessibles depuis une case donnée.
+ * @param laby [E] Le labyrinthe.
+ * @param uneCase [E] La case concernée.
+ * @return Un ensemble de cases accessibles.
+ * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
+ */
+EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby, unsigned int uneCase);
 
-unsigned int caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Direction saDirection);/*assertion : non(estPresent(directionsPossible(laby,case),saDirection)) */
+/**
+ * @brief Retourne la case atteinte depuis une case donnée et une direction spécifique.
+ * @param laby [E] Le labyrinthe.
+ * @param uneCase [E] La case de départ.
+ * @param saDirection [E] La direction.
+ * @return La case atteinte.
+ * @pre La direction spécifiée doit être valide pour la case donnée.
+ */
+unsigned int caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Direction saDirection);
 
-EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unisgned int uneCase); /*assertion :  uneCase > largeur(l)² */
+/**
+ * @brief Retourne les cases adjacentes à une case donnée.
+ * @param laby [E] Le labyrinthe.
+ * @param uneCase [E] La case concernée.
+ * @return Un ensemble de cases adjacentes.
+ * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
+ */
+EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unsigned int uneCase);
 
-EDNNN_EnsembleDeNNN LAB_casesNonAccesbiles(LAB_Labyrinthe laby, unsinged int uneCase); /*assertion :  uneCase > largeur(l)² */
+/**
+ * @brief Retourne les cases non accessibles depuis une case donnée.
+ * @param laby [E] Le labyrinthe.
+ * @param uneCase [E] La case concernée.
+ * @return Un ensemble de cases non accessibles.
+ * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
+ */
+EDNNN_EnsembleDeNNN LAB_casesNonAccesbiles(LAB_Labyrinthe laby, unsigned int uneCase);
 
-void LAB_DirectionEntreeEtSortie(LAB_Labyrinthe, Direction* directionEntree, Direction* directionSortie);
+/**
+ * @brief Retourne les directions d'entrée et de sortie du labyrinthe.
+ * @param laby [E] Le labyrinthe.
+ * @param directionEntree [E/S] Pointeur pour recevoir la direction d'entrée.
+ * @param directionSortie [E/S] Pointeur pour recevoir la direction de sortie.
+ */
+void LAB_DirectionEntreeEtSortie(LAB_Labyrinthe laby, Direction* directionEntree, Direction* directionSortie);
 
 #endif
-
-

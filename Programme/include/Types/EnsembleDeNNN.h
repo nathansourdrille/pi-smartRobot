@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include "ListeChaineeDeNNN.h"
 
-typedef struct {
+typedef struct EDNNN_EnsembleDeNNN {
     LCDNNN_ListeChaineeDeNNN lesElements;
     unsigned int nbElements;
 } EDNNN_EnsembleDeNNN;

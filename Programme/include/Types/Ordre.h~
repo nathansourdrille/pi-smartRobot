@@ -1,0 +1,6 @@
+#ifndef DIRECTION
+#define DIRECTION
+
+typedef enum {TD,TG,AV} Ordre;
+
+#endif

@@ -5,6 +5,7 @@
 #include "Direction.h"
 #include "EnsembleDeNNN.h"
 #include "EnsembleDeDirection.h"
+#include "MatriceDAdjacence.h"
 
 typedef struct LAB_Labyrinthe{
   unsigned int entree;
@@ -12,7 +13,7 @@ typedef struct LAB_Labyrinthe{
   Direction directionEntree;
   Direction directionSortie;
   unsigned int largeurLabyrinthe;
-  MatriceDAdjacence liaisonsCases;
+  MDA_MatriceDAdjacence liaisonsCases;
 }LAB_Labyrinthe;
 
 #define LAB_ERREUR_MEMOIRE 1
@@ -27,7 +28,7 @@ int LAB_caseDEntree(LAB_Labyrinthe laby);
 
 int LAB_caseDeSortie(LAB_Labyrinthe laby);
 
-EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby,unsigned int uneCase); /*assertion: uneCase > largeur(l)² */
+EDD_EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby,unsigned int uneCase); /*assertion: uneCase > largeur(l)² */
 
 EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby,unsigned int uneCase); /*assertion: uneCase > largeur(l)² */
 

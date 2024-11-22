@@ -12,26 +12,26 @@ typedef struct LCDD_Noeud {
 } LCDD_Noeud;
 
 
-typedef LCDD_Noeud* LCDD_ListeChainee;
+typedef LCDD_Noeud* LCDD_ListeChaineeDeDirection;
 
 
 
-LCDD_ListeChainee LCDD_listeVide();
+LCDD_ListeChaineeDeDirection LCDD_listeVide();
 
-bool LCDD_estVide(LCDD_ListeChainee uneListe);
+bool LCDD_estVide(LCDD_ListeChaineeDeDirection uneListe);
 
-void LCDD_ajouter(LCDD_ListeChainee *uneListe, unsigned int element);
+void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element);
 
-unsigned int LCDD_obtenirElement(LCDD_ListeChainee uneListe); /*assert : estVide(uneListe)*/
+unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe); /*assert : estVide(uneListe)*/
 
-void LCDD_fixerElement(LCDD_ListeChainee *uneListe, unsigned int element); /* assert : estVide(uneListe) */
+void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element); /* assert : estVide(uneListe) */
 
-LCDD_ListeChainee LCDD_obtenirListeSuivante(LCDD_ListeChainee uneListe); /* assert : estVide(uneListe) */
+LCDD_ListeChaineeDeDirection LCDD_obtenirListeSuivante(LCDD_ListeChaineeDeDirection uneListe); /* assert : estVide(uneListe) */
 
-void LCDD_fixerListeSuivante(LCDD_ListeChainee *uneListe, LCDD_ListeChainee nelleSuite); /* assert : estVide(uneListe) */
+void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeChaineeDeDirection nelleSuite); /* assert : estVide(uneListe) */
 
-void LCDD_supprimerTete(LCDD_ListeChainee *uneListe); /* assert : estVide(uneListe) */
+void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe); /* assert : estVide(uneListe) */
 
-void LCDD_supprimer(LCDD_ListeChainee *uneListe);
+void LCDD_supprimer(LCDD_ListeChaineeDeDirection *uneListe);
 
 #endif

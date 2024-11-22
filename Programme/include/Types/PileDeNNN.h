@@ -17,4 +17,6 @@ void PDNNN_depiler(PDNNN_PileDeNNN *pile);/* assertion : PDNNN_estVide(pile) */
 
 unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile);/* assertion : PDNNN_estVide(pile) */
 
+unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
+
 #endif

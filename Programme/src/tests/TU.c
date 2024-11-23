@@ -1,5 +1,5 @@
 /**
- * @file TU.h
+ * @file TU.c
  * @brief Tests Unitaires des .c partie algo uniquement, la partie electrique sera testé directement sur le robot (carte RPI)
  */
 
@@ -13,7 +13,7 @@
 #include "trouverChemin.h"
 
 
-// si utilisé dans le futur 
+// si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {
     return fabs(a - b) < epsilon;
 }
@@ -177,6 +177,6 @@ void SolutionLaby(void){
 void trouveLesChemins(void){
 
 
-    
+
 }
 

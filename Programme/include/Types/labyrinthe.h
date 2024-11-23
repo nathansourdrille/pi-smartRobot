@@ -48,6 +48,7 @@ typedef struct LAB_Labyrinthe {
  * @pre 
  *   - `entree != sortie`
  *   - `entree` et `sortie` doivent être sur la bordure.
+ *   - `entree` et `sortie` <= `largeur(labyrinthe)²`
  * @post `errno = LAB_ERREUR_MEMOIRE` si la mémoire est insuffisante.
  */
 LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie);

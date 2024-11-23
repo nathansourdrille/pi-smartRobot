@@ -13,6 +13,7 @@
 
 #include "casesEtDirection.h"
 #include "EnsembleDeDirection.h"
+#include "EnsembleDeNNN.h"
 
 // si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {

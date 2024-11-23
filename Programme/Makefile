@@ -9,6 +9,8 @@ LDFLAGS=-lcunit -lm -lc
 EXEC=$(BINDIR)/total
 TESTS = $(TESTDIR)/testUnitaire
 
+
+# all pour l'exe global du make file 
 all :   $(EXEC) $(TESTS)
 
 # fichiers main

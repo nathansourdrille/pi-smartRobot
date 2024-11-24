@@ -14,6 +14,8 @@
 #include "casesEtDirection.h"
 #include "EnsembleDeDirection.h"
 #include "EnsembleDeNNN.h"
+#include "EnsembleDePileDeNNN.h"
+#include "PileDeNNN.h"
 
 // si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {
@@ -24,7 +26,7 @@ int float_egaux(float a, float b, float epsilon) {
 
 // cases et directions 
 
-void CD_obtenirCase1(void){
+void test_CD_obtenirCase1(void){
 
     unsigned int case = 3 ;
     Direction direction = "AV";
@@ -37,7 +39,7 @@ void CD_obtenirCase1(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void CD_obtenirCase2(void){
+void test_CD_obtenirCase2(void){
 
     unsigned int case = 5 ;
     Direction direction = "TG";
@@ -50,7 +52,7 @@ void CD_obtenirCase2(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void CD_obtenirCase3(void){
+void test_CD_obtenirCase3(void){
 
     unsigned int case = 6 ;
     Direction direction = "TD";
@@ -63,7 +65,7 @@ void CD_obtenirCase3(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void CD_obtenirDirection1(void){
+void test_CD_obtenirDirection1(void){
 
     unsigned int case = 6 ;
     Direction direction = "TD";
@@ -77,7 +79,7 @@ void CD_obtenirDirection1(void){
 }
 
 
-void CD_obtenirDirection2(void){
+void test_CD_obtenirDirection2(void){
 
     unsigned int case = 5 ;
     Direction direction = "TG";
@@ -90,7 +92,7 @@ void CD_obtenirDirection2(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void CD_obtenirDirection3(void){
+void test_CD_obtenirDirection3(void){
 
     unsigned int case = 9 ;
     Direction direction = "AV";
@@ -103,7 +105,7 @@ void CD_obtenirDirection3(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerDirectionTest1(void){
+void test_CD_FixerDirectionTest1(void){
 
     unsigned int case = 6 ;
     Direction direction = "AV";
@@ -119,7 +121,7 @@ void FixerDirectionTest1(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerDirectionTest2(void){
+void test_CD_FixerDirectionTest2(void){
 
     unsigned int case = 5 ;
     Direction direction = "AV";
@@ -135,7 +137,7 @@ void FixerDirectionTest2(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerDirectionTest3(void){
+void test_CD_FixerDirectionTest3(void){
 
     unsigned int case = 2 ;
     Direction direction = "TG";
@@ -151,7 +153,7 @@ void FixerDirectionTest3(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerDirectionTest4(void){
+void test_CD_FixerDirectionTest4(void){
 
     unsigned int case = 2 ;
     Direction direction = "TG";
@@ -167,7 +169,7 @@ void FixerDirectionTest4(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerDirectionTest5(void){
+void test_CD_FixerDirectionTest5(void){
 
     unsigned int case = 2 ;
     Direction direction = "TD";
@@ -199,7 +201,7 @@ void FixerDirectionTest6(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void FixerCaseTest1(void){
+void test_CD_FixerCaseTest1(void){
 
     unsigned int case = 2 ;
     Direction direction = "TD";
@@ -218,7 +220,7 @@ void FixerCaseTest1(void){
 
 
 // ensemble de direction 
-void testAjoutEtSuppression(void){
+void test_EDD_AjoutEtSuppression(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EDD_EnsembleDeDirection ensemble2;
@@ -233,7 +235,7 @@ void testAjoutEtSuppression(void){
     CU_ASSERT_TRUE(EnsembleDeDirection == ensemble2);
 }
 
-void testEstPresent1(void){
+void test_EDD_EstPresent1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EDD_EnsembleDeDirection ensemble2;
@@ -250,7 +252,7 @@ void testEstPresent1(void){
     CU_ASSERT_TRUE( resultatAttendu == resultat);
 }
 
-void testEstPresent2(void){
+void test_EDD_EstPresent2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EnsembleDeDirection = EDD_ensemble();
@@ -267,7 +269,7 @@ void testEstPresent2(void){
 }
 
 
-void testCardinaliteVide(void){
+void test_EDD_CardinaliteVide(void){
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EnsembleDeDirection = EDD_ensemble();
 
@@ -278,7 +280,7 @@ void testCardinaliteVide(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void testCardinaliteN(void){
+void test_EDD_CardinaliteN(void){
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EnsembleDeDirection = EDD_ensemble();
 
@@ -293,9 +295,7 @@ void testCardinaliteN(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-
-
-void testUnionAjout1(void){
+void test_EDD_UnionAjout1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -318,7 +318,7 @@ void testUnionAjout1(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
 }
 
-void testUnionAjout2(void){
+void test_EDD_UnionAjout2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -341,7 +341,7 @@ void testUnionAjout2(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
 }
 
-void testUnionPasAjout1(void){
+void test_EDD_UnionPasAjout1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -363,7 +363,7 @@ void testUnionPasAjout1(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
 }
 
-void testUnionPasAjout2(void){
+void test_EDD_UnionPasAjout2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -385,7 +385,7 @@ void testUnionPasAjout2(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
 }
 
-void testUnionVide1(void){
+void test_EDD_UnionVide1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -406,7 +406,7 @@ void testUnionVide1(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
 }
 
-void testUnionVide2(void){
+void test_EDD_UnionVide2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -428,7 +428,7 @@ void testUnionVide2(void){
 }
 
 
-void testIntersection1(void){
+void test_EDD_Intersection1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -452,7 +452,7 @@ void testIntersection1(void){
 }
 
 
-void testIntersection2(void){
+void test_EDD_Intersection2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -475,7 +475,7 @@ void testIntersection2(void){
     CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
 }
 
-void testIntersection3(void){
+void test_EDD_Intersection3(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -504,7 +504,7 @@ void testIntersection3(void){
 }
 
 
-void testSoustraction1(void){
+void test_EDD_Soustraction1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -533,7 +533,7 @@ void testSoustraction1(void){
 }
 
 
-void testSoustraction2(void){
+void test_EDD_Soustraction2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -555,7 +555,7 @@ void testSoustraction2(void){
     CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
 }
 
-void testSoustraction3(void){
+void test_EDD_Soustraction3(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
@@ -579,7 +579,7 @@ void testSoustraction3(void){
 
 // Ensemble de NNN 
 
-void testAjoutSuppression(void){
+void test_EDNNN_AjoutSuppression1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
     unsigned int element = 10;
@@ -591,7 +591,7 @@ void testAjoutSuppression(void){
     CU_ASSERT_TRUE(EDNNN_EnsembleDeNNN2 == EnsembleDeNNN1)
 }
 
-void testAjoutSuppression1(void){
+void test_EDNNN_AjoutSuppression2(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
     unsigned int element = 10;
@@ -603,7 +603,7 @@ void testAjoutSuppression1(void){
     CU_ASSERT_TRUE(resultat)
 }
 
-void testAjoutSuppression2(void){
+void test_EDNNN_AjoutSuppression3(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
     unsigned int element = 10;
@@ -615,46 +615,641 @@ void testAjoutSuppression2(void){
     CU_ASSERT_FALSE(resultat);
 }
 
-void testCardinalite1(void){
+void test_EDNNN_estPresent1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
-    unsigned int element = 10;
-    for(int i=0;i<10;i++){
-        EDNNN_ajouter(&EnsembleDeNNN1,element);
-    }
-    unsigned int resulat;
-    unsigned int resultatAttendu = 10;
-    resulat = EDNNN_cardinalite(EDNNN_EnsembleDeNNN unEnsemble);
-
-    CU_ASSERT_TRUE(resulat = resultatAttendu);
+    unsigned int nnn = 1;
+    EDNNN_ajouter(&EnsembleDeNNN1, nnn);
+    CU_ASSERT_TRUE(EDNNN_estPresent(EnsembleDeNNN1, nnn));
 }
 
-void testCardinalite2(void){
+void test_EDNNN_estPresent1(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    unsigned int i = 1;
+    unsigned int j = 2;
+    EDNNN_ajouter(&EnsembleDeNNN1, i);
+    CU_ASSERT_FALSE(EDNNN_estPresent(EnsembleDeNNN1, j));
+}
+
+void test_EDNNN_Cardinalite1(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    unsigned int resulat;
+    unsigned int resultatAttendu = 9;
+    resulat = EDNNN_cardinalite(EDNNN_EnsembleDeNNN unEnsemble);
+
+    CU_ASSERT_TRUE(resulat == resultatAttendu);
+}
+
+void test_EDNNN_Cardinalite2(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
     unsigned int resulat;
     unsigned int resultatAttendu = 0;
     resulat = EDNNN_cardinalite(EDNNN_EnsembleDeNNN unEnsemble);
 
-    CU_ASSERT_TRUE(resulat = resultatAttendu);
+    CU_ASSERT_TRUE(resulat == resultatAttendu);
 }
 
-
-// encore a modifier 
-void testUnionEnsembleNNN(void){
+void test_EDNNN_Union1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
-    for(int i=0;i<10;i++){
+    for(int i=1;i<5;i++){
         EDNNN_ajouter(&EnsembleDeNNN1,i);
     }
     EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
-    for(int i=0;i<15;i++){
+    for(int i=5;i<10;i++){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
 
-    EDNNN_unionEnsemble()
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
 
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<15;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
 }
 
+void test_EDNNN_Union2(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<7;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=5;i<10;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<15;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+ 
+void test_EDNNN_Union3(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=1;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<15;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<15;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Union4(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=5;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=5;i<15;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<15;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Intersection1(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=5;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=5;i<10;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=5;i<10;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Intersection2(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=4;i<7;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=1;i<10;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=4;i<7;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=4;i<7;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Intersection3(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=10;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<5;i++){
+        CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
+    }
+    for(int i=10;i<15;i++){
+        CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Soustraction1(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=4;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<4;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<4;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+    for(int i=4;i<15;i++){
+      CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Soustraction2(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<5;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Soustraction3(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
+    }
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=10;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    for(int i=1;i<5;i++){
+        EDNNN_ajouter(&resultatAttendu,i);
+    }
+
+    unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<5;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+    for(int i=10;i<15;i++){
+      CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+// Ensemble de pile de NNN 
+
+void test_EDPDNNN_AjoutSuppression1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 10);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    EDPDNNN_retirer(&EnsembleDePileDeNNN1, pile1);
+    EDPDNNN_EnsembleDePileDeNNN resultatAttendu = EDPDNNN_ensemble();
+    CU_ASSERT_TRUE(PDNNN_longueur(resultatAttendu) == PDNNN_longueur(EnsembleDePileDeNNN1));
+}
+
+void test_EDPDNNN_AjoutSuppression2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 10);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    bool resultat = EDPDNNN_estPresent(EnsembleDePileDeNNN1, pile1);
+    CU_ASSERT_TRUE(resultat);
+}
+
+void test_EDPDNNN_AjoutSuppression3(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 10);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile2, 20);
+    bool resultat = EDPDNNN_estPresent(EnsembleDePileDeNNN1, pile2);
+    CU_ASSERT_FALSE(resultat);
+}
+
+void test_EDPDNNN_estPresent1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 10);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(EnsembleDePileDeNNN1, pile1));
+}
+
+void test_EDPDNNN_estPresent2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 10);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile2, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(EnsembleDePileDeNNN1, pile2));
+}
+
+void test_EDPDNNN_Cardinalite1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile2, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    unsigned int resultat = EDPDNNN_cardinalite(EnsembleDePileDeNNN1);
+    unsigned int cardinaliteAttendue = 2;
+    CU_ASSERT_TRUE(resultat == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Cardinalite2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    unsigned int resultat = EDPDNNN_cardinalite(EnsembleDePileDeNNN1);
+    unsigned int cardinaliteAttendue = 0;
+    CU_ASSERT_TRUE(resultat == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Union1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile2, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 3;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Union2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 3;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Union3(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 3;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Union4(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 1;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Intersection1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 1;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Intersection2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 1;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Intersection3(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 0;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Soustraction1(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 1;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Soustraction2(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    PDNNN_PileDeNNN pile3 = PDNNN_pile();
+    PDNNN_empiler(&pile3, 3);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 2;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+void test_EDPDNNN_Soustraction3(void) {
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
+    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
+    PDNNN_PileDeNNN pile1 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 1);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
+    PDNNN_PileDeNNN pile2 = PDNNN_pile();
+    PDNNN_empiler(&pile1, 2);
+    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
+    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendue = 2;
+    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
+}
+
+// Pile de NNN
+
+void test_PileDeNNN_Vide1(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    CU_ASSERT_TRUE(PDNNN_estVide(pile));
+}
+
+void test_PileDeNNN_Vide2(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    PDNNN_empiler(&pile, 10);
+    CU_ASSERT_FALSE(PDNNN_estVide(pile));
+}
+
+void test_PileDeNNN_Empile(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    PDNNN_empiler(&pile, 10);
+    CU_ASSERT_FALSE(PDNNN_estVide(pile));
+    CU_ASSERT_TRUE(PDNNN_obtenirElement(pile) == 10);
+}
+
+void test_PileDeNNN_Depile(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    PDNNN_empiler(&pile, 10);
+    PDNNN_empiler(&pile, 11);
+    PDNNN_depiler(&pile);
+    CU_ASSERT_TRUE(PDNNN_obtenirElement(pile) = 10);
+    PDNNN_depiler(&pile);
+    CU_ASSERT_TRUE(PDNNN_estVide(pile));
+}
+
+void test_PileDeNNN_ObtenirElement(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    PDNNN_empiler(&pile, 10);
+    unsigned int element = PDNNN_obtenirElement(pile);
+    CU_ASSERT_TRUE(element == 10);
+}
+
+void test_PileDeNNN_Longueur(void) {
+    PDNNN_PileDeNNN pile = PDNNN_pile();
+    CU_ASSERT_TRUE(PDNNN_longueur(pile) == 0);
+    PDNNN_empiler(&pile, 10);
+    CU_ASSERT_TRUE(PDNNN_longueur(pile) == 1);
+    PDNNN_empiler(&pile, 20);
+    CU_ASSERT_TRUE(PDNNN_longueur(pile) == 2);
+}
 

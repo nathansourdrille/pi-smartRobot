@@ -1753,6 +1753,55 @@ void test_LCDO_supprimer(void) {
 
 // Liste de CDC
 
+void test_LDCDC_estVide(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    bool estVide = LDCDC_estVide(liste);
+    CU_ASSERT_TRUE(estVide);  
+}
+
+void test_LDCDC_estVide2(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    char element = "ok";
+    LDCDC_ajouter(liste, element);
+    bool estVide = LDCDC_estVide(liste);
+    CU_ASSERT_FALSE(estVide); 
+}
+
+void test_LDCDC_obtenirElement(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    char element = "ok";
+    LDCDC_ajouter(liste, element);
+
+    char premierElement = LDCDC_obtenirElement(liste);
+    CU_ASSERT_TRUE(premierElement == element);  
+}
+
+void test_LDCDC_supprimer1(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    char element1 = "ok";
+    char element2 = "bonjour";
+    char element3 = "bye";
+
+    LDCDC_ajouter(liste, element1);
+    LDCDC_ajouter(liste, element2);
+    LDCDC_ajouter(liste, element3);
+
+    LDCDC_supprimer(&liste);
+    CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
+}
+
+void test_LDCDC_supprimer2(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_supprimer(liste);
+    CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
+}
+
+void test_LDCDC_longueur(void) {
+    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    liste.nbElements = 10;
+    CU_ASSERT_TRUE(liste.nbElements == 10);
+}
+
 // Liste de NNN
 void test_LDNNN_estVide(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
@@ -1950,6 +1999,11 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_obtenirElement))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_supprimer))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_longueur))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_estVide))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_longueur))
     /* penser a rajouter les derniers tests unitaires pas encore creer */
     )
     {

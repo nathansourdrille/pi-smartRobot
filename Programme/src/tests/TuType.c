@@ -11,7 +11,7 @@
 #include <string.h>
 #include <stdbool.h>
 
-#include "casesEtDirection.h"
+#include "caseEtDirection.h"
 #include "EnsembleDeDirection.h"
 #include "EnsembleDeNNN.h"
 #include "EnsembleDePileDeNNN.h"

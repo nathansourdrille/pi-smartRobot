@@ -21,6 +21,9 @@
 #include "ListeChaineeDeNNN.h"
 #include "ListeChaineeDOrdre.h"
 #include "ListeChaineeDePileDeNNN.h"
+#include "ListeDeCDC.h"
+#include "ListeDeNNN.h"
+#include "ListeDOrdre.h"
 
 // si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {
@@ -1748,5 +1751,171 @@ void test_LCDO_supprimer(void) {
     CU_ASSERT_TRUE(LCDO_estVide(liste));
 }
 
-// 
+
+
+
+
+
+
+
+
+
+
+//implementation des tests unitaires des types 
+
+
+int main(int argc, char* *argv){
+  CU_pSuite pSuiteBoiteBlanche = NULL;
+  CU_pSuite pSuiteBoiteNoire = NULL;
+
+  /* initialisation du registre de tests */
+  if (CUE_SUCCESS != CU_initialize_registry())
+    return CU_get_error();
+
+  /* ajout d'une suite de test, je ne sais pas si on a des tests boites blanches a voir */
+  pSuiteBoiteBlanche = CU_add_suite("Tests (boite blanche)", init_suite_success, clean_suite_success);
+  if (NULL == pSuiteBoiteBlanche) {
+    CU_cleanup_registry();
+    return CU_get_error();
+  }
+
+  pSuiteBoiteNoire = CU_add_suite("Tests (boite noire)", init_suite_success, clean_suite_success);
+  if (NULL == pSuiteBoiteNoire) {
+    CU_cleanup_registry();
+    return CU_get_error();
+  }  
+
+  /* Ajout des tests unitaires */
+
+  if (   
+    (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest5)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerCaseTest1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_AjoutEtSuppression)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_EstPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_EstPresent2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_CardinaliteVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_CardinaliteN)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionAjout1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionAjout2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionPasAjout1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionPasAjout2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_estPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_estPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Cardinalite1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Cardinalite2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_estPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_estPresent2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Cardinalite1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Cardinalite2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Vide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Vide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Empile)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Depile)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_ObtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Longueur)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_estVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimer1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimer2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_estVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimer)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimer2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimer)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimer)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_estVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimer))
+    /* penser a rajouter les derniers tests unitaires pas encore creer */
+    )
+    {
+      CU_cleanup_registry();
+      return CU_get_error();
+    }
+
+  /* Lancement des tests */
+  CU_basic_set_mode(CU_BRM_VERBOSE);
+  CU_basic_run_tests();
+  printf("\n");
+  CU_basic_show_failures(CU_get_failure_list());
+  printf("\n\n");
+
+  /* Nettoyage du registre */
+  CU_cleanup_registry();
+  return CU_get_error();
+}
+
 

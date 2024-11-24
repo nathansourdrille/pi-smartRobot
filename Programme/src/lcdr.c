@@ -83,3 +83,9 @@ void afficherArretUrgence(int lcdHandle) {
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Arret d'urgence"); 
 }
+
+void afficherFin(int lcdHandle){
+    lcdClear(lcdHandle);
+    lcdPosition(lcdHandle, 0, 1);
+    lcdPuts(lcdHandle, "Sortie trouvee !"); 
+}

@@ -1,9 +1,9 @@
 #include "setup.h"
 #include "codemoteur.h"
 
-void rotation(Sens sensRotation) {
-	unsigned int vitesseMoteurG = 100; 
-	unsigned int vitesseMoteurD = 100;
+void rotation(Sens sensRotation, int vitesse, int situation) {
+	unsigned int vitesseMoteurG = vitesse; 
+	unsigned int vitesseMoteurD = vitesse;
 	int avanceMoteurG;
 	int avanceMoteurD;
 	if (sensRotation == GAUCHE) {
@@ -15,7 +15,7 @@ void rotation(Sens sensRotation) {
 		avanceMoteurD = 0;
 	}
 	int stop = 0;
-	while (digitalRead(capteurAr) != 1) {
+	while (digitalRead(capteurAr) != 1 && (situation != 4) ) {
 		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
@@ -23,25 +23,25 @@ void rotation(Sens sensRotation) {
 	//setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 }
 
-void virage(Sens sensVirage) {
+void virage(Sens sensVirage, int vitesse, int situation) {
 	unsigned int vitesseMoteurG; 
 	unsigned int vitesseMoteurD;
 	int avanceMoteurG;
 	int avanceMoteurD;
 	if (sensVirage == GAUCHE) {
-		vitesseMoteurG = VITESSEROUEEXT; 
-		vitesseMoteurD = VITESSEROUEINT;
+		vitesseMoteurG = vitesse; 
+		vitesseMoteurD = vitesse-40;
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
 	else {
-		vitesseMoteurG = VITESSEROUEINT; 
-		vitesseMoteurD = VITESSEROUEEXT;
+		vitesseMoteurG = vitesse; //roue exterieur
+		vitesseMoteurD = vitesse-40;//roue interieur
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
 	int stop = 0;
-	while (digitalRead(capteurAr) != 1) {
+	while (digitalRead(capteurAr) != 1 && (situation != 4) ) {
 		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
@@ -51,19 +51,19 @@ void virage(Sens sensVirage) {
 }
 
 
-void tourner(Sens sensTournant) {
-	virage(sensTournant);
-	rotation(sensTournant);
+void tourner(Sens sensTournant, int vitesse, int situation) {
+	virage(sensTournant, vitesse, situation);
+	rotation(sensTournant, vitesse, situation);
 }
 
-void avancer() {
-	unsigned int vitesseMoteurG = 100; 
-	unsigned int vitesseMoteurD = 100;
+void avancer(int vitesse, int situation) {
+	unsigned int vitesseMoteurG = vitesse; 
+	unsigned int vitesseMoteurD = vitesse;
 	int avanceMoteurG = 1;
 	int avanceMoteurD = 1;
 	int stop = 0;
 	Sens sensRedressage;
-	while (!detectionIntersection() && !sortieLabyrinthe()) {
+	while (!detectionIntersection() && !sortieLabyrinthe() && (situation != 4) ) {
 		setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 		if (seRedresser() == 1) {
 			if (capteurG == 1) {

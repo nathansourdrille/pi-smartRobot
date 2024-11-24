@@ -1,8 +1,5 @@
 #include "buzz.h"
-
-void initbuzz(){
-    pinMode(BUZZ, OUTPUT);//initialisation du buzzeur
-}
+#include "setup.h"
 
 void buzz (){
 	digitalWrite(BUZZ,1);//acitve le buzzeur

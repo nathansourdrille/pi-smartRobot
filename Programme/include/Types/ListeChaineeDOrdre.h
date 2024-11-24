@@ -48,7 +48,7 @@ bool LCDO_estVide(LCDO_ListeChaineeDOrdre uneListe);
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément de type `Ordre` à ajouter.
  */
-void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element);
+void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, Ordre element);
 
 /**
  * @brief Obtient l'élément stocké dans le premier nœud de la liste.
@@ -56,7 +56,7 @@ void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element);
  * @return L'élément de type `Ordre` du premier nœud.
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDO_obtenirElement(LCDO_ListeChaineeDOrdre uneListe); /* assert : estVide(uneListe) */
+Ordre LCDO_obtenirElement(LCDO_ListeChaineeDOrdre uneListe); /* assert : estVide(uneListe) */
 
 /**
  * @brief Remplace l'élément du premier nœud de la liste.
@@ -64,7 +64,7 @@ unsigned int LCDO_obtenirElement(LCDO_ListeChaineeDOrdre uneListe); /* assert : 
  * @param element [E] Le nouvel élément de type `Ordre` à stocker.
  * @pre La liste ne doit pas être vide.
  */
-void LCDO_fixerElement(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element); /* assert : estVide(uneListe) */
+void LCDO_fixerElement(LCDO_ListeChaineeDOrdre *uneListe, Ordre element); /* assert : estVide(uneListe) */
 
 /**
  * @brief Obtient la liste chaînée suivante.

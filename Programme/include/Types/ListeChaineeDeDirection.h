@@ -48,7 +48,7 @@ bool LCDD_estVide(LCDD_ListeChaineeDeDirection uneListe);
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément de type Direction à ajouter.
  */
-void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element);
+void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, Direction element);
 
 /**
  * @brief Obtient l'élément stocké dans le premier nœud de la liste.
@@ -56,7 +56,7 @@ void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element);
  * @return L'élément du premier nœud (de type Direction).
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe); /* assert : estVide(uneListe) */
+Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe); /* assert : estVide(uneListe) */
 
 /**
  * @brief Remplace l'élément du premier nœud de la liste.
@@ -64,7 +64,7 @@ unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe); /* asse
  * @param element [E] Le nouvel élément à stocker (de type Direction).
  * @pre La liste ne doit pas être vide.
  */
-void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element); /* assert : estVide(uneListe) */
+void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, Direction element); /* assert : estVide(uneListe) */
 
 /**
  * @brief Obtient la liste chaînée suivante.

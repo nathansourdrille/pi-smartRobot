@@ -48,7 +48,7 @@ bool LCDPDNNN_estVide(LCDPDNNN_ListeChaineeDePileDeNNN uneListe);
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] La pile à ajouter (de type `PDNNN_PileDeNNN`).
  */
-void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int element);
+void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element);
 
 /**
  * @brief Obtient la pile stockée dans le premier nœud de la liste.
@@ -56,7 +56,7 @@ void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int e
  * @return La pile du premier nœud (de type `PDNNN_PileDeNNN`).
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe); /* assert : estVide(uneListe) */
+PDNNN_PileDeNNN LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe); /* assert : estVide(uneListe) */
 
 /**
  * @brief Remplace la pile du premier nœud de la liste.
@@ -64,7 +64,7 @@ unsigned int LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe);
  * @param element [E] La nouvelle pile à stocker (de type `PDNNN_PileDeNNN`).
  * @pre La liste ne doit pas être vide.
  */
-void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int element); /* assert : estVide(uneListe) */
+void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element); /* assert : estVide(uneListe) */
 
 /**
  * @brief Obtient la liste chaînée suivante.

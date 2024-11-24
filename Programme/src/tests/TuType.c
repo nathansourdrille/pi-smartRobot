@@ -1751,7 +1751,53 @@ void test_LCDO_supprimer(void) {
     CU_ASSERT_TRUE(LCDO_estVide(liste));
 }
 
+// Liste de CDC
 
+// Liste de NNN
+void test_LDNNN_estVide(void) {
+    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    bool estVide = LDNNN_estVide(liste);
+    CU_ASSERT_TRUE(estVide);
+}
+
+void test_LDNNN_estVide2(void) {
+    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    unsigned int element = 10;
+    LDNNN_inserer(liste, element);
+    bool estVide = LDNNN_estVide(liste);
+    CU_ASSERT_FALSE(estVide);
+}
+
+void test_LDNNN_obtenirElement(void) {
+    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    unsigned int element = 10;
+    LDNNN_inserer(liste, element);
+
+    unsigned int premierElement = LDNNN_obtenirElement(liste);
+    CU_ASSERT_TRUE(premierElement == element);
+}
+
+void test_LDNNN_supprimer(void) {
+    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    unsigned int element1 = 10;
+    unsigned int element2 = 20;
+    unsigned int element3 = 30;
+
+    LDNNN_inserer(liste, element1);
+    LDNNN_inserer(liste, element2);
+    LDNNN_inserer(liste, element3);
+
+    LDNNN_supprimer(liste);
+    CU_ASSERT_TRUE(LCDPDNNN_estVide(liste));
+}
+
+void test_LDNNN_longueur(void) {
+    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    liste.nbElements = 10;
+    CU_ASSERT_TRUE(liste.nbElements == 10);
+}
+
+// Liste d'ordres 
 
 
 
@@ -1899,6 +1945,11 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_fixerListeSuivante)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimerTete)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_estVide))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_longueur))
     /* penser a rajouter les derniers tests unitaires pas encore creer */
     )
     {

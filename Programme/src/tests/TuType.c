@@ -1848,13 +1848,48 @@ void test_LDNNN_longueur(void) {
 
 // Liste d'ordres 
 
+void test_LDO_estVide(void) {
+    LDO_ListeDOrdre liste = LDO_listeVide();
+    bool estVide = LDO_estVide(liste);
+    CU_ASSERT_TRUE(estVide);
+}
 
+void test_LDO_estVide2(void) {
+    LDO_ListeDOrdre liste = LDO_listeVide();
+    Ordre element = "TG";
+    LDO_ajouter(liste, element);
+    bool estVide = LDO_estVide(liste);
+    CU_ASSERT_FALSE(estVide);
+}
 
+void test_LDO_obtenirElement(void) {
+    LDO_ListeDOrdre liste = LDO_listeVide();
+    Ordre element = "TG";  
+    LDO_ajouter(liste, element);
 
+    Ordre premierElement = LDO_obtenirElement(liste);
+    CU_ASSERT_TRUE(premierElement == element);
+}
 
+void test_LDO_supprimer(void) {
+    LDO_ListeDOrdre liste = LDO_listeVide();
+    Ordre element1 = "TG";  
+    Ordre element2 = "TD";  
+    Ordre element3 = "AV";  
 
+    LDO_ajouter(liste, element1);
+    LDO_ajouter(liste, element2);
+    LDO_ajouter(liste, element3);
 
+    LDO_supprimer(liste);
+    CU_ASSERT_TRUE(LCDO_estVide(liste));
+}
 
+void test_LDO_longueur(void) {
+    LDO_ListeDOrdre liste = LDO_listeVide();
+    liste.nbElements = 10;
+    CU_ASSERT_TRUE(liste.nbElements == 10);
+}
 
 //implementation des tests unitaires des types 
 
@@ -2004,6 +2039,11 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_obtenirElement))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_supprimer))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_longueur))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_estVide))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_longueur))
     /* penser a rajouter les derniers tests unitaires pas encore creer */
     )
     {

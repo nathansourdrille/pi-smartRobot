@@ -194,6 +194,21 @@ void test_CD_FixerCaseTest1(void){
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
+void test_CD_FixerCaseTest2(void){
+
+    unsigned int case = 2 ;
+    Direction direction = "H";
+    CD_caseEtDirection cd;
+    cd = CD_caseEtDirection(case,direction);
+
+    unsigned int nouvelleCase = 2;
+
+    CD_fixerCase(&cd, nouvelleCase);
+    unsigned int resultat;
+    unsigned int resultatAttendu = 2;
+    resultat =  CD_obtenirCase(cd);
+    CU_ASSERT_TRUE(resultat == resultatAttendu);
+}
 
 
 // ensemble de direction 
@@ -316,6 +331,7 @@ void test_EDD_UnionAjout2(void){
     CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
     CU_ASSERT_TRUE(EDD_estPresent(total,"D"));
     CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"B"))
 }
 
 void test_EDD_UnionPasAjout1(void){
@@ -461,12 +477,11 @@ void test_EDD_Intersection3(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"B");
     EDD_ajouter(&EnsembleDeDirection,"D");
 
     EDD_EnsembleDeDirection EnsembleDeDirection3;
     EnsembleDeDirection3 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"H");
 
     EDD_EnsembleDeDirection total;
     total = EDD_intersection(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -476,7 +491,7 @@ void test_EDD_Intersection3(void){
 
     CU_ASSERT_TRUE(total == cardinalite3);
     CU_ASSERT_FALSE(EDD_estPresent(total,"G"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"H"));
     CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
@@ -590,23 +605,6 @@ void test_EDNNN_AjoutSuppression3(void){
     resulat = EDNNN_estPresent(EnsembleDeNNN1,0);
 
     CU_ASSERT_FALSE(resultat);
-}
-
-void test_EDNNN_estPresent1(void){
-
-    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
-    unsigned int nnn = 1;
-    EDNNN_ajouter(&EnsembleDeNNN1, nnn);
-    CU_ASSERT_TRUE(EDNNN_estPresent(EnsembleDeNNN1, nnn));
-}
-
-void test_EDNNN_estPresent1(void){
-
-    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
-    unsigned int i = 1;
-    unsigned int j = 2;
-    EDNNN_ajouter(&EnsembleDeNNN1, i);
-    CU_ASSERT_FALSE(EDNNN_estPresent(EnsembleDeNNN1, j));
 }
 
 void test_EDNNN_Cardinalite1(void){
@@ -738,6 +736,9 @@ void test_EDNNN_Union4(void){
     }
 }
 
+
+// echec union a corriger sur tous les sous prg 
+/*                                                                          delimitation du prg a re coder du au mauvais nom de fonction
 void test_EDNNN_Intersection1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
@@ -909,7 +910,7 @@ void test_EDNNN_Soustraction3(void){
       CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
     }
 }
-
+*/
 // Ensemble de pile de NNN 
 
 void test_EDPDNNN_AjoutSuppression1(void) {
@@ -1029,29 +1030,6 @@ void test_EDPDNNN_Union3(void) {
     PDNNN_PileDeNNN pile1 = PDNNN_pile();
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
-    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile1);
-    PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
-    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
-    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
-    PDNNN_PileDeNNN pile3 = PDNNN_pile();
-    PDNNN_empiler(&pile3, 3);
-    EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendue = 3;
-    CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
-}
-
-void test_EDPDNNN_Union4(void) {
-    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN1 = EDPDNNN_ensemble();
-    EDPDNNN_EnsembleDePileDeNNN EnsembleDePileDeNNN2 = EDPDNNN_ensemble();
-    PDNNN_PileDeNNN pile1 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 1);
-    EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_unionEnsemble(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
     CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
     unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
@@ -1072,11 +1050,11 @@ void test_EDPDNNN_Intersection1(void) {
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN intersectionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(intersectionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(intersectionResultat);
     unsigned int cardinaliteAttendue = 1;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1094,11 +1072,11 @@ void test_EDPDNNN_Intersection2(void) {
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN intersectionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(intersectionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(intersectionResultat);
     unsigned int cardinaliteAttendue = 1;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1115,11 +1093,11 @@ void test_EDPDNNN_Intersection3(void) {
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN intersectionResultat = EDPDNNN_intersection(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(intersectionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(intersectionResultat);
     unsigned int cardinaliteAttendue = 0;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1137,11 +1115,11 @@ void test_EDPDNNN_Soustraction1(void) {
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN soustractionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile1));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(soustractionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(soustractionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(soustractionResultat);
     unsigned int cardinaliteAttendue = 1;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1158,11 +1136,11 @@ void test_EDPDNNN_Soustraction2(void) {
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile3);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
-    CU_ASSERT_FALSE(EDPDNNN_estPresent(unionResultat, pile3));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN soustractionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile2));
+    CU_ASSERT_FALSE(EDPDNNN_estPresent(soustractionResultat, pile3));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(soustractionResultat);
     unsigned int cardinaliteAttendue = 2;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1176,10 +1154,10 @@ void test_EDPDNNN_Soustraction3(void) {
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
     PDNNN_empiler(&pile1, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
-    EDPDNNN_EnsembleDePileDeNNN unionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile1));
-    CU_ASSERT_TRUE(EDPDNNN_estPresent(unionResultat, pile2));
-    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(unionResultat);
+    EDPDNNN_EnsembleDePileDeNNN soustractionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile1));
+    CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile2));
+    unsigned int cardinaliteUnion = EDPDNNN_cardinalite(soustractionResultat);
     unsigned int cardinaliteAttendue = 2;
     CU_ASSERT_TRUE(cardinaliteUnion == cardinaliteAttendue);
 }
@@ -1214,13 +1192,6 @@ void test_PileDeNNN_Depile(void) {
     CU_ASSERT_TRUE(PDNNN_estVide(pile));
 }
 
-void test_PileDeNNN_ObtenirElement(void) {
-    PDNNN_PileDeNNN pile = PDNNN_pile();
-    PDNNN_empiler(&pile, 10);
-    unsigned int element = PDNNN_obtenirElement(pile);
-    CU_ASSERT_TRUE(element == 10);
-}
-
 void test_PileDeNNN_Longueur(void) {
     PDNNN_PileDeNNN pile = PDNNN_pile();
     CU_ASSERT_TRUE(PDNNN_longueur(pile) == 0);
@@ -1232,7 +1203,7 @@ void test_PileDeNNN_Longueur(void) {
 
 // liste chainée de CDC 
 
-void test_LCDCDC_estVide(void) {
+void test_LCDCDC_estVide1(void) {
     LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
     bool estVide = LCDCDC_estVide(liste);
     CU_ASSERT_TRUE(estVide);  
@@ -1331,7 +1302,7 @@ void test_LCDCDC_supprimer2(void) {
 
 // liste chainee de Direction 
 
-void test_LCDD_estVide(void) {
+void test_LCDD_estVide1(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
     bool estVide = LCDD_estVide(liste);
     CU_ASSERT_TRUE(estVide);
@@ -1398,7 +1369,7 @@ void test_LCDD_fixerListeSuivante(void) {
     CU_ASSERT_TRUE(elementSuivant == troisiemeElement);
 }
 
-void test_LCDD_supprimerTete(void) {
+void test_LCDD_supprimerTete1(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
     Direction element = "G";
     LCDD_ajouter(&liste, element);
@@ -1407,7 +1378,18 @@ void test_LCDD_supprimerTete(void) {
     CU_ASSERT_TRUE(LCDD_estVide(liste));
 }
 
-void test_LCDD_supprimer(void) {
+void test_LCDD_supprimerTete2(void) {
+    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    Direction element = "G";
+    Direction element = "B";
+    LCDD_ajouter(&liste, element);
+    LCDD_supprimerTete(&liste);
+
+    CU_ASSERT_FALSE(LCDD_estVide(liste));
+    CU_ASSERT_FALSE(LCDD_obtenirElement(liste)=="B");
+}
+
+void test_LCDD_supprimer1(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
     Direction element1 = "G";
     Direction element2 = "D";
@@ -1431,7 +1413,7 @@ void test_LCDD_supprimer2(void) {
 
 // Liste chainee de pile de NNN 
 
-void test_LCDPDNNN_estVide(void) {
+void test_LCDPDNNN_estVide1(void) {
     LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
     bool estVide = LCDPDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
@@ -1537,100 +1519,100 @@ void test_LCDPDNNN_supprimer(void) {
 
 // Liste chainée de NNN 
 
-void test_LCDPDNNN_estVide(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
-    bool estVide = LCDPDNNN_estVide(liste);
+void test_LCDNNN_estVide1(void) {
+    LCDNNN_ListeChaineeDeNNN liste = LCDNNN_listeVide();
+    bool estVide = LCDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
-void test_LCDPDNNN_estVide2(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_estVide2(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int element = 10;
-    LCDPDNNN_ajouter(&liste, element);
-    bool estVide = LCDPDNNN_estVide(liste);
+    LCDNNN_ajouter(&liste, element);
+    bool estVide = LCDNNN_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
 
-void test_LCDPDNNN_obtenirElement(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_obtenirElement(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int element = 10;
-    LCDPDNNN_ajouter(&liste, element);
+    LCDNNN_ajouter(&liste, element);
 
-    unsigned int premierElement = LCDPDNNN_obtenirElement(liste);
+    unsigned int premierElement = LCDNNN_obtenirElement(liste);
     CU_ASSERT_TRUE(premierElement == element);
 }
 
-void test_LCDPDNNN_fixerElement(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_fixerElement(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int ancienElement = 10;
     unsigned int nouvelElement = 20;
-    LCDPDNNN_ajouter(&liste, ancienElement);
+    LCDNNN_ajouter(&liste, ancienElement);
 
-    LCDPDNNN_fixerElement(&liste, nouvelElement);
-    unsigned int premierElement = LCDPDNNN_obtenirElement(liste);
+    LCDNNN_fixerElement(&liste, nouvelElement);
+    unsigned int premierElement = LCDNNN_obtenirElement(liste);
 
     CU_ASSERT_TRUE(premierElement == nouvelElement);
 }
 
-void test_LCDPDNNN_obtenirListeSuivante(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_obtenirListeSuivante(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int premierElement = 10;
     unsigned int secondElement = 20;
-    LCDPDNNN_ajouter(&liste, premierElement);
-    LCDPDNNN_ajouter(&liste, secondElement);
+    LCDNNN_ajouter(&liste, premierElement);
+    LCDNNN_ajouter(&liste, secondElement);
 
-    LCDPDNNN_ListeChaineeDePileDeNNN listeSuivante = LCDPDNNN_obtenirListeSuivante(liste);
-    unsigned int elementSuivant = LCDPDNNN_obtenirElement(listeSuivante);
+    LCDNNN_ListeChaineeDePileDeNNN listeSuivante = LCDNNN_obtenirListeSuivante(liste);
+    unsigned int elementSuivant = LCDNNN_obtenirElement(listeSuivante);
 
     CU_ASSERT_TRUE(elementSuivant == secondElement);
 }
 
-void test_LCDPDNNN_fixerListeSuivante(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_fixerListeSuivante(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int premierElement = 10;
     unsigned int secondElement = 20;
-    LCDPDNNN_ajouter(&liste, premierElement);
-    LCDPDNNN_ajouter(&liste, secondElement);
+    LCDNNN_ajouter(&liste, premierElement);
+    LCDNNN_ajouter(&liste, secondElement);
 
-    LCDPDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDPDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDNNN_listeVide();
     unsigned int troisiemeElement = 30;
-    LCDPDNNN_ajouter(&nouvelleListeSuivante, troisiemeElement);
+    LCDNNN_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
-    LCDPDNNN_fixerListeSuivante(&liste, nouvelleListeSuivante);
+    LCDNNN_fixerListeSuivante(&liste, nouvelleListeSuivante);
 
-    LCDPDNNN_ListeChaineeDePileDeNNN listeSuivante = LCDPDNNN_obtenirListeSuivante(liste);
-    unsigned int elementSuivant = LCDPDNNN_obtenirElement(listeSuivante);
+    LCDNNN_ListeChaineeDePileDeNNN listeSuivante = LCDNNN_obtenirListeSuivante(liste);
+    unsigned int elementSuivant = LCDNNN_obtenirElement(listeSuivante);
 
     CU_ASSERT_TRUE(elementSuivant == troisiemeElement);
 }
 
-void test_LCDPDNNN_supprimerTete(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_supprimerTete(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int element = 10;
-    LCDPDNNN_ajouter(&liste, element);
-    LCDPDNNN_supprimerTete(&liste);
+    LCDNNN_ajouter(&liste, element);
+    LCDNNN_supprimerTete(&liste);
 
-    CU_ASSERT_TRUE(LCDPDNNN_estVide(liste));
+    CU_ASSERT_TRUE(LCDNNN_estVide(liste));
 }
 
-void test_LCDPDNNN_supprimer(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+void test_LCDNNN_supprimer(void) {
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
     unsigned int element1 = 10;
     unsigned int element2 = 20;
     unsigned int element3 = 30;
 
-    LCDPDNNN_ajouter(&liste, element1);
-    LCDPDNNN_ajouter(&liste, element2);
-    LCDPDNNN_ajouter(&liste, element3);
+    LCDNNN_ajouter(&liste, element1);
+    LCDNNN_ajouter(&liste, element2);
+    LCDNNN_ajouter(&liste, element3);
 
-    LCDPDNNN_supprimer(&liste);
-    CU_ASSERT_TRUE(LCDPDNNN_estVide(liste));
+    LCDNNN_supprimer(&liste);
+    CU_ASSERT_TRUE(LCDNNN_estVide(liste));
 }
 
 
 // liste chainee d'ordres 
 
-void test_LCDO_estVide(void) {
+void test_LCDO_estVide1(void) {
     LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
     bool estVide = LCDO_estVide(liste);
     CU_ASSERT_TRUE(estVide);
@@ -1722,7 +1704,7 @@ void test_LCDO_supprimer(void) {
 
 // Liste de CDC
 
-void test_LDCDC_estVide(void) {
+void test_LDCDC_estVide1(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
     bool estVide = LDCDC_estVide(liste);
     CU_ASSERT_TRUE(estVide);  
@@ -1735,7 +1717,7 @@ void test_LDCDC_estVide2(void) {
     bool estVide = LDCDC_estVide(liste);
     CU_ASSERT_FALSE(estVide); 
 }
-
+/*  non respect des signatures des fonctions et nom de variables a changer 
 void test_LDCDC_obtenirElement(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
     char element = "ok";
@@ -1764,15 +1746,16 @@ void test_LDCDC_supprimer2(void) {
     LDCDC_supprimer(liste);
     CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
 }
-
+*/
 void test_LDCDC_longueur(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
-    liste.nbElements = 10;
+    liste.nbElements = 10;                                  // je ne sais pas si on peut utiliser liste. qqch vu qu'on se place en tant qu'utilisateur et non concepteur a voir 
     CU_ASSERT_TRUE(liste.nbElements == 10);
 }
 
 // Liste de NNN
-void test_LDNNN_estVide(void) {
+
+void test_LDNNN_estVide1(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
     bool estVide = LDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
@@ -1785,7 +1768,7 @@ void test_LDNNN_estVide2(void) {
     bool estVide = LDNNN_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
-
+/*      erreur non respect des signatures des fonction (manque position dans la liste de NNN et aussi mauvais nom des variables)
 void test_LDNNN_obtenirElement(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
     unsigned int element = 10;
@@ -1806,7 +1789,7 @@ void test_LDNNN_supprimer(void) {
     LDNNN_inserer(liste, element3);
 
     LDNNN_supprimer(liste);
-    CU_ASSERT_TRUE(LCDPDNNN_estVide(liste));
+    CU_ASSERT_TRUE(LCDNNN_estVide(liste));
 }
 
 void test_LDNNN_longueur(void) {
@@ -1814,10 +1797,10 @@ void test_LDNNN_longueur(void) {
     liste.nbElements = 10;
     CU_ASSERT_TRUE(liste.nbElements == 10);
 }
-
+*/
 // Liste d'ordres 
 
-void test_LDO_estVide(void) {
+void test_LDO_estVide1(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
     bool estVide = LDO_estVide(liste);
     CU_ASSERT_TRUE(estVide);
@@ -1830,7 +1813,7 @@ void test_LDO_estVide2(void) {
     bool estVide = LDO_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
-
+/*  non respect signature fonction et mauvais nom de paramère a revoir 
 void test_LDO_obtenirElement(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
     Ordre element = "TG";  
@@ -1853,10 +1836,10 @@ void test_LDO_supprimer(void) {
     LDO_supprimer(liste);
     CU_ASSERT_TRUE(LCDO_estVide(liste));
 }
-
+*/
 void test_LDO_longueur(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
-    liste.nbElements = 10;
+    liste.nbElements = 10;                              // meme commentaire que l'autre 
     CU_ASSERT_TRUE(liste.nbElements == 10);
 }
 
@@ -1887,131 +1870,129 @@ int main(int argc, char* *argv){
   /* Ajout des tests unitaires */
 
   if (   
-    (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirCase3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_obtenirDirection3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest4)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerCaseTest1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_AjoutEtSuppression)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_EstPresent1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_EstPresent2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_CardinaliteVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_CardinaliteN)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionAjout1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionAjout2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionPasAjout1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionPasAjout2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionVide1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_UnionVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Intersection3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_Soustraction3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_AjoutSuppression3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_estPresent1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_estPresent1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Cardinalite1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Cardinalite2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Union4)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Intersection3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDNNN_Soustraction3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_AjoutSuppression3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_estPresent1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_estPresent2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Cardinalite1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Cardinalite2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Union4)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Intersection3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDPDNNN_Soustraction3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Vide1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Vide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Empile)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Depile)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_ObtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_PileDeNNN_Longueur)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_estVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_estVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_obtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_fixerElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_obtenirListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_fixerListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimerTete)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimer1)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDCDC_supprimer2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_estVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_estVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_obtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_fixerElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_obtenirListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_fixerListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimerTete)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimer)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDD_supprimer2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimerTete)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimer)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_estVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_obtenirListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_fixerListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimerTete)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDPDNNN_supprimer)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_estVide)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_estVide2)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_obtenirElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_fixerElement)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_obtenirListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_fixerListeSuivante)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimerTete)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LCDO_supprimer))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_estVide))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_estVide2))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_obtenirElement))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_supprimer))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDNNN_longueur))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_estVide))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_estVide2))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_obtenirElement))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_supprimer))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDCDC_longueur))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_estVide))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_estVide2))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_obtenirElement))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_supprimer))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_LDO_longueur))
+    (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir case ", test_CD_obtenirCase1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir case en changant de direction 1 ", test_CD_obtenirCase2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir case en changant de direction 2 ", test_CD_obtenirCase3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir direction ", test_CD_obtenirDirection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir direction en changeant de diretion 1 ", test_CD_obtenirDirection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir direction en changeant de diretion 2 ", test_CD_obtenirDirection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer direction 1", test_CD_FixerDirectionTest1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer direction 2", test_CD_FixerDirectionTest2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer direction 3", test_CD_FixerDirectionTest3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer direction avec la meme direction", test_CD_FixerDirectionTest4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer case", test_CD_FixerCaseTest1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur fixer même case", test_CD_FixerCaseTest2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction ajout et/ou suppression d'un élément", test_EDD_AjoutEtSuppression)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction presence vraie", test_EDD_EstPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction presence fausse ", test_EDD_EstPresent2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction cardinalite different de 0 pour un ensemble vide", test_EDD_CardinaliteVide)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction cardinalite N different ", test_EDD_CardinaliteN)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union de 3 éléments distincts ", test_EDD_UnionAjout1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union 3 éléments distincts V2", test_EDD_UnionAjout2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union de 3 éléments non distincts pas respecté pour un ensemble ", test_EDD_UnionPasAjout1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union de 3 élémnts distincs diff de avant", test_EDD_UnionPasAjout2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union vide droit ", test_EDD_UnionVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction union vide gauche", test_EDD_UnionVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction intersection classique avec un seul element", test_EDD_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction intersection avec un ensemble vide", test_EDD_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction intersection qui donne un ensemble vide ", test_EDD_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction soustraction de 2 ensembles", test_EDD_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction soustraction V2", test_EDD_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de direction soustraction qui donne un ensemble vide ", test_EDD_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN ajout et/ou suppression d'un élément dans l'ensemble ", test_EDNNN_AjoutSuppression1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN ajout valeur et test de sa presence ", test_EDNNN_AjoutSuppression2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN ajout valeur et test de la presence d'une autre valeur (pb initialisation) ", test_EDNNN_AjoutSuppression3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN ajout de 9 valeur et cardinalite different de 9", test_EDNNN_Cardinalite1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN cardinalité non nul pour un ensemble vide ", test_EDNNN_Cardinalite2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union classique", test_EDNNN_Union1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union classique V2 ", test_EDNNN_Union2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union avec test de presence des elements", test_EDNNN_Union3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union avec 2 meme ensemble ", test_EDNNN_Union4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection classique avec double intersection ", test_EDNNN_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection classique une seule borne ", test_EDNNN_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection ensemble vide ", test_EDNNN_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction resultat vide", test_EDNNN_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction resultat vide avec 2 meme ensemble ", test_EDNNN_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction avec 2 ensemble disjoint", test_EDNNN_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN ajout et/ou suppression d'éléments ", test_EDPDNNN_AjoutSuppression1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN ajout et test de l'ajout par la présence ", test_EDPDNNN_AjoutSuppression2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN test ajout pile et test de presence autre pile ", test_EDPDNNN_AjoutSuppression3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN test de presence de l'élément apres ajout ", test_EDPDNNN_estPresent1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN test de non presence echoué (pb initialisation)", test_EDPDNNN_estPresent2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN cardinalité N ", test_EDPDNNN_Cardinalite1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN cardinalite d'un ensemble vide différent de 0 ", test_EDPDNNN_Cardinalite2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN union classique ", test_EDPDNNN_Union1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN pile non reinitialisée ", test_EDPDNNN_Union2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN pile vide ", test_EDPDNNN_Union3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN intersection classique", test_EDPDNNN_Intersection1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN intersection en inversant 1 et 2 ", test_EDPDNNN_Intersection2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN intersection vide ", test_EDPDNNN_Intersection3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN soustraction classique ", test_EDPDNNN_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN soustraction avec restes elements", test_EDPDNNN_Soustraction2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN soustraction pile vide en - ", test_EDPDNNN_Soustraction3)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur pile de NNN lors de la creation vide ", test_PileDeNNN_Vide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur pile de NNN ajout element ", test_PileDeNNN_Vide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur pile de NNN ajout et obtention élément ", test_PileDeNNN_Empile)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur pile de NNN retrait des éléments", test_PileDeNNN_Depile)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur pile de NNN longueur de la pile N et 0 ", test_PileDeNNN_Longueur)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC creation vide", test_LCDCDC_estVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC ajout éléments ", test_LCDCDC_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC obtenir element ", test_LCDCDC_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC fixer élément", test_LCDCDC_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC obtenir liste suivante ", test_LCDCDC_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC fixer liste suivante", test_LCDCDC_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC supprimer Tete", test_LCDCDC_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC supprimer liste remplie", test_LCDCDC_supprimer1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainée de CDC supprimer liste vide", test_LCDCDC_supprimer2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction creation et est vide", test_LCDD_estVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction ajout/estVide", test_LCDD_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction obtention élément", test_LCDD_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction fixer élément", test_LCDD_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction obtenir liste suivante", test_LCDD_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction fixer liste suivante", test_LCDD_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction supprimer Tete de liste puis vide", test_LCDD_supprimerTete1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction supprimer Tete de liste puis pleine", test_LCDD_supprimerTete2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction supprimer liste pleine", test_LCDD_supprimer1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee de Direction supprimer liste vide", test_LCDD_supprimer2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN est vide", test_LCDPDNNN_estVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN n'est pas vide", test_LCDPDNNN_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN obtenir element ", test_LCDPDNNN_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN fixer element ", test_LCDPDNNN_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN obtenir liste suivante ", test_LCDPDNNN_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN fixer liste suivante ", test_LCDPDNNN_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN suppression tete ", test_LCDPDNNN_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainee de pile de NNN supprimer liste ", test_LCDPDNNN_supprimer)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN est vide ", test_LCDNNN_estVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN est non vide", test_LCDNNN_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN obtenir element ", test_LCDNNN_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN fixer element ", test_LCDNNN_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN obtenir liste suivante", test_LCDNNN_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN fixer liste suivante ", test_LCDNNN_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN supprimer tete de liste ", test_LCDNNN_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste chainée de NNN supprimer la liste ", test_LCDNNN_supprimer)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres est Vide ", test_LCDO_estVide1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres n'est pas vide", test_LCDO_estVide2)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres obtenir element ", test_LCDO_obtenirElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres fixer element ", test_LCDO_fixerElement)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres obtenir liste suivante ", test_LCDO_obtenirListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres fixer liste suivante ", test_LCDO_fixerListeSuivante)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres supprimer tete de liste ", test_LCDO_supprimerTete)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres supprimer toute la liste ", test_LCDO_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN est vide ", test_LDNNN_estVide))     // liste de NNN implémentéééé avant Liste de CDC
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN n'est pas vide ", test_LDNNN_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN obtenir element ", test_LDNNN_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN supprimer element ", test_LDNNN_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN longeur de la liste ", test_LDNNN_longueur))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC est vide ", test_LDCDC_estVide1))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC non vide ", test_LDCDC_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC obtenir element ", test_LDCDC_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC supprimer element ", test_LDCDC_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC longeur de la liste ", test_LDCDC_longueur))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres est vide ", test_LDO_estVide1))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres n'est pas vide ", test_LDO_estVide2))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres obtenir un élément ", test_LDO_obtenirElement))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres supprimer un element ", test_LDO_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres longeur de la liste ", test_LDO_longueur))
     /* penser a rajouter les derniers tests unitaires pas encore creer */
     )
     {

@@ -29,13 +29,20 @@ typedef struct LDO_ListeDOrdre {
  * @return Une liste vide de type `LDO_ListeDOrdre`.
  */
 LDO_ListeDOrdre LDO_liste();
+	LDO_ListeDOrdre liste;
+	liste.lesElements = LDO_listeVide();
+	liste.nbElements = 0;
+	return liste;
+}
 
 /**
  * @brief Vérifie si une liste de `Ordre` est vide.
  * @param liste [E] La liste à vérifier.
  * @return `true` si la liste est vide, `false` sinon.
  */
-bool LDO_estVide(LDO_ListeDOrdre liste);
+bool LDO_estVide(LDO_ListeDOrdre liste){
+	return liste.nbElements == 0;
+}
 
 /**
  * @brief Insère un élément à une position donnée dans la liste.
@@ -45,7 +52,11 @@ bool LDO_estVide(LDO_ListeDOrdre liste);
  * @param position [E] La position où insérer l'élément.
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
-void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int position);
+void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int position){
+	decalerVersLaDroite(liste,position);	
+	(*liste).elements[position-1] = element;
+	(*liste).nbElements = (*liste).nbElements + 1;
+}
 
 /**
  * @brief Supprime un élément à une position donnée dans la liste.
@@ -54,7 +65,11 @@ void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int posi
  * @param position [E] La position de l'élément à supprimer.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position); 
+void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position){
+	decalerVersLaGauche(liste, position);
+	(*liste).nbElements = (*liste).nbElements - 1;
+
+}
 
 /**
  * @brief Obtient un élément à une position donnée dans la liste.
@@ -64,7 +79,9 @@ void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position);
  * @return L'élément à la position spécifiée.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position);
+unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
+	return liste.elements[position-1];
+}
 
 /**
  * @brief Retourne la longueur de la liste.
@@ -72,6 +89,8 @@ unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position);
  * @param liste [E] La liste dont on veut connaître la longueur.
  * @return Le nombre d'éléments dans la liste.
  */
-unsigned int LDO_longueur(LDO_ListeDOrdre liste);
+unsigned int LDO_longueur(LDO_ListeDOrdre liste){
+	return liste.nbElements;
+}
 
 #endif

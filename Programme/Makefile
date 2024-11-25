@@ -1,38 +1,39 @@
-SRCDIR=src
-BINDIR=bin
+# Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
+SRCDIR = src
+BINDIR = bin
 TESTDIR = test
-INCLUDEDIR=include
+INCLUDEDIR = include
+
+EXEC = $(BINDIR)/total
+TEST_SOURCES = $(SRCDIR)/tests/TU.c $(SRCDIR)/tests/TuType.c
+TESTS = $(TEST_SOURCES:$(SRCDIR)/tests/%.c=$(TESTDIR)/%)
+
+
+# Compilateur gcc et options de debeugage et de warning obligatoires 
 CC = gcc
 AR = ar
-CFLAGS=-Wall -pedantic -g
-LDFLAGS=-lcunit -lm -lc
-EXEC=$(BINDIR)/total
-TESTS = $(TESTDIR)/testUnitaire
+CFLAGS = -Wall -pedantic -g
+LDFLAGS = -lcunit -lm -lc
 
+# liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
+all: $(EXEC)
 
-# all pour l'exe global du make file 
-all :   $(EXEC) $(TESTS)
+$(EXEC): $(SRCDIR)/main.o
+	$(CC) -o $@ $^ $(LDFLAGS)
 
-# fichiers main
-$(EXEC) : $(SRCDIR)/main.o 
-	$(CC)  -o $@ $^ $(LDFLAGS)
-# $@ correspond au nom du fichier en cours 
+# Compilation des tests unitaires
+tu: $(TESTS)
 
-# fichiers TU
-$(TESTS) : $(SRCDIR)/tests/TU.o
-	$(CC)  -o $@ $^ $(LDFLAGS)
+$(TESTDIR)/%: $(SRCDIR)/tests/%.c
+	@mkdir -p $(TESTDIR)
+	$(CC) -o $@ $^ $(LDFLAGS) -I$(INCLUDEDIR)
 
+$(SRCDIR)/%.o: $(SRCDIR)/%.c
+	$(CC) -o $@ -c $< $(CFLAGS) -I$(INCLUDEDIR)
 
-# executé pour tous les fichiers %.o et %.c dans src avec inclusion de leurs .h (include)
-$(SRCDIR)/%.o : $(SRCDIR)/%.c
-	$(CC) -o $@ -c $< $(CFLAGS) -I$(INCLUDEDIR) 	
-# $< 	 --> trouve le premiers ficher correcpondant 
-
-
-# suppression des fichiers crée apres compilation (dans TU / src / Types mais aussi /bin et /test)
-clean :
+clean:
 	rm -rf $(BINDIR)/*
 	rm -rf $(TESTDIR)/*
-	rm -rf $(SRCDIR)/*.o
-	rm -rf $(SRCDIR)/tests/*.o
-	rm -rf $(SRCDIR)/Types/*.o
+	rm -f $(SRCDIR)/*.o
+	rm -f $(SRCDIR)/tests/*.o
+	rm -f $(SRCDIR)/Types/*.o

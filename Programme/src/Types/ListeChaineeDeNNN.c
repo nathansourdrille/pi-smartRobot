@@ -33,7 +33,11 @@ typedef LCDNNN_Noeud* LCDNNN_ListeChaineeDeNNN;
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
+ 
+ #define LCDNNN_ERREUR_MEMOIRE 1
+ 
 LCDNNN_ListeChaineeDeNNN LCDNNN_listeVide(){
+	errno=0;
 	return NULL;
 }
 
@@ -43,6 +47,7 @@ LCDNNN_ListeChaineeDeNNN LCDNNN_listeVide(){
  * @return `true` si la liste est vide, `false` sinon.
  */
 bool LCDNNN_estVide(LCDNNN_ListeChaineeDeNNN uneListe){
+	errno=0;
 	return uneListe == NULL;
 }
 /**
@@ -51,16 +56,16 @@ bool LCDNNN_estVide(LCDNNN_ListeChaineeDeNNN uneListe){
  * @param element [E] L'élément à ajouter (de type `unsigned int`).
  */
 void LCDNNN_ajouter(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){
-	LCDNNN_ListeChaineDeNNN temp = *uneListe;
-	LCDNNN_ListeChaineDeNNN nouveauNoeud = (LCDNNN_ListeChaineeDeNNN)malloc(sizeof(LCDNNN_Noeud));
-	if (!nouveauNoeud){
-		exit(EXIT_FAILURE);
+	LCDNNN_ListeChaineeDeNNN pNoeud = (LCDNNN_ListeChaineeDeNNN)malloc(sizeof(LCDNNN_Noeud));
+	if (pNoeud!=NULL){
+	errno = 0;
+	pNoeud -> element = element
+	pNoeud -> listeSuivante = *uneListe;
+	*uneListe = pNoeud;
 	}
-	
-	LCDNNN_fixerElement(&nouveauNoeud, element);
-	LCDNNN_fixerListeSuivante(&nouveauNoeud, temp);
-	
-	*uneListe = nouveauNoeud;
+	else{
+	errno=LCDNNN_ERREUR_MEMOIRE;
+	}
 }
 
 /**
@@ -71,6 +76,7 @@ void LCDNNN_ajouter(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){
  */
 unsigned int LCDNNN_obtenirElement(LCDNNN_ListeChaineeDeNNN uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDNNN_estVide(uneListe));
+	errno=0;
 	return uneListe->element;
 }
 /**
@@ -81,6 +87,7 @@ unsigned int LCDNNN_obtenirElement(LCDNNN_ListeChaineeDeNNN uneListe){ /* assert
  */
 void LCDNNN_fixerElement(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){/* assert : estVide(uneListe) */
 	assert(!LCDNNN_estVide(*UneListe));
+	errno=0;
 	(*uneListe)->element = element;
 }
 /**
@@ -91,6 +98,7 @@ void LCDNNN_fixerElement(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int elemen
  */
 LCDNNN_ListeChaineeDeNNN LCDNNN_obtenirListeSuivante(LCDNNN_ListeChaineeDeNNN uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDNNN_estVide(uneListe));
+	errno=0;
 	return uneListe->listeSuivante;
 }
 /**
@@ -101,6 +109,7 @@ LCDNNN_ListeChaineeDeNNN LCDNNN_obtenirListeSuivante(LCDNNN_ListeChaineeDeNNN un
  */
 void LCDNNN_fixerListeSuivante(LCDNNN_ListeChaineeDeNNN *uneListe, LCDNNN_ListeChaineeDeNNN nelleSuite){ /* assert : estVide(uneListe) */
 	assert(!LCDNNN_estVide(*uneListe));
+	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
 }
 /**
@@ -109,8 +118,10 @@ void LCDNNN_fixerListeSuivante(LCDNNN_ListeChaineeDeNNN *uneListe, LCDNNN_ListeC
  * @pre La liste ne doit pas être vide.
  */
 void LCDNNN_supprimerTete(LCDNNN_ListeChaineeDeNNN *uneListe){ /* assert : estVide(uneListe) */
+	LCDNNN_ListeChaineeDeNNN temp;
 	assert(!LCDNNN_estVide(*UneListe));
-	LCDNNN_Noeud *temp = *uneListe;
+	errno=0;
+	temp=*uneListe; 
 	*uneListe = LCDNNN_obtenirListeSuivante(*UneListe);
 	free(temp);
 }
@@ -119,8 +130,10 @@ void LCDNNN_supprimerTete(LCDNNN_ListeChaineeDeNNN *uneListe){ /* assert : estVi
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  */
 void LCDNNN_supprimer(LCDNNN_ListeChaineeDeNNN *uneListe){
-	while (!LCDNNN_estVide(*uneListe)){
+	errno=0;
+	if (!LCDNNN_estVide(*uneListe)){
 		LCDNNN_supprimerTete(uneListe);
+		LCDNNN_supprimer(uneListe);
 	}
 }
 

@@ -36,7 +36,7 @@ typedef LCDD_Noeud* LCDD_ListeChaineeDeDirection;
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
-LCDD_ListeChaineeDeDirection LCDD_listeVide();
+LCDD_ListeChaineeDeDirection LCDD_listeVide(){
 	errno=0;
 	return NULL;
 }
@@ -58,7 +58,7 @@ bool LCDD_estVide(LCDD_ListeChaineeDeDirection uneListe){
  * @param element [E] L'élément de type Direction à ajouter.
  */
 void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){
-		LCDD_ListeChaineeDeDirection pNoeud = (LCDD_ListeChaineeDeDirection)malloc(sizeof(LCDNNN_Noeud));
+		LCDD_ListeChaineeDeDirection pNoeud = (LCDD_ListeChaineeDeDirection)malloc(sizeof(LCDD_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
 	pNoeud -> element = element

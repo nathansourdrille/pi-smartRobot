@@ -6,6 +6,8 @@
 #ifndef LISTECHAINEEDENNN
 #define LISTECHAINEEDENNN
 
+#define LCDNNN_ERREUR_MEMOIRE 1
+
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
@@ -33,8 +35,6 @@ typedef LCDNNN_Noeud* LCDNNN_ListeChaineeDeNNN;
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
- 
- #define LCDNNN_ERREUR_MEMOIRE 1
  
 LCDNNN_ListeChaineeDeNNN LCDNNN_listeVide(){
 	errno=0;

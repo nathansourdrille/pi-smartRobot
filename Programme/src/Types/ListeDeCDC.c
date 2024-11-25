@@ -28,15 +28,21 @@ typedef struct LDCDC_ListeDeCDC {
  * @brief Initialise une liste de `CDC` vide.
  * @return Une liste vide de type `LDCDC_ListeDeCDC`.
  */
-LDCDC_ListeDeCDC LDCDC_liste();
+LDCDC_ListeDeCDC LDCDC_liste(){
+	LDCDC_ListeDeCDC liste;
+	liste.lesElements = LCDCDC_listeVide();
+	liste.nbElements = 0;
+	return liste;
+}
 
 /**
  * @brief Vérifie si une liste de `CDC` est vide.
  * @param liste [E] La liste à vérifier.
  * @return `true` si la liste est vide, `false` sinon.
  */
-bool LDCDC_estVide(LDCDC_ListeDeCDC liste);
-
+bool LDCDC_estVide(LDCDC_ListeDeCDC liste){
+	return liste.nbElements == 0;
+}
 /**
  * @brief Insère un élément à une position donnée dans la liste.
  * 
@@ -45,7 +51,11 @@ bool LDCDC_estVide(LDCDC_ListeDeCDC liste);
  * @param position [E] La position où insérer l'élément.
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
-void LDCDC_inserer(LDCDC_ListeDeCDC *liste, unsigned int element, unsigned int position); 
+void LDCDC_inserer(LDCDC_ListeDeCDC *liste, unsigned int element, unsigned int position){
+	decalerVersLaDroite(liste,position);	
+	(*liste).elements[position-1] = element;
+	(*liste).nbElements = (*liste).nbElements + 1;
+}
 
 /**
  * @brief Supprime un élément à une position donnée dans la liste.
@@ -54,7 +64,11 @@ void LDCDC_inserer(LDCDC_ListeDeCDC *liste, unsigned int element, unsigned int p
  * @param position [E] La position de l'élément à supprimer.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-void LDCDC_supprimer(LDCDC_ListeDeCDC *liste, unsigned int position); 
+void LDCDC_supprimer(LDCDC_ListeDeCDC *liste, unsigned int position){
+	decalerVersLaGauche(liste, position);
+	(*liste).nbElements = (*liste).nbElements - 1;
+
+}
 
 /**
  * @brief Obtient un élément à une position donnée dans la liste.
@@ -64,7 +78,9 @@ void LDCDC_supprimer(LDCDC_ListeDeCDC *liste, unsigned int position);
  * @return L'élément à la position spécifiée.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position); 
+unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position){
+	return liste.elements[position-1];
+}
 
 /**
  * @brief Retourne la longueur de la liste.
@@ -72,6 +88,8 @@ unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position)
  * @param liste [E] La liste dont on veut connaître la longueur.
  * @return Le nombre d'éléments dans la liste.
  */
-unsigned int LDCDC_longueur(LDCDC_ListeDeCDC liste);
+unsigned int LDCDC_longueur(LDCDC_ListeDeCDC liste){
+	return liste.nbElements;
+}
 
 #endif

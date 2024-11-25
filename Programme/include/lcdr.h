@@ -7,5 +7,6 @@ void afficherVirageDroite( int lcdHandle);
 void afficherVirageGauche( int lcdHandle);
 void afficherIntersection(int lcdHandle);
 void afficherArretUrgence(int lcdHandle);
+void afficherFin(int lcdHandle);
 
 #endif

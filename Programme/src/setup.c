@@ -2,16 +2,19 @@
 
 void setupBranchement() {
 	wiringPiSetupGpio();
-	pinMode(moteurEnG,PWM_OUTPUT);
+	pinMode(moteurEnG,PWM_OUTPUT);//moteurs
 	pinMode(moteurEnD,PWM_OUTPUT);
 	pinMode(moteurGb1,OUTPUT);
 	pinMode(moteurGb2,OUTPUT);
 	pinMode(moteurDb1,OUTPUT);
 	pinMode(moteurDb2,OUTPUT);
-	pinMode(capteurAr, INPUT);
+	pinMode(capteurAr, INPUT);//captligne
 	pinMode(capteurAv, INPUT);
 	pinMode(capteurD, INPUT);
 	pinMode(capteurG, INPUT);
+	pinMode(BUZZ, OUTPUT);//buzzer
+	pinMode(Echo, INPUT);//captObstacle
+	pinMode(Trig, OUTPUT);  
 }
 
 

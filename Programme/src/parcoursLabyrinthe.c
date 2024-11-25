@@ -6,8 +6,11 @@
 #include "lcdr.h"
 #include "setup.h"
 
-int obstacle = 0;
-float distance = 0;
+int obstacle = 0;//obstacle devant?
+float distance = 0;//distance mesurer par les capteurs ultrason
+int situation = 0;// situation actuelle (on avance, on tourne a droite ou a gauche, fin du parcours)
+int lcdHandle = 0;//lcd variable
+int vitesse = 0;//vitesse du robot
 
 PI_THREAD(arretDUrgence){
 while(1){
@@ -25,59 +28,71 @@ while(1){
     return 0;
 }
 
+PI_THREAD(lcd){
+    while(1){
+      if(obstacle == 1){
+        distance = distanceMesure();
+        afficherArretUrgence(lcdHandle,distance);
+      }
+      else if(situation == 4){
+        afficherFin(lcdHandle);
+      }
+      else if(situation == 3){
+        afficherVirageGauche(lcdHandle);
+      }
+      else if(situation == 2){
+        afficherVirageDroite(lcdHandle);
+      }
+      else if(situation == 1){
+        afficherAvancer(lcdHandle);
+      }
+      else if(situation == 0){
+        afficherIntersection(lcdHandle);
+      }
+      delay(500);
+    }
+    return 0;
+}
 
-void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
+void parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
   
+  lcdHandle = lcdHandleInput;
+  vitesse = vitesseInput;
+
   piThreadCreate(arretDUrgence);
+  piThreadCreate(lcd);
 
   ordre unOrdre;
   unsigned int i = 1;
   
-  setupBranchement();
-  
-    return;void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>){
-
-  
-  do{
+  while(unOrdre != .){
     unOrdre = obtenirElement(laListeDOrdres,i);
-    switch (unOrdre){
-        case A:
-	  //Pour le multithreading: Je pense qu'il faut changer le avancer pour qu'il retourne la detection d'une ligne ou la fin du labyrinthe
-	  //Et c'est ici qu'on gere la fin du avancer. On fait une boucle jusqu'a detection ligne ou finlab. Cela nous permettrait de check la variable globale à chaque fois et arreter le robot si il faut
-	  afficherEcranLCD("Avance");
-  	  avancer();
-    	  break;
-        case D:
-	  afficherEcranLCD("Tourne a droite");
-	  tourner(DROITE);
-	  break;
-        case G:
-	  afficherEcranLCD("Tourne a gauche");
-	  tourner(GAUCHE);
-	  break;
-        default:
-	  break;
+    while(detectionIntersection() != 1){
+      if(obstacle == 0){
+        switch (unOrdre){
+          case A:
+            situation = 1;//avancer
+            avancer(vitesse, situation);
+            break;
+          case D:
+            situation = 2;//droite
+            tourner(DROITE, vitesse, situation);
+            break;
+          case G:
+            situation = 3;//gauche
+            tourner(GAUCHE, vitesse, situation);
+            break;
+          default:
+            break;
+        }
+      }
     }
     i=i+1;
-  } while(unOrdre != .);
+    situation = 0;//intersection
+  }
+  situation = 4;//fin du parcours
   setupMoteur(0,0,1,1,0);
-  afficherEcranLCD("Fin du parcours");
-  signalSonore();
 }
-
-
-
-
-PI_THREAD(arretDUrgence) 
-  //affectation d'un pin
-  // Boucle while(1)
-    //si valeur depassée
-      //mettre variable globale à 1
-      //setup moteur : 0 , afficherEcranLCD : 0 ,signal sonor
-      //attendre 100ms
-    //sinon
-      //mettre variable globale à 0
-    //fin si
   
   
 

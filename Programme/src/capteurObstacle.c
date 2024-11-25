@@ -1,10 +1,5 @@
 #include "capteurobstacle.h" 
-
-void ultraInit()  
-{  
-	pinMode(Echo, INPUT);  
-	pinMode(Trig, OUTPUT);  
-}  
+#include "setup.h"
 
 float distanceMesure()  
 {  

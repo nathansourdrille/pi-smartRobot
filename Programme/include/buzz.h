@@ -12,9 +12,7 @@
 #include <softPwm.h>
 #include <sys/time.h> 
 
-#define BUZZ 40
-
-void initbuzz();
+void initBuzz();
 void buzz();
 void debuzz();
 

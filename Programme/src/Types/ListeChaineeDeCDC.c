@@ -35,7 +35,7 @@ typedef LCDCDC_Noeud* LCDC_ListeChaineeDeCDC;
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
-LCDCDC_ListeChaineeDeCDC LCDCDC_listeVide();
+LCDCDC_ListeChaineeDeCDC LCDCDC_listeVide(){
 	errno=0;
 	return NULL;
 }
@@ -45,7 +45,7 @@ LCDCDC_ListeChaineeDeCDC LCDCDC_listeVide();
  * @param uneListe [E] La liste chaînée à vérifier.
  * @return `true` si la liste est vide, `false` sinon.
  */
-bool LCDCDC_estVide(LCDCDC_ListeChaineeDeCDC uneListe);
+bool LCDCDC_estVide(LCDCDC_ListeChaineeDeCDC uneListe){
 	errno=0;
 	return uneListe == NULL;
 }
@@ -54,7 +54,7 @@ bool LCDCDC_estVide(LCDCDC_ListeChaineeDeCDC uneListe);
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément à ajouter.
  */
-void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int element);
+void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int element){
 	LCDCDC_ListeChaineeDeCDC pNoeud = (LCDCDC_ListeChaineeDeCDC)malloc(sizeof(LCDCDC_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
@@ -74,7 +74,7 @@ void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int element);
  * @return L'élément du premier nœud.
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe); /* assert : estVide(uneListe) */
+unsigned int LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDCDC_estVide(uneListe));
 	errno=0;
 	return uneListe->element;
@@ -86,7 +86,7 @@ unsigned int LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe); /* assert
  * @param element [E] Le nouvel élément à stocker.
  * @pre La liste ne doit pas être vide.
  */
-void LCDCDC_fixerElement(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int element); /* assert : estVide(uneListe) */
+void LCDCDC_fixerElement(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int element){ /* assert : estVide(uneListe) */
 	assert(!LCDCDC_estVide(*UneListe));
 	errno=0;
 	(*uneListe)->element = element;
@@ -98,7 +98,7 @@ void LCDCDC_fixerElement(LCDCDC_ListeChaineeDeCDC *uneListe, unsigned int elemen
  * @return La liste chaînée suivante.
  * @pre La liste ne doit pas être vide.
  */
-LCDCDC_ListeChaineeDeCDC LCDCDC_obtenirListeSuivante(LCDCDC_ListeChaineeDeCDC uneListe); /* assert : estVide(uneListe) */
+LCDCDC_ListeChaineeDeCDC LCDCDC_obtenirListeSuivante(LCDCDC_ListeChaineeDeCDC uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDCDC_estVide(uneListe));
 	errno=0;
 	return uneListe->listeSuivante;
@@ -110,7 +110,7 @@ LCDCDC_ListeChaineeDeCDC LCDCDC_obtenirListeSuivante(LCDCDC_ListeChaineeDeCDC un
  * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
  * @pre La liste ne doit pas être vide.
  */
-void LCDCDC_fixerListeSuivante(LCDCDC_ListeChaineeDeCDC *uneListe, LCDCDC_ListeChaineeDeCDC nelleSuite); /* assert : estVide(uneListe) */
+void LCDCDC_fixerListeSuivante(LCDCDC_ListeChaineeDeCDC *uneListe, LCDCDC_ListeChaineeDeCDC nelleSuite){ /* assert : estVide(uneListe) */
 	assert(!LCDCDC_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
@@ -120,7 +120,7 @@ void LCDCDC_fixerListeSuivante(LCDCDC_ListeChaineeDeCDC *uneListe, LCDCDC_ListeC
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @pre La liste ne doit pas être vide.
  */
-void LCDCDC_supprimerTete(LCDCDC_ListeChaineeDeCDC *uneListe); /* assert : estVide(uneListe) */
+void LCDCDC_supprimerTete(LCDCDC_ListeChaineeDeCDC *uneListe){ /* assert : estVide(uneListe) */
 	LCDCDC_ListeChaineeDeCDC temp;
 	assert(!LCDCDC_estVide(*UneListe));
 	errno=0;
@@ -133,7 +133,7 @@ void LCDCDC_supprimerTete(LCDCDC_ListeChaineeDeCDC *uneListe); /* assert : estVi
  * @brief Supprime tous les nœuds de la liste chaînée.
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  */
-void LCDCDC_supprimer(LCDCDC_ListeChaineeDeCDC *uneListe);
+void LCDCDC_supprimer(LCDCDC_ListeChaineeDeCDC *uneListe){
 	errno=0;
 	if (!LCDCDC_estVide(*uneListe)){
 		LCDCDC_supprimerTete(uneListe);

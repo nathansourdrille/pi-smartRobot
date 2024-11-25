@@ -37,7 +37,7 @@ int float_egaux(float a, float b, float epsilon) {
 void test_CD_obtenirCase1(void){
 
     unsigned int case = 3 ;
-    Direction direction = "AV";
+    Direction direction = "D";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
@@ -50,7 +50,7 @@ void test_CD_obtenirCase1(void){
 void test_CD_obtenirCase2(void){
 
     unsigned int case = 5 ;
-    Direction direction = "TG";
+    Direction direction = "G";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
@@ -63,7 +63,7 @@ void test_CD_obtenirCase2(void){
 void test_CD_obtenirCase3(void){
 
     unsigned int case = 6 ;
-    Direction direction = "TD";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
@@ -76,12 +76,12 @@ void test_CD_obtenirCase3(void){
 void test_CD_obtenirDirection1(void){
 
     unsigned int case = 6 ;
-    Direction direction = "TD";
+    Direction direction = "D";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
     Direction resultat;
-    Direction resultatAttendu = "TD";
+    Direction resultatAttendu = "D";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -90,12 +90,12 @@ void test_CD_obtenirDirection1(void){
 void test_CD_obtenirDirection2(void){
 
     unsigned int case = 5 ;
-    Direction direction = "TG";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
     Direction resultat;
-    Direction resultatAttendu = "TG";
+    Direction resultatAttendu = "H";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -103,12 +103,12 @@ void test_CD_obtenirDirection2(void){
 void test_CD_obtenirDirection3(void){
 
     unsigned int case = 9 ;
-    Direction direction = "AV";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
     Direction resultat;
-    Direction resultatAttendu = "AV";
+    Direction resultatAttendu = "H";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -116,15 +116,15 @@ void test_CD_obtenirDirection3(void){
 void test_CD_FixerDirectionTest1(void){
 
     unsigned int case = 6 ;
-    Direction direction = "AV";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
-    Direction nouvelleDirection = "TG";
+    Direction nouvelleDirection = "B";
 
     CD_fixerDirection(&cd, nouvelleDirection);
     Direction resultat;
-    Direction resultatAttendu = "TG";
+    Direction resultatAttendu = "B";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -132,15 +132,15 @@ void test_CD_FixerDirectionTest1(void){
 void test_CD_FixerDirectionTest2(void){
 
     unsigned int case = 5 ;
-    Direction direction = "AV";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
-    Direction nouvelleDirection = "TD";
+    Direction nouvelleDirection = "G";
 
     CD_fixerDirection(&cd, nouvelleDirection);
     Direction resultat;
-    Direction resultatAttendu = "TD";
+    Direction resultatAttendu = "G";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -148,15 +148,15 @@ void test_CD_FixerDirectionTest2(void){
 void test_CD_FixerDirectionTest3(void){
 
     unsigned int case = 2 ;
-    Direction direction = "TG";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
-    Direction nouvelleDirection = "TD";
+    Direction nouvelleDirection = "D";
 
     CD_fixerDirection(&cd, nouvelleDirection);
     Direction resultat;
-    Direction resultatAttendu = "TD";
+    Direction resultatAttendu = "D";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
@@ -164,55 +164,24 @@ void test_CD_FixerDirectionTest3(void){
 void test_CD_FixerDirectionTest4(void){
 
     unsigned int case = 2 ;
-    Direction direction = "TG";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
-    Direction nouvelleDirection = "AV";
+    Direction nouvelleDirection = "H";
 
     CD_fixerDirection(&cd, nouvelleDirection);
     Direction resultat;
-    Direction resultatAttendu = "AV";
+    Direction resultatAttendu = "H";
     resultat =  CD_obtenirDirection(cd);
     CU_ASSERT_TRUE(resultat == resultatAttendu);
 }
 
-void test_CD_FixerDirectionTest5(void){
-
-    unsigned int case = 2 ;
-    Direction direction = "TD";
-    CD_caseEtDirection cd;
-    cd = CD_caseEtDirection(case,direction);
-
-    Direction nouvelleDirection = "TG";
-
-    CD_fixerDirection(&cd, nouvelleDirection);
-    Direction resultat;
-    Direction resultatAttendu = "TG";
-    resultat =  CD_obtenirDirection(cd);
-    CU_ASSERT_TRUE(resultat == resultatAttendu);
-}
-
-void FixerDirectionTest6(void){
-
-    unsigned int case = 2 ;
-    Direction direction = "TD";
-    CD_caseEtDirection cd;
-    cd = CD_caseEtDirection(case,direction);
-
-    Direction nouvelleDirection = "AV";
-
-    CD_fixerDirection(&cd, nouvelleDirection);
-    Direction resultat;
-    Direction resultatAttendu = "AV";
-    resultat =  CD_obtenirDirection(cd);
-    CU_ASSERT_TRUE(resultat == resultatAttendu);
-}
 
 void test_CD_FixerCaseTest1(void){
 
     unsigned int case = 2 ;
-    Direction direction = "TD";
+    Direction direction = "H";
     CD_caseEtDirection cd;
     cd = CD_caseEtDirection(case,direction);
 
@@ -235,7 +204,7 @@ void test_EDD_AjoutEtSuppression(void){
     EnsembleDeDirection = EDD_ensemble();
     ensemble2 = EDD_ensemble();
 
-    Direction directionVoulue = "AV";
+    Direction directionVoulue = "H";
 
     EDD_ajouter(&EnsembleDeDirection,directionVoulue);
     EDD_retirer(&EnsembleDeDirection,directionVoulue);
@@ -250,7 +219,7 @@ void test_EDD_EstPresent1(void){
     EnsembleDeDirection = EDD_ensemble();
     ensemble2 = EDD_ensemble();
 
-    Direction directionVoulue = "AV";
+    Direction directionVoulue = "B";
 
     bool resultatAttendu = true;
     bool resultat;
@@ -265,8 +234,8 @@ void test_EDD_EstPresent2(void){
     EDD_EnsembleDeDirection EnsembleDeDirection;
     EnsembleDeDirection = EDD_ensemble();
 
-    Direction directionVoulue = "AV";
-    Direction directionDemandee = "TG";
+    Direction directionVoulue = "H";
+    Direction directionDemandee = "B";
 
     bool resultatAttendu = false;
     bool resultat;
@@ -294,8 +263,8 @@ void test_EDD_CardinaliteN(void){
 
     unsigned int resultat;
     unsigned int resultatAttendu = 2;
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"B");
 
 
     resultat = EDD_cardinalite(EDD_EnsembleDeDirection unEnsemble);
@@ -307,11 +276,11 @@ void test_EDD_UnionAjout1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"H");
+    EDD_ajouter(&EnsembleDeDirection1,"B");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection2,"TG");
+    EDD_ajouter(&EnsembleDeDirection2,"D");
 
     EDD_EnsembleDeDirection total;
     total = EDD_unionEnsemble(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -321,20 +290,20 @@ void test_EDD_UnionAjout1(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1 + cardinalite2);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"B"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"D"));
 }
 
 void test_EDD_UnionAjout2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"G");
+    EDD_ajouter(&EnsembleDeDirection1,"D");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection2,"TG");
+    EDD_ajouter(&EnsembleDeDirection2,"H");
 
     EDD_EnsembleDeDirection total;
     total = EDD_unionEnsemble(EnsembleDeDirection2,EnsembleDeDirection1);
@@ -344,20 +313,20 @@ void test_EDD_UnionAjout2(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1 + cardinalite2);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"D"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
 }
 
 void test_EDD_UnionPasAjout1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"H");
+    EDD_ajouter(&EnsembleDeDirection1,"G");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection2,"TD");
+    EDD_ajouter(&EnsembleDeDirection2,"G");
 
     EDD_EnsembleDeDirection total;
     total = EDD_unionEnsemble(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -367,19 +336,19 @@ void test_EDD_UnionPasAjout1(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1)
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
 }
 
 void test_EDD_UnionPasAjout2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"G");
+    EDD_ajouter(&EnsembleDeDirection1,"B");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection2,"TD");
+    EDD_ajouter(&EnsembleDeDirection2,"B");
 
     EDD_EnsembleDeDirection total;
     total = EDD_unionEnsemble(EnsembleDeDirection2,EnsembleDeDirection1);
@@ -389,16 +358,16 @@ void test_EDD_UnionPasAjout2(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1)
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"B"));
 }
 
 void test_EDD_UnionVide1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"B");
+    EDD_ajouter(&EnsembleDeDirection1,"G");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
 
@@ -410,16 +379,16 @@ void test_EDD_UnionVide1(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"B"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
 }
 
 void test_EDD_UnionVide2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection1,"AV");
-    EDD_ajouter(&EnsembleDeDirection1,"TD");
+    EDD_ajouter(&EnsembleDeDirection1,"G");
+    EDD_ajouter(&EnsembleDeDirection1,"D");
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
 
@@ -431,8 +400,8 @@ void test_EDD_UnionVide2(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"D"));
 }
 
 
@@ -440,12 +409,12 @@ void test_EDD_Intersection1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"B");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"B");
 
     EDD_EnsembleDeDirection total;
     total = EDD_intersection(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -455,8 +424,8 @@ void test_EDD_Intersection1(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite2);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"AV"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"B"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"H"));
 }
 
 
@@ -464,8 +433,8 @@ void test_EDD_Intersection2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"B");
+    EDD_ajouter(&EnsembleDeDirection,"H");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
@@ -478,26 +447,26 @@ void test_EDD_Intersection2(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite2);
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"B"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
 void test_EDD_Intersection3(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"G");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TD");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"D");
 
     EDD_EnsembleDeDirection EnsembleDeDirection3;
     EnsembleDeDirection3 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
+    EDD_ajouter(&EnsembleDeDirection,"H");
 
     EDD_EnsembleDeDirection total;
     total = EDD_intersection(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -506,9 +475,9 @@ void test_EDD_Intersection3(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite3);
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"G"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
 
@@ -516,17 +485,17 @@ void test_EDD_Soustraction1(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"G");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TD");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"D");
 
     EDD_EnsembleDeDirection EnsembleDeDirection3;
     EnsembleDeDirection3 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"G");
 
     EDD_EnsembleDeDirection total;
     total = EDD_soustraction(EnsembleDeDirection1,EnsembleDeDirection2);
@@ -535,9 +504,9 @@ void test_EDD_Soustraction1(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite3);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
 
@@ -545,8 +514,8 @@ void test_EDD_Soustraction2(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"G");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
@@ -558,17 +527,17 @@ void test_EDD_Soustraction2(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite1);
-    CU_ASSERT_TRUE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_TRUE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"G"));
+    CU_ASSERT_TRUE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
 void test_EDD_Soustraction3(void){
 
     EDD_EnsembleDeDirection EnsembleDeDirection1;
     EnsembleDeDirection1 = EDD_ensemble();
-    EDD_ajouter(&EnsembleDeDirection,"AV");
-    EDD_ajouter(&EnsembleDeDirection,"TG");
+    EDD_ajouter(&EnsembleDeDirection,"H");
+    EDD_ajouter(&EnsembleDeDirection,"G");
 
     EDD_EnsembleDeDirection EnsembleDeDirection2;
     EnsembleDeDirection2 = EDD_ensemble();
@@ -580,9 +549,9 @@ void test_EDD_Soustraction3(void){
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
     CU_ASSERT_TRUE(total == cardinalite2);
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TG"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"AV"));
-    CU_ASSERT_FALSE(EDD_estPresent(total,"TD"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"G"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"H"));
+    CU_ASSERT_FALSE(EDD_estPresent(total,"D"));
 }
 
 // Ensemble de NNN 
@@ -1370,7 +1339,7 @@ void test_LCDD_estVide(void) {
 
 void test_LCDD_estVide2(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    direction element = "TG";
+    direction element = "G";
     LCDD_ajouter(&liste, element);
     bool estVide = LCDD_estVide(liste);
     CU_ASSERT_FALSE(estVide);
@@ -1378,7 +1347,7 @@ void test_LCDD_estVide2(void) {
 
 void test_LCDD_obtenirElement(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    direction element = "TG";
+    direction element = "G";
     LCDD_ajouter(&liste, element);
 
     Direction premierElement = LCDD_obtenirElement(liste);
@@ -1387,8 +1356,8 @@ void test_LCDD_obtenirElement(void) {
 
 void test_LCDD_fixerElement(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    Direction ancienElement = "TG";
-    Direction nouvelElement = "TD";
+    Direction ancienElement = "G";
+    Direction nouvelElement = "D";
     LCDD_ajouter(&liste, ancienElement);
 
     LCDD_fixerElement(&liste, nouvelElement);
@@ -1399,8 +1368,8 @@ void test_LCDD_fixerElement(void) {
 
 void test_LCDD_obtenirListeSuivante(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    Direction premierElement = "TG";
-    Direction secondElement = "TD";
+    Direction premierElement = "G";
+    Direction secondElement = "D";
     LCDD_ajouter(&liste, premierElement);
     LCDD_ajouter(&liste, secondElement);
 
@@ -1412,13 +1381,13 @@ void test_LCDD_obtenirListeSuivante(void) {
 
 void test_LCDD_fixerListeSuivante(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    Direction premierElement = "TG";
-    Direction secondElement = "AV";
+    Direction premierElement = "G";
+    Direction secondElement = "H";
     LCDD_ajouter(&liste, premierElement);
     LCDD_ajouter(&liste, secondElement);
 
     LCDD_ListeChaineeDeDirection nouvelleListeSuivante = LCDD_listeVide();
-    Direction troisiemeElement = "TD";
+    Direction troisiemeElement = "D";
     LCDD_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
     LCDD_fixerListeSuivante(&liste, nouvelleListeSuivante);
@@ -1431,7 +1400,7 @@ void test_LCDD_fixerListeSuivante(void) {
 
 void test_LCDD_supprimerTete(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    Direction element = "TG";
+    Direction element = "G";
     LCDD_ajouter(&liste, element);
     LCDD_supprimerTete(&liste);
 
@@ -1440,9 +1409,9 @@ void test_LCDD_supprimerTete(void) {
 
 void test_LCDD_supprimer(void) {
     LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
-    Direction element1 = "TG";
-    Direction element2 = "TD";
-    Direction element3 = "AV";
+    Direction element1 = "G";
+    Direction element2 = "D";
+    Direction element3 = "H";
 
     LCDD_ajouter(&liste, element1);
     LCDD_ajouter(&liste, element2);
@@ -1798,7 +1767,6 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest2)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest3)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest4)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerDirectionTest5)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_CD_FixerCaseTest1)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_AjoutEtSuppression)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "", test_EDD_EstPresent1)) 

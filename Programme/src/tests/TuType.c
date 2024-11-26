@@ -736,9 +736,6 @@ void test_EDNNN_Union4(void){
     }
 }
 
-
-// echec union a corriger sur tous les sous prg 
-/*                                                                          delimitation du prg a re coder du au mauvais nom de fonction
 void test_EDNNN_Intersection1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
@@ -751,9 +748,9 @@ void test_EDNNN_Intersection1(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
     for(int i=5;i<10;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -779,9 +776,9 @@ void test_EDNNN_Intersection2(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
     for(int i=4;i<7;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -807,9 +804,9 @@ void test_EDNNN_Intersection3(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
 
     unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
     unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
@@ -835,10 +832,10 @@ void test_EDNNN_Soustraction1(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<4;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -864,9 +861,9 @@ void test_EDNNN_Soustraction2(void){
     
     EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<5;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -892,9 +889,9 @@ void test_EDNNN_Soustraction3(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<5;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -910,7 +907,8 @@ void test_EDNNN_Soustraction3(void){
       CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
     }
 }
-*/
+
+
 // Ensemble de pile de NNN 
 
 void test_EDPDNNN_AjoutSuppression1(void) {

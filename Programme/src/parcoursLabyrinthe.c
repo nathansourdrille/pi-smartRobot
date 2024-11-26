@@ -54,7 +54,7 @@ PI_THREAD(lcd){
     return 0;
 }
 
-void parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
+void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
   
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;

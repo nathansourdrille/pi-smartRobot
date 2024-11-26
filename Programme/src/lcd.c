@@ -15,7 +15,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <lcd.h>
-#include "lcdr.h"
+#include "lcd.h"
 
 //constante LCD
 
@@ -31,7 +31,7 @@
 #define        AF_DB7               (AF_BASE + 7)
 
 //Initialisation de l'ecran LCD
-int initLcd(){
+int LCD_initLcd(){
     int lcdHandle;
 
 	int i;
@@ -54,37 +54,37 @@ int initLcd(){
     return lcdHandle;
 }
 
-void afficherAvancer( int lcdHandle) {
+void LCD_afficherAvancer( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "En avant !"); 
 }
 
-void afficherVirageDroite( int lcdHandle) {
+void LCD_afficherVirageDroite( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Virage a droite"); 
 }
 
-void afficherVirageGauche( int lcdHandle) {
+void LCD_afficherVirageGauche( int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Virage a gauche"); 
 }
 
-void afficherIntersection(int lcdHandle) {
+void LCD_afficherIntersection(int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Intersection detectee"); 
 }
 
-void afficherArretUrgence(int lcdHandle) {
+void LCD_afficherArretUrgence(int lcdHandle) {
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Arret d'urgence"); 
 }
 
-void afficherFin(int lcdHandle){
+void LCD_afficherFin(int lcdHandle){
     lcdClear(lcdHandle);
     lcdPosition(lcdHandle, 0, 1);
     lcdPuts(lcdHandle, "Sortie trouvee !"); 

@@ -7,19 +7,28 @@
 \usepackage{algorithme}
 
 \title{Projet Smart Robot}
-\author{Maël PLANCHOT}
+\author{}
 \date{}
+
 \begin{document}
+
 \maketitle
 \tableofcontents
-\input{introduction/introduction.tex}
-\input{elec/shemas.tex}
-\input{elec/explication_cablage.tex}
-\input{elec/explication_composant.tex}
-\include{algo/analyse/analyse}
-\input{algo/conceptionPreliminaire/conceptionPreliminaire.tex}
-\include{algo/conceptionDetaillee/conceptionDetaillee}
-\input{algo/cycle_V.tex}
-\input{conclusion/conclusion.tex}
-\input{algo/conceptionDetaillee/conceptionDetaillee.tex}
+
+% Inclusion des sections du rapport
+\input{introduction/introduction.tex}  % Introduction
+\input{elec/shemas.tex}               % Schémas électroniques
+\input{elec/explication_cablage.tex}   % Explication du câblage
+\input{elec/explication_composant.tex} % Explication des composants
+
+% Algorithmes et analyses
+\include{algo/analyse/analyse}            % Analyse
+\input{algo/conceptionPreliminaire/conceptionPreliminaire.tex} % Conception préliminaire
+\include{algo/conceptionDetaillee/conceptionDetaillee}  % Conception détaillée
+\input{algo/cycle_V.tex}                 % Cycle V de développement
+
+% Conclusion
+\input{conclusion/conclusion.tex}  % Conclusion 
+
 \end{document}
+

@@ -7,6 +7,8 @@
 #include <CUnit/Basic.h>
 #include <string.h>
 #include <stdbool.h>
+
+
 #include "casesEnOrdres.h"
 #include "initialisationLabyrinthe.h"
 #include "traitementLabyrinthe.h"

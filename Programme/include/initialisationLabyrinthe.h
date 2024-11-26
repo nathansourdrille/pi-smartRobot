@@ -8,9 +8,9 @@
 
 #include <errno.h>
 #include <assert.h>
-#include "ListeDeCDC.h"
-#include "Labyrinthe.h"
-#include "Direction.h"
+#include "Types/ListeDeCDC.h"
+#include "Types/Labyrinthe.h"
+#include "Types/Direction.h"
 #include <stdbool.h>
 
 /**

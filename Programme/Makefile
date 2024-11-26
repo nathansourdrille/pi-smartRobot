@@ -25,7 +25,6 @@ $(EXEC): $(SRCDIR)/main.o
 tu: $(TESTS)
 
 $(TESTDIR)/%: $(SRCDIR)/tests/%.c
-	@mkdir -p $(TESTDIR)
 	$(CC) -o $@ $^ $(LDFLAGS) -I$(INCLUDEDIR)
 
 $(SRCDIR)/%.o: $(SRCDIR)/%.c

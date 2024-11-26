@@ -10,7 +10,7 @@
 #include <errno.h>
 #include <assert.h>
 #include <stdbool.h>
-#include "Ordre.h"
+#include "Types/Ordre.h"
 
 /**
  * @brief convertis les cases données en ordres pour le robot. ( il faut minimum 3 cases pour savoir si on tourne ou si on avance)

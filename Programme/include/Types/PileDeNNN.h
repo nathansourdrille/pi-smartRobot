@@ -21,6 +21,7 @@ typedef LCDNNN_ListeChaineeDeNNN PDNNN_PileDeNNN;
  * @return Une pile vide de type `PDNNN_PileDeNNN`.
  */
 PDNNN_PileDeNNN PDNNN_pile();
+	
 
 /**
  * @brief Vérifie si une pile est vide.

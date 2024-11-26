@@ -20,15 +20,18 @@ typedef LCDNNN_ListeChaineeDeNNN PDNNN_PileDeNNN;
  * 
  * @return Une pile vide de type `PDNNN_PileDeNNN`.
  */
-PDNNN_PileDeNNN PDNNN_pile();
-
+PDNNN_PileDeNNN PDNNN_pile(){
+	return LCDNNN_listeVide();
+}
 /**
  * @brief Vérifie si une pile est vide.
  * 
  * @param pile [E] La pile à vérifier.
  * @return `true` si la pile est vide, `false` sinon.
  */
-bool PDNNN_estVide(PDNNN_PileDeNNN pile);
+bool PDNNN_estVide(PDNNN_PileDeNNN pile){
+	return LCDNNN_estVide(pile);
+}
 
 /**
  * @brief Ajoute un élément au sommet de la pile.
@@ -36,7 +39,9 @@ bool PDNNN_estVide(PDNNN_PileDeNNN pile);
  * @param pile [E] Un pointeur vers la pile.
  * @param element [E] L'élément à empiler.
  */
-void PDNNN_empiler(PDNNN_PileDeNNN *pile, unsigned int element);
+void PDNNN_empiler(PDNNN_PileDeNNN *pile, unsigned int element){
+	LCDNNN_ajouter(pile,element);
+}
 
 /**
  * @brief Retire l'élément au sommet de la pile.
@@ -44,7 +49,10 @@ void PDNNN_empiler(PDNNN_PileDeNNN *pile, unsigned int element);
  * @param pile [E] Un pointeur vers la pile.
  * @pre la pile doit être non vide.
  */
-void PDNNN_depiler(PDNNN_PileDeNNN *pile);
+void PDNNN_depiler(PDNNN_PileDeNNN *pile){
+	assert(!PDNNN_estVide(*pile));
+	LCDNNN_supprimerTete(pile);
+}
 
 /**
  * @brief Récupère l'élément au sommet de la pile sans le retirer.
@@ -53,7 +61,9 @@ void PDNNN_depiler(PDNNN_PileDeNNN *pile);
  * @return L'élément au sommet de la pile.
  * @pre la pile doit être non vide.
  */
-unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile);
+unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile){
+	assert(!PDNNN_estVide(pile));
+	return LCDNNN_obtenirElement(pile);
 
 /**
  * @brief Calcule le nombre d'éléments dans la pile.
@@ -62,6 +72,11 @@ unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile);
  * @return Le nombre d'éléments dans la pile.
  */
 unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
-
+	unsigned int i = 0;
+	while (!LCDNNN_estVide(pile)){
+		compteur++;
+		pile = LCDNNN_obtenirListeSuivante(pile);
+	}
+	return compteur;
+}
 #endif
-

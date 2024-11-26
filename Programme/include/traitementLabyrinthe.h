@@ -8,7 +8,8 @@
 
 #include <errno.h>
 #include <assert.h>
-#include "Types/Labyrinthe.h"
+
+#include "Types/labyrinthe.h"
 #include "Types/ListeDOrdre.h"
 #include "TrouverChemin.h"
 #include "CasesEnOrdres.h"

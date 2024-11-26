@@ -9,7 +9,7 @@
 #include <errno.h>
 #include <assert.h>
 #include "Types/ListeDeCDC.h"
-#include "Types/Labyrinthe.h"
+#include "Types/labyrinthe.h"
 #include "Types/Direction.h"
 #include <stdbool.h>
 

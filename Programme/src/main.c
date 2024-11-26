@@ -27,7 +27,7 @@ int main(){
     
     //recup ordres
 
-    parcoursLabyrinthe(100, lcdHandle, listeOrdres)
+    parcoursLabyrinthe(100, lcdHandle, listeOrdres);
 
     return 0;
 }

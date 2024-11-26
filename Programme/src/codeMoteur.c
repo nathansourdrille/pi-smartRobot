@@ -1,7 +1,7 @@
 #include "setup.h"
 #include "codemoteur.h"
 
-void rotation(Sens sensRotation, int vitesse, int situation) {
+void CM_rotation(Sens sensRotation, int vitesse, int situation) {
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;
 	int avanceMoteurG;
@@ -23,7 +23,7 @@ void rotation(Sens sensRotation, int vitesse, int situation) {
 	//setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 }
 
-void virage(Sens sensVirage, int vitesse, int situation) {
+void CM_virage(Sens sensVirage, int vitesse, int situation) {
 	unsigned int vitesseMoteurG; 
 	unsigned int vitesseMoteurD;
 	int avanceMoteurG;
@@ -51,12 +51,12 @@ void virage(Sens sensVirage, int vitesse, int situation) {
 }
 
 
-void tourner(Sens sensTournant, int vitesse, int situation) {
+void CM_tourner(Sens sensTournant, int vitesse, int situation) {
 	virage(sensTournant, vitesse, situation);
 	rotation(sensTournant, vitesse, situation);
 }
 
-void avancer(int vitesse, int situation) {
+void CM_avancer(int vitesse, int situation) {
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;
 	int avanceMoteurG = 1;

@@ -3,9 +3,9 @@
 
 typedef enum {GAUCHE, DROITE} Sens;
 
-void rotation(Sens sensRotation);
-void virage(Sens sensVirage);
-void tourner(Sens sensTournant);
-void avancer();
+void CM_rotation(Sens sensRotation);
+void CM_virage(Sens sensVirage);
+void CM_tourner(Sens sensTournant);
+void CM_avancer();
 
 #endif

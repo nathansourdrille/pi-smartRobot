@@ -3,7 +3,7 @@
 #include "capteurObstacle.h"
 #include "buzz.h"
 #include "codeMoteur.h"
-#include "lcdr.h"
+#include "lcd.h"
 #include "setup.h"
 
 int obstacle = 0;//obstacle devant?
@@ -14,14 +14,14 @@ int vitesse = 0;//vitesse du robot
 
 PI_THREAD(arretDUrgence){
 while(1){
-      distance = distanceMesure();
+      distance = CO_distanceMesure();
       if(distance > 15){
-          debuzz();
+          BUZZ_debuzz();
           obstacle = 0;
       }
       else{
-          setup_moteur(0,0,0,0,1);
-          buzz();
+          SET_setupMoteur(0,0,0,0,1);
+          BUZZ_buzz();
           obstacle = 1;
       }
     }
@@ -31,30 +31,30 @@ while(1){
 PI_THREAD(lcd){
     while(1){
       if(obstacle == 1){
-        distance = distanceMesure();
-        afficherArretUrgence(lcdHandle,distance);
+        distance = CO_distanceMesure();
+        LCD_afficherArretUrgence(lcdHandle,distance);
       }
       else if(situation == 4){
-        afficherFin(lcdHandle);
+        LCD_afficherFin(lcdHandle);
       }
       else if(situation == 3){
-        afficherVirageGauche(lcdHandle);
+        LCD_afficherVirageGauche(lcdHandle);
       }
       else if(situation == 2){
-        afficherVirageDroite(lcdHandle);
+        LCD_afficherVirageDroite(lcdHandle);
       }
       else if(situation == 1){
-        afficherAvancer(lcdHandle);
+        LCD_afficherAvancer(lcdHandle);
       }
       else if(situation == 0){
-        afficherIntersection(lcdHandle);
+        LCD_afficherIntersection(lcdHandle);
       }
       delay(500);
     }
     return 0;
 }
 
-void parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
+void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
   
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;
@@ -67,20 +67,20 @@ void parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : 
   
   while(unOrdre != .){
     unOrdre = obtenirElement(laListeDOrdres,i);
-    while(detectionIntersection() != 1){
+    while(CL_detectionIntersection() != 1){
       if(obstacle == 0){
         switch (unOrdre){
           case A:
             situation = 1;//avancer
-            avancer(vitesse, situation);
+            CM_avancer(vitesse, situation);
             break;
           case D:
             situation = 2;//droite
-            tourner(DROITE, vitesse, situation);
+            CM_tourner(DROITE, vitesse, situation);
             break;
           case G:
             situation = 3;//gauche
-            tourner(GAUCHE, vitesse, situation);
+            CM_tourner(GAUCHE, vitesse, situation);
             break;
           default:
             break;
@@ -91,7 +91,7 @@ void parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : 
     situation = 0;//intersection
   }
   situation = 4;//fin du parcours
-  setupMoteur(0,0,1,1,0);
+  SET_setupMoteur(0,0,1,1,0);
 }
   
   

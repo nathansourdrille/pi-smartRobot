@@ -1,8 +1,8 @@
 #ifndef __CAPTEURLIGNE__
 #define __CAPTEURLIGNE__
 
-int detectionIntersection();
-int sortieLabyrinthe();
-int seRedresser();
+int CL_detectionIntersection();
+int CL_sortieLabyrinthe();
+int CL_seRedresser();
 
 #endif

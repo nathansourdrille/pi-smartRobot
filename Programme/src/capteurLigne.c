@@ -1,7 +1,7 @@
 #include "capteurLigne.h"
 #include "setup.h"
 
-int detectionIntersection() {
+int CL_detectionIntersection() {
 	if ((capteurAv == 1) && ((capteurG == 1) || (capteurD == 1))) {
 		return 1;
 	}
@@ -11,7 +11,7 @@ int detectionIntersection() {
 }
 
 
-int sortieLabyrinthe() {
+int CL_sortieLabyrinthe() {
 	if ((capteurAr == 0) && (capteurAv == 0) && (capteurG == 0) && (capteurD == 0)) {
 		return 1;
 	}
@@ -20,7 +20,7 @@ int sortieLabyrinthe() {
 	}
 }
 
-int seRedresser() {
+int CL_seRedresser() {
 	if ((capteurAv == 0) && ((capteurG == 1) || (capteurD == 1))) {
 		return 1;
 	}

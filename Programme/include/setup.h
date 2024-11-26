@@ -19,7 +19,7 @@
 #define capteurAr 31
 
 
-void setupBranchement();
-void setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop);
+void SET_setupBranchement();
+void SET_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop);
 
 #endif

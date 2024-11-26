@@ -1,7 +1,7 @@
 #include "capteurobstacle.h" 
 #include "setup.h"
 
-float distanceMesure()  
+float CO_distanceMesure()  
 {  
 	struct timeval tv1;  
 	struct timeval tv2;  

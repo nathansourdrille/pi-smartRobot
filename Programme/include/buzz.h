@@ -12,8 +12,7 @@
 #include <softPwm.h>
 #include <sys/time.h> 
 
-void initBuzz();
-void buzz();
-void debuzz();
+void BUZZ_buzz();
+void BUZZ_debuzz();
 
 #endif

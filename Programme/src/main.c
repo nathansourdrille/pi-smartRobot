@@ -14,20 +14,22 @@
 #include "capteurObstacle.h"
 #include "capteurLigne.h"
 #include "buzz.h"
-#include "lcdr.h"
+#include "lcd.h"
 #include "setup.h"
 
 int main(){
 
     if (wiringPiSetup()==-1){
-		printf("Problème d'initialization\n") ;}//init wiringpi
-    setupBranchement();
+		printf("Problème d'initialization\n") ;
+    }//init wiringpi
+    
+    SET_setupBranchement();
 
     int lcdHandle = initLcd();//init écran lcd
     
     //recup ordres
 
-    parcoursLabyrinthe(100, lcdHandle, listeOrdres);
+    PL_parcoursLabyrinthe(100, lcdHandle, listeOrdres);
 
     return 0;
 }

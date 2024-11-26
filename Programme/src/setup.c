@@ -1,6 +1,6 @@
 #include "setup.h"
 
-void setupBranchement() {
+void SET_setupBranchement() {
 	wiringPiSetupGpio();
 	pinMode(moteurEnG,PWM_OUTPUT);//moteurs
 	pinMode(moteurEnD,PWM_OUTPUT);
@@ -18,7 +18,7 @@ void setupBranchement() {
 }
 
 
-void setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop) {
+void SET_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop) {
 	digitalWrite(moteurGb1, !avanceMoteurG && !stop);
     digitalWrite(moteurGb2, avanceMoteurG && !stop);
     digitalWrite(moteurDb1, !avanceMoteurD && !stop);

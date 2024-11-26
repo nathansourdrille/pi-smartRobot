@@ -1,6 +1,6 @@
 #ifndef __PARCOURSLABYRINTHE__
 #define __PARCOURSLABYRINTHE__
 
-void parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>);
+void PL_parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>);
 
 #endif

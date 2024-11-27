@@ -13,6 +13,16 @@
 #include "Types/Direction.h"
 #include "Types/EnsembleDeNNN.h"
 
+/**
+ * @brief reconnaitreTiret permet de renvoyer les nombres avant et apres le tiret ex:  14-15 renvoit 14 et 15 
+ * 
+ * @param nombreCDC les nombres sous forme de chaine de caractère 
+ * @param nombre1 le 1er numero de la chaine (14)
+ * @param nombre2 le second numero de la chaine (15)
+ *
+ * @return renvoie les nombres avant et apres le tiret
+ * 
+ */
 
 void reconnaitreTiret(char* nombreCDC,unsigned int *nombre1,unsigned int *nombre2){
 
@@ -40,8 +50,20 @@ void reconnaitreTiret(char* nombreCDC,unsigned int *nombre1,unsigned int *nombre
     *nombre1 = atoi(nombre2CDC);    // on récupère la 2 eme case relié par un tiret 
 }
 
-
-LAB_Labyrinthe initialisationLabyrinthe(unsigned int caseDEntree, unsigned int caseDeSortie, unsigned int largeurLabyrinthe, LDCDC_ListeDeCDC chaineLiaisonCase, Direction directionEntree,Direction directionEntree){
+/**
+ * @brief initialise le labyrinthe avec les murs et les liaisons de cases 
+ * 
+ * @param caseDEntree la case d'entrée 
+ * @param caseDeSortie la case de sortie 
+ * @param largeurLabyrinthe la largeur du labyrinthe 
+ * @param chaineLiaisonCase la liste de caine de caractère des liaisons des cases 
+ * @param directionEntree la direction pour rentrer dans le labyrinthe lorsque l'on est en dehors du labyrinthe
+ * @param directionSortie la direction pour sortir dans le labyrinthe lorsque l'on est sur l case de sortie  
+ *
+ * @return le labyrinthe bien initialisé 
+ * 
+ */
+LAB_Labyrinthe initialisationLabyrinthe(unsigned int caseDEntree, unsigned int caseDeSortie, unsigned int largeurLabyrinthe, LDCDC_ListeDeCDC chaineLiaisonCase, Direction directionEntree,Direction directionSortie){
 
     // initialisation du labyrinthe 
     Laby = LAB_labyrinthe(largeurLabyrinthe, caseDEntree, caseDeSortie, directionEntree, directionSortie);

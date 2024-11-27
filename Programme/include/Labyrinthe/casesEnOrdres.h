@@ -11,21 +11,51 @@
 #include <assert.h>
 #include <stdbool.h>
 #include "Types/Ordre.h"
+#include "Types/Direction.h"
+#include "Types/caseEtDirection.h"
+#include "Types/labyrinthe.h"
+#include "Types/PileDeNNN.h"
+#include "Types/ListeDeDirection.h"
+#include "Types/ListeDOrdre.h"
+
 
 /**
- * @brief convertis les cases données en ordres pour le robot. ( il faut minimum 3 cases pour savoir si on tourne ou si on avance)
+ * @brief convertis les cases données en type caseEtDirection.
  * 
- * @param case1 La case de depart 
- * @param case2 La case du milieu  
- * @param case3 La case d'arrivé  
- * @param ordre l'ordre de sortie 
+ * @param une pile de cases à a parcourir.
  *
- * @return un ordre (avancer ou tourner gauche ou tourner droit) exploitable pour le robot.
- * 
- * @pre
- * - Les cases doivent être des entiers naturels non nuls 
+ * @return une liste représentant les cases et les directions à suivre.
  */
+LDCED_ListeDeCaseEtDirection conversionCasesEnDirections(PDNNN_PileDeNNN p);
 
-ordres casesEnOrdres(unsigned int case1, unsigned int case2, unsigned int case3 );
+/**
+ * @brief convertis les cases et les directions en ordres.
+ * 
+ * @param une liste représentant les cases et les directions à suivre.
+ * @param le labyrinthe à explorer.
+ *
+ * @return une liste représentant les ordres à suivre.
+ */
+LDO_ListeDOrdre conversionDirectionsEnOrdres(LDCED_ListeDeCaseEtDirection casesEtDirections, LAB_Labyrinthe laby);
+
+/**
+ * @brief renvoie la direction en fonction de la position de la porte.
+ * 
+ * @param la position de la porte de la porte.
+ *
+ * @return la direction.
+ */
+Direction positionPorteEnDirection(Direction d);
+
+/**
+ * @brief Détermine l'ordre à choisir à une certaine position dans le labyrinthe.
+ * 
+ * @param laby [E] Le labyrinthe à explorer.
+ * @param directionCasePrecedente [E] la direction de la case précédente.
+ * @param directionCaseActuelle [E] la direction de la case actuelle.
+ * @param caseActuelle [E] la case actuelle.
+ * @param ordres [E/S] la liste des ordres à effectuer.
+ */
+void choixOrdre(LAB_Labyrinthe l, Direction directionCasePrecedente, Direction directionCaseActuelle, NNN caseActuelle, LDO_ListeDOrdre *ordres);
 
 #endif

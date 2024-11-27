@@ -23,7 +23,7 @@
  * @return un ordre (avancer ou tourner gauche ou tourner droit) exploitable pour le robot.
  * 
  * @pre
- * - `Les cases doivent être des entiers naturels non nuls 
+ * - Les cases doivent être des entiers naturels non nuls 
  */
 
 ordres casesEnOrdres(unsigned int case1, unsigned int case2, unsigned int case3 );

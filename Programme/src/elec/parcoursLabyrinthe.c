@@ -1,3 +1,7 @@
+/**
+ * @file parcoursLabyrinthe.c
+ * @brief Spécifie comment parcourir le labyrinthe
+ */
 #include "Labyrinthe/pacoursLabyrinthe.h"
 #include "elec/capteurLigne.h"
 #include "elec/capteurObstacle.h"
@@ -54,6 +58,14 @@ PI_THREAD(lcd){
     return 0;
 }
 
+/**
+ * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation. obstacle permet grâce à un thread externe de detecter un obstacle face au robot. situation est actualisé pendant la progression du robot afin de mettre à jour l'écran lcd via un thread externe.
+ * 
+ * @param vitesseInput vitesse souhaité lors du parcours
+ * @param lcdHandleInput variable relative à l'écran lcd afin de l'actualisé au cours du parcours
+ * @param laListeDOrdres une liste d'ordres de type Ordre qui nous permettrons de parcourir le labyrinthe
+ *
+ */
 void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
   
   lcdHandle = lcdHandleInput;
@@ -72,15 +84,15 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
         switch (unOrdre){
           case A:
             situation = 1;//avancer
-            CM_avancer(vitesse, situation);
+            CM_avancer(vitesse, obstacle);
             break;
           case D:
             situation = 2;//droite
-            CM_tourner(DROITE, vitesse, situation);
+            CM_tourner(DROITE, vitesse, obstacle);
             break;
           case G:
             situation = 3;//gauche
-            CM_tourner(GAUCHE, vitesse, situation);
+            CM_tourner(GAUCHE, vitesse, obstacle);
             break;
           default:
             break;

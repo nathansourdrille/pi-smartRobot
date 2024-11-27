@@ -1,6 +1,16 @@
+/**
+ * @file capteurObstacle.c
+ * @brief Spécifie les fonctions relative à la détection d'un mur devant le robot.
+ */
+
 #include "elec/capteurobstacle.h" 
 #include "elec/setup.h"
 
+/**
+ * @brief CO_distanceMesure permet de mesurer la distance avec un potenciel obstacle face au robot.
+ * @return renvoie la distance entre le potenciel obstacle devant le robot et celui-ci.
+ * 
+ */
 float CO_distanceMesure()  
 {  
 	struct timeval tv1;  

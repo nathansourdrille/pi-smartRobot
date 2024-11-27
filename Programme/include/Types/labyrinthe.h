@@ -12,7 +12,8 @@
 #include "EnsembleDeNNN.h"
 #include "EnsembleDeDirection.h"
 #include "MatriceDAdjacence.h"
-#include "CaseEtDirection.h"
+#include "caseEtDirection.h"
+#include "ListeChaineeDeNNN.h"
 
 /**
  * @struct LAB_Labyrinthe
@@ -27,15 +28,10 @@
 typedef struct LAB_Labyrinthe {
     CD_CaseEtDirection entree; 
     CD_CaseEtDirection sortie;
-    unsigned int largeurLabyrinthe; 
+    unsigned int largeur; 
     MDA_MatriceDAdjacence liaisonsCases; 
 } LAB_Labyrinthe;
 
-/**
- * @def LAB_ERREUR_MEMOIRE
- * @brief Code d'erreur utilisé pour signaler une erreur de mémoire.
- */
-#define LAB_ERREUR_MEMOIRE 1
 
 /**
  * @brief Initialise un labyrinthe avec ses caractéristiques principales.
@@ -49,7 +45,6 @@ typedef struct LAB_Labyrinthe {
  *   - `entree != sortie`
  *   - `entree` et `sortie` doivent être sur la bordure.
  *   - `entree` et `sortie` <= `largeur(labyrinthe)²`
- * @post `errno = LAB_ERREUR_MEMOIRE` si la mémoire est insuffisante.
  */
 LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie);
 
@@ -112,7 +107,7 @@ EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby, unsigned int uneCa
  * @return La case atteinte.
  * @pre La direction spécifiée doit être valide pour la case donnée.
  */
-unsigned int caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Direction saDirection);
+unsigned int LAB_caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Direction saDirection);
 
 /**
  * @brief Retourne les cases adjacentes à une case donnée.

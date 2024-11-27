@@ -736,9 +736,6 @@ void test_EDNNN_Union4(void){
     }
 }
 
-
-// echec union a corriger sur tous les sous prg 
-/*                                                                          delimitation du prg a re coder du au mauvais nom de fonction
 void test_EDNNN_Intersection1(void){
 
     EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
@@ -751,9 +748,9 @@ void test_EDNNN_Intersection1(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
     for(int i=5;i<10;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -779,9 +776,9 @@ void test_EDNNN_Intersection2(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
     for(int i=4;i<7;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -807,9 +804,9 @@ void test_EDNNN_Intersection3(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_intersection();
 
     unsigned int cardinaliteUnion = EDD_cardinalite(unionResultat);
     unsigned int cardinaliteAttendu = EDD_cardinalite(resultatAttendu);
@@ -835,10 +832,10 @@ void test_EDNNN_Soustraction1(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<4;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -864,9 +861,9 @@ void test_EDNNN_Soustraction2(void){
     
     EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<5;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -892,9 +889,9 @@ void test_EDNNN_Soustraction3(void){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
     }
 
-    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
-    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_unionEnsemble();
+    EDNNN_EnsembleDeNNN resultatAttendu = EDNNN_soustraction();
     for(int i=1;i<5;i++){
         EDNNN_ajouter(&resultatAttendu,i);
     }
@@ -910,7 +907,8 @@ void test_EDNNN_Soustraction3(void){
       CU_ASSERT_FALSE(EDNNN_estPresent(unionResultat, i));
     }
 }
-*/
+
+
 // Ensemble de pile de NNN 
 
 void test_EDPDNNN_AjoutSuppression1(void) {
@@ -1713,44 +1711,54 @@ void test_LDCDC_estVide1(void) {
 void test_LDCDC_estVide2(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
     char element = "ok";
-    LDCDC_ajouter(liste, element);
+    unsigned int position = 1;
+    LDCDC_inserer(liste, element, position);
     bool estVide = LDCDC_estVide(liste);
     CU_ASSERT_FALSE(estVide); 
 }
-/*  non respect des signatures des fonctions et nom de variables a changer 
+
 void test_LDCDC_obtenirElement(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
     char element = "ok";
-    LDCDC_ajouter(liste, element);
+    unsigned int position = 1
+    LDCDC_inserer(liste, element, position);
 
-    char premierElement = LDCDC_obtenirElement(liste);
-    CU_ASSERT_TRUE(premierElement == element);  
+    char ElementPosition = LDCDC_obtenirElement(liste, position);
+    CU_ASSERT_TRUE(ElementPosition == element);  
 }
 
 void test_LDCDC_supprimer1(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
-    char element1 = "ok";
-    char element2 = "bonjour";
-    char element3 = "bye";
-
-    LDCDC_ajouter(liste, element1);
-    LDCDC_ajouter(liste, element2);
-    LDCDC_ajouter(liste, element3);
-
-    LDCDC_supprimer(&liste);
+    char element = "unElement";
+    unsigned position = 1;
+    for (i=1;i=3;i++){
+    	position = i;
+	LDCDC_inserer(liste, element, position);
+    }
+    for (i=1;i=3;i++){
+    	position = i;
+	LDCDC_supprimer(liste, position);
+    }
+    
     CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
 }
 
 void test_LDCDC_supprimer2(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
-    LDCDC_supprimer(liste);
+    LDCDC_supprimer(liste, position);
     CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
 }
-*/
+
 void test_LDCDC_longueur(void) {
     LDCDC_ListeDeCDC liste = LDCDC_listeVide();
-    liste.nbElements = 10;                                  // je ne sais pas si on peut utiliser liste. qqch vu qu'on se place en tant qu'utilisateur et non concepteur a voir 
-    CU_ASSERT_TRUE(liste.nbElements == 10);
+    char element = "unElement";
+    unsigned position = 1;
+    for (i=1;i=3;i++){
+    	position = i;
+	LDCDC_inserer(liste, element, position);
+    } 
+           	                         
+    CU_ASSERT_TRUE(LDCDC_longueur(liste) == 3);
 }
 
 // Liste de NNN
@@ -1768,36 +1776,47 @@ void test_LDNNN_estVide2(void) {
     bool estVide = LDNNN_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
-/*      erreur non respect des signatures des fonction (manque position dans la liste de NNN et aussi mauvais nom des variables)
+
 void test_LDNNN_obtenirElement(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
     unsigned int element = 10;
-    LDNNN_inserer(liste, element);
+    unsigned int position = 1;
+    LDNNN_inserer(liste, element, position);
 
-    unsigned int premierElement = LDNNN_obtenirElement(liste);
-    CU_ASSERT_TRUE(premierElement == element);
+    unsigned int elementPosition = LDNNN_obtenirElement(liste, position);
+    CU_ASSERT_TRUE(elementPosition == element);
 }
 
 void test_LDNNN_supprimer(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
-    unsigned int element1 = 10;
-    unsigned int element2 = 20;
-    unsigned int element3 = 30;
+    unsigned int element = 10;
+    unsigned int i = 1;
 
-    LDNNN_inserer(liste, element1);
-    LDNNN_inserer(liste, element2);
-    LDNNN_inserer(liste, element3);
-
-    LDNNN_supprimer(liste);
+    for (i=1;i=3;i++){
+    	position = i;
+	LDNNN_inserer(liste, element, position);
+    }
+    for (i=1;i=3;i++){
+    	position = i;
+	LDNNN_supprimer(liste, position);
+    }
+    
     CU_ASSERT_TRUE(LCDNNN_estVide(liste));
 }
 
 void test_LDNNN_longueur(void) {
     LDNNN_ListeDeNNN liste = LDNNN_listeVide();
-    liste.nbElements = 10;
-    CU_ASSERT_TRUE(liste.nbElements == 10);
+    unsigned int element = 10;
+    unsigned int i = 1;
+
+    for (i=1;i=3;i++){
+    	position = i;
+	LDNNN_inserer(liste, element, position);
+    }
+    
+    CU_ASSERT_TRUE(LDNNN_longueur(liste) == 3); 
 }
-*/
+
 // Liste d'ordres 
 
 void test_LDO_estVide1(void) {
@@ -1813,34 +1832,44 @@ void test_LDO_estVide2(void) {
     bool estVide = LDO_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
-/*  non respect signature fonction et mauvais nom de paramère a revoir 
+
 void test_LDO_obtenirElement(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
     Ordre element = "TG";  
-    LDO_ajouter(liste, element);
+    unsigned int position = 1
+    LDO_inserer(liste, element, position);
 
-    Ordre premierElement = LDO_obtenirElement(liste);
-    CU_ASSERT_TRUE(premierElement == element);
+    Ordre elementPosition = LDO_obtenirElement(liste, position);
+    CU_ASSERT_TRUE(elementPosition == element);
 }
 
 void test_LDO_supprimer(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
-    Ordre element1 = "TG";  
-    Ordre element2 = "TD";  
-    Ordre element3 = "AV";  
+    Ordre element = "TG";  
+    unsigned int i = 1;
 
-    LDO_ajouter(liste, element1);
-    LDO_ajouter(liste, element2);
-    LDO_ajouter(liste, element3);
-
-    LDO_supprimer(liste);
+    for (i=1;i=3;i++){
+    	position = i;
+	LDO_inserer(liste, element, position);
+    }
+    for (i=1;i=3;i++){
+    	position = i;
+	LDO_supprimer(liste, position);
+    }
     CU_ASSERT_TRUE(LCDO_estVide(liste));
 }
-*/
+
 void test_LDO_longueur(void) {
     LDO_ListeDOrdre liste = LDO_listeVide();
-    liste.nbElements = 10;                              // meme commentaire que l'autre 
-    CU_ASSERT_TRUE(liste.nbElements == 10);
+    Ordre element = "TG";  
+    unsigned int i = 1;
+
+    for (i=1;i=3;i++){
+    	position = i;
+	LDO_inserer(liste, element, position);
+    }
+    
+    CU_ASSERT_TRUE(liste.nbElements == 3);
 }
 
 //implementation des tests unitaires des types 

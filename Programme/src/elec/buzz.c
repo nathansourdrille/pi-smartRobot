@@ -1,10 +1,21 @@
+/**
+ * @file buzz.c
+ * @brief Spécifie les fonctions du buzzer
+ */
+
 #include "elec/buzz.h"
 #include "elec/setup.h"
 
+/**
+ * @brief BUZZ_buzz permet d'activer le buzzer  
+ */
 void BUZZ_buzz (){
 	digitalWrite(BUZZ,1);//acitve le buzzeur
 	}
 
+/**
+ * @brief BUZZ_debuzz permet de désactiver le buzzer  
+ */
 void BUZZ_debuzz (){
 	digitalWrite(BUZZ,0);//desactive le buzzeur
 	}

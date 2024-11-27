@@ -1,6 +1,6 @@
 #include <errno.h>
-#include "ListeChaineeDeNNN.h"
-#include "MatriceDAdjacence.h"
+#include "Types/ListeChaineeDeNNN.h"
+#include "Types/MatriceDAdjacence.h"
 #include <stdlib.h>
 
 MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){

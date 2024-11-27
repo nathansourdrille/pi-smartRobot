@@ -64,7 +64,7 @@ void LDCDC_supprimer(LDCDC_ListeDeCDC *liste, unsigned int position);
  * @return L'élément à la position spécifiée.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position); 
+char* LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position); 
 
 /**
  * @brief Retourne la longueur de la liste.

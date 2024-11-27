@@ -3,26 +3,12 @@
  * @brief Gestion des listes contenant des éléments de type `NNN` (entiers non signés).
  */
 
-#ifndef LISTEDENNN
-#define LISTEDENNN
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Types/ListeChaineeDeNNN.h" 
-
-/**
- * @struct LDNNN_ListeDeNNN
- * @brief Structure représentant une liste de `NNN` (entiers non signés).
- * 
- * Cette structure inclut :
- * - Une liste chaînée contenant les éléments (`lesElements`).
- * - Le nombre d'éléments présents dans la liste (`nbElements`).
- */
-typedef struct LDNNN_ListeDeNNN {
-    LCDNNN_ListeChaineeDeNNN lesElements;  
-    unsigned int nbElements;               
-} LDNNN_ListeDeNNN;
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeDeNNN.h" 
 
 /**
  * @brief Initialise une liste de `NNN` vide.
@@ -30,7 +16,7 @@ typedef struct LDNNN_ListeDeNNN {
  */
 LDNNN_ListeDeNNN LDNNN_liste(){
 	LDNNN_ListeDeNNN liste;
-	liste.lesElements = LDNNN_listeVide();
+	liste.lesElements = LCDNNN_listeVide();
 	liste.nbElements = 0;
 	return liste;
 }
@@ -92,5 +78,3 @@ unsigned int LDNNN_obtenirElement(LDNNN_ListeDeNNN liste, unsigned int position)
 unsigned int LDNNN_longueur(LDNNN_ListeDeNNN liste){
 	return liste.nbElements;
 }
-
-#endif

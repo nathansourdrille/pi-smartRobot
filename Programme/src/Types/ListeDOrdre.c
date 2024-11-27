@@ -3,26 +3,12 @@
  * @brief Gestion des listes contenant des éléments de type `Ordre`.
  */
 
-#ifndef LISTEDORDRE
-#define LISTEDORDRE
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Types/ListeChaineeDOrdre.h" 
-
-/**
- * @struct LDO_ListeDOrdre
- * @brief Structure représentant une liste de `Ordre`.
- * 
- * Cette structure inclut :
- * - Une liste chaînée contenant les éléments (`lesElements`).
- * - Le nombre d'éléments présents dans la liste (`nbElements`).
- */
-typedef struct LDO_ListeDOrdre {
-    LCDO_ListeChaineeDOrdre lesElements;  
-    unsigned int nbElements;             
-} LDO_ListeDOrdre;
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeDOrdre.h" 
 
 /**
  * @brief Initialise une liste de `Ordre` vide.
@@ -30,7 +16,7 @@ typedef struct LDO_ListeDOrdre {
  */
 LDO_ListeDOrdre LDO_liste(){
 	LDO_ListeDOrdre liste;
-	liste.lesElements = LDO_listeVide();
+	liste.lesElements = LCDO_listeVide();
 	liste.nbElements = 0;
 	return liste;
 }
@@ -92,5 +78,3 @@ unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
 unsigned int LDO_longueur(LDO_ListeDOrdre liste){
 	return liste.nbElements;
 }
-
-#endif

@@ -3,26 +3,13 @@
  * @brief Gestion des listes contenant des éléments de type `CDC` (chaînes de caractères).
  */
 
-#ifndef LISTEDECDC
-#define LISTEDECDC
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeDeCDC.h"
 #include "Types/ListeChaineeDeCDC.h" 
-
-/**
- * @struct LDCDC_ListeDeCDC
- * @brief Structure représentant une liste de `CDC` (chaînes de caractères).
- * 
- * Cette structure inclut :
- * - Une liste chaînée contenant les éléments (`lesElements`).
- * - Le nombre d'éléments présents dans la liste (`nbElements`).
- */
-typedef struct LDCDC_ListeDeCDC {
-    LCDCDC_ListeChaineeDeCDC lesElements;  
-    unsigned int nbElements;              
-} LDCDC_ListeDeCDC;
 
 /**
  * @brief Initialise une liste de `CDC` vide.
@@ -79,7 +66,7 @@ void LDCDC_supprimer(LDCDC_ListeDeCDC *liste, unsigned int position){
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
 unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position){
-	return liste.elements[position-1];
+	return liste.lesElements[position-1];
 }
 
 /**
@@ -91,5 +78,3 @@ unsigned int LDCDC_obtenirElement(LDCDC_ListeDeCDC liste, unsigned int position)
 unsigned int LDCDC_longueur(LDCDC_ListeDeCDC liste){
 	return liste.nbElements;
 }
-
-#endif

@@ -31,7 +31,7 @@ typedef struct MDA_MatriceDAdjacence {
  * @param nbCases [E] Nombre total de cases à gérer dans la matrice.
  * @return Une matrice d'adjacence initialisée avec `nbCases` cases.
  */
-MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases);
+MDA_MatriceDAdjacence MDA_creerMatriceDAdjacence(unsigned int nbCases);
 
 /**
  * @brief Créé un lien entre deux cases dans la matrice d'adjacence.
@@ -41,7 +41,7 @@ MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases);
  * @param case2 [E] La seconde case du lien.
  * @pre `case1` et `case2` doivent être inférieurs à `nbCases`. Le lien ne doit pas exister auparavant. `case2` doit être adjacente à `case1`
  */
-void creerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2);
+void MDA_creerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2);
 
 /**
  * @brief Retire un lien entre deux cases dans la matrice d'adjacence.
@@ -51,7 +51,7 @@ void creerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned in
  * @param case2 [E] La seconde case du lien.
  * @pre `case1` et `case2` doivent être inférieurs à `nbCases`.
  */
-void retirerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2);
+void MDA_retirerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2);
 
 /**
  * @brief Obtient les liens associés à une case donnée dans la matrice.
@@ -61,13 +61,13 @@ void retirerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned 
  * @return Une liste chaînée des cases connectées à `case1`.
  * @pre `case1` doit être inférieur à `nbCases`.
  */
-LCDNNN_ListeChaineeDeNNN obtenirLiens(MDA_MatriceDAdjacence laMatrice, unsigned int case1);
+LCDNNN_ListeChaineeDeNNN MDA_obtenirLiens(MDA_MatriceDAdjacence laMatrice, unsigned int case1);
 
 /**
  * @brief Libère la mémoire utilisée par une matrice d'adjacence.
  * 
  * @param laMatrice [E/S] Pointeur vers la matrice à libérer.
  */
-void libererMatrice(MDA_MatriceDAdjacence *laMatrice);
+void MDA_libererMatrice(MDA_MatriceDAdjacence *laMatrice);
 
 #endif

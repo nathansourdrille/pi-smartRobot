@@ -27,7 +27,7 @@ typedef struct LCDCDC_Noeud {
  * @typedef LCDC_ListeChaineeDeCDC
  * @brief Type représentant une liste chaînée de chaînes de caractères.
  */
-typedef LCDCDC_Noeud* LCDC_ListeChaineeDeCDC;
+typedef LCDCDC_Noeud* LCDCDC_ListeChaineeDeCDC;
 
 #define LCDCDC_ERREUR_MEMOIRE 1
 
@@ -49,7 +49,7 @@ bool LCDCDC_estVide(LCDCDC_ListeChaineeDeCDC uneListe);
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément à ajouter.
  */
-void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, char element);
+void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, char *element);
 
 /**
  * @brief Obtient l'élément stocké dans le premier nœud de la liste.
@@ -57,7 +57,7 @@ void LCDCDC_ajouter(LCDCDC_ListeChaineeDeCDC *uneListe, char element);
  * @return L'élément du premier nœud.
  * @pre La liste ne doit pas être vide.
  */
-char LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe); /* assert : estVide(uneListe) */
+char *LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe); /* assert : estVide(uneListe) */
 
 /**
  * @brief Remplace l'élément du premier nœud de la liste.
@@ -65,7 +65,7 @@ char LCDCDC_obtenirElement(LCDCDC_ListeChaineeDeCDC uneListe); /* assert : estVi
  * @param element [E] Le nouvel élément à stocker.
  * @pre La liste ne doit pas être vide.
  */
-void LCDCDC_fixerElement(LCDCDC_ListeChaineeDeCDC *uneListe, char element); /* assert : estVide(uneListe) */
+void LCDCDC_fixerElement(LCDCDC_ListeChaineeDeCDC *uneListe, char *element); /* assert : estVide(uneListe) */
 
 /**
  * @brief Obtient la liste chaînée suivante.

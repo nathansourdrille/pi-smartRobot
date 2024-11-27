@@ -72,11 +72,11 @@ unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile){
  * @return Le nombre d'éléments dans la pile.
  */
 unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
-	unsigned int i = 0;
+	unsigned int longueur = 0;
 	while (!LCDNNN_estVide(pile)){
-		compteur++;
+		longueur++;
 		pile = LCDNNN_obtenirListeSuivante(pile);
 	}
-	return compteur;
+	return longueur;
 }
 #endif

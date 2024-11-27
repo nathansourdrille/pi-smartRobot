@@ -1,7 +1,9 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Types/PileDeNNN.h"
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeChaineeDePileDeNNN.h"
 
 /**
  * @brief Crée une liste chaînée vide.
@@ -27,11 +29,12 @@ bool LCDPDNNN_estVide(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] La pile à ajouter (de type `PDNNN_PileDeNNN`).
  */
-void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int element){
+
+void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element){
 	LCDPDNNN_ListeChaineeDePileDeNNN pNoeud = (LCDPDNNN_ListeChaineeDePileDeNNN)malloc(sizeof(LCDPDNNN_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
-	pNoeud -> element = element
+	pNoeud -> element = element;
 	pNoeud -> listeSuivante = *uneListe;
 	*uneListe = pNoeud;
 	}
@@ -46,7 +49,7 @@ void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int e
  * @return La pile du premier nœud (de type `PDNNN_PileDeNNN`).
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ /* assert : estVide(uneListe) */
+PDNNN_PileDeNNN LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDPDNNN_estVide(uneListe));
 	errno=0;
 	return uneListe->element;
@@ -57,8 +60,8 @@ unsigned int LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){
  * @param element [E] La nouvelle pile à stocker (de type `PDNNN_PileDeNNN`).
  * @pre La liste ne doit pas être vide.
  */
-void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned int element); /* assert : estVide(uneListe) */
-	assert(!LCDPDNNN_estVide(*UneListe));
+void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element){ /* assert : estVide(uneListe) */
+	assert(!LCDPDNNN_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
@@ -68,7 +71,7 @@ void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, unsigned 
  * @return La liste chaînée suivante.
  * @pre La liste ne doit pas être vide.
  */
-LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_obtenirListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN uneListe); /* assert : estVide(uneListe) */
+LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_obtenirListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ /* assert : estVide(uneListe) */
 	assert(!LCDPDNNN_estVide(uneListe));
 	errno=0;
 	return uneListe->listeSuivante;
@@ -79,7 +82,7 @@ LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_obtenirListeSuivante(LCDPDNNN_ListeCha
  * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
  * @pre La liste ne doit pas être vide.
  */
-void LCDPDNNN_fixerListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, LCDPDNNN_ListeChaineeDePileDeNNN nelleSuite); /* assert : estVide(uneListe) */
+void LCDPDNNN_fixerListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, LCDPDNNN_ListeChaineeDePileDeNNN nelleSuite){ /* assert : estVide(uneListe) */
 	assert(!LCDPDNNN_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
@@ -89,12 +92,12 @@ void LCDPDNNN_fixerListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, LCD
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @pre La liste ne doit pas être vide.
  */
-void LCDPDNNN_supprimerTete(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe); /* assert : estVide(uneListe) */
-	LCDPDNNN_ListeChaineeDeDirection temp;
-	assert(!LCDPDNNN_estVide(*UneListe));
+void LCDPDNNN_supprimerTete(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){ /* assert : estVide(uneListe) */
+	LCDPDNNN_ListeChaineeDePileDeNNN temp;
+	assert(!LCDPDNNN_estVide(*uneListe));
 	errno=0;
 	temp=*uneListe; 
-	*uneListe = LCDPDNNN_obtenirListeSuivante(*UneListe);
+	*uneListe = LCDPDNNN_obtenirListeSuivante(*uneListe);
 	free(temp);
 }
 
@@ -102,12 +105,10 @@ void LCDPDNNN_supprimerTete(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe); /* asse
  * @brief Supprime tous les nœuds de la liste chaînée.
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  */
-void LCDPDNNN_supprimer(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe);
+void LCDPDNNN_supprimer(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){
 	errno=0;
 	if (!LCDPDNNN_estVide(*uneListe)){
 		LCDPDNNN_supprimerTete(uneListe);
 		LCDPDNNN_supprimer(uneListe);
 	}
 }
-
-#endif

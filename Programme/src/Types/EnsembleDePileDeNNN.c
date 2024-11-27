@@ -27,7 +27,12 @@ typedef struct EDPDNNN_EnsembleDePileDeNNN {
  * @return Un ensemble vide.
  * @pre Aucune.
  */
-EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble();
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble(){
+	EDPDNNN_EnsembleDePileDeNNN ensemble;
+	ensemble.lesElements = LCDPDNNN_listeVide();
+	ensemble.nbElements = 0;
+	return ensemble;
+}
 
 /**
  * @brief Ajoute une pile à un ensemble.
@@ -36,14 +41,13 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble();
  * @pre La pile ne doit pas déjà être présente dans l'ensemble.
  */
 void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element);
-
 /**
  * @brief Retire une pile d'un ensemble.
  * @param unEnsemble [E/S] Pointeur vers l'ensemble dont retirer la pile.
  * @param element [E] La pile de naturels non nuls à retirer.
  * @pre La pile doit être présente dans l'ensemble.
  */
-void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element);
+void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element)
 
 /**
  * @brief Vérifie si une pile est présente dans un ensemble.

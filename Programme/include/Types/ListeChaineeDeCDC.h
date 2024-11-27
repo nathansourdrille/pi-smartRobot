@@ -29,6 +29,8 @@ typedef struct LCDCDC_Noeud {
  */
 typedef LCDCDC_Noeud* LCDC_ListeChaineeDeCDC;
 
+#define LCDCDC_ERREUR_MEMOIRE 1
+
 /**
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.

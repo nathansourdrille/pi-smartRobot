@@ -29,6 +29,8 @@ typedef struct LCDNNN_Noeud {
  */
 typedef LCDNNN_Noeud* LCDNNN_ListeChaineeDeNNN;
 
+
+#define LCDNNN_ERREUR_MEMOIRE 1
 /**
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.

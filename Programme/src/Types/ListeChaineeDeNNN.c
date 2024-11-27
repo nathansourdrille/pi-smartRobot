@@ -1,35 +1,7 @@
-/**
- * @file ListeChaineeDeNNN.h
- * @brief Gestion des listes chaînées contenant des éléments de type entier non signé.
- */
-
-#ifndef LISTECHAINEEDENNN
-#define LISTECHAINEEDENNN
-
-#define LCDNNN_ERREUR_MEMOIRE 1
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
 
-/**
- * @struct LCDNNN_Noeud
- * @brief Représente un nœud d'une liste chaînée d'entiers non signés.
- * 
- * Chaque nœud contient :
- * - un élément de type `unsigned int` (`element`).
- * - un pointeur vers le nœud suivant (`listeSuivante`).
- */
-typedef struct LCDNNN_Noeud {
-    unsigned int element;              
-    struct LCDNNN_Noeud *listeSuivante; 
-} LCDNNN_Noeud;
-
-/**
- * @typedef LCDNNN_ListeChaineeDeNNN
- * @brief Type représentant une liste chaînée d'entiers non signés.
- */
-typedef LCDNNN_Noeud* LCDNNN_ListeChaineeDeNNN;
 
 /**
  * @brief Crée une liste chaînée vide.

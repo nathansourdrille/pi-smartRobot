@@ -30,6 +30,8 @@ typedef struct LCDO_Noeud {
  */
 typedef LCDO_Noeud* LCDO_ListeChaineeDOrdre;
 
+#define LCDO_ERREUR_MEMOIRE 1
+
 /**
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.

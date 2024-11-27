@@ -1,36 +1,7 @@
-/**
- * @file ListeChaineeDePileDeNNN.h
- * @brief Gestion des listes chaînées contenant des piles d'entiers non signés.
- */
-
-#ifndef LISTECHAINEEDEPILEDENNN
-#define LISTECHAINEEDEPILEDENNN
-
-#define LCDPDNNN_ERREUR_MEMOIRE 1
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
 #include "Types/PileDeNNN.h"
-
-/**
- * @struct LCDPDNNN_Noeud
- * @brief Représente un nœud d'une liste chaînée de piles d'entiers non signés.
- * 
- * Chaque nœud contient :
- * - une pile de type `PDNNN_PileDeNNN` (`element`).
- * - un pointeur vers le nœud suivant (`listeSuivante`).
- */
-typedef struct LCDPDNNN_Noeud {
-    PDNNN_PileDeNNN element;             
-    struct LCDPDNNN_Noeud *listeSuivante;  
-} LCDPDNNN_Noeud;
-
-/**
- * @typedef LCDPDNNN_ListeChaineeDePileDeNNN
- * @brief Type représentant une liste chaînée de piles d'entiers non signés.
- */
-typedef LCDPDNNN_Noeud* LCDPDNNN_ListeChaineeDePileDeNNN;
 
 /**
  * @brief Crée une liste chaînée vide.

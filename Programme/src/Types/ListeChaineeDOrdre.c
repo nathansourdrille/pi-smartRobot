@@ -1,36 +1,7 @@
-/**
- * @file ListeChaineeDOrdre.h
- * @brief Gestion des listes chaînées contenant des éléments de type `Ordre`.
- */
-
-#ifndef LISTECHAINEEDORDRE
-#define LISTECHAINEEDORDRE
-
-#define LCDO_ERREUR_MEMOIRE 1
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
 #include "Types/Ordre.h"
-
-/**
- * @struct LCDO_Noeud
- * @brief Représente un nœud d'une liste chaînée d'éléments de type `Ordre`.
- * 
- * Chaque nœud contient :
- * - un élément de type `Ordre` (`element`).
- * - un pointeur vers le nœud suivant (`listeSuivante`).
- */
-typedef struct LCDO_Noeud {
-    Ordre element;              
-    struct LCDO_Noeud *listeSuivante;
-} LCDO_Noeud;
-
-/**
- * @typedef LCDO_ListeChaineeDOrdre
- * @brief Type représentant une liste chaînée d'éléments de type `Ordre`.
- */
-typedef LCDO_Noeud* LCDO_ListeChaineeDOrdre;
 
 /**
  * @brief Crée une liste chaînée vide.

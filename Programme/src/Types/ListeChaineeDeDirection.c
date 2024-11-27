@@ -1,36 +1,7 @@
-/**
- * @file ListeChaineeDeDirection.h
- * @brief Gestion des listes chaînées contenant des éléments de type Direction.
- */
-
-#ifndef LISTECHAINEEDEDIRECTION
-#define LISTECHAINEEDEDIRECTION
-
-#define LCDD_ERREUR_MEMOIRE 1
-
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
 #include "Types/Direction.h"
-
-/**
- * @struct LCDD_Noeud
- * @brief Représente un nœud d'une liste chaînée de directions.
- * 
- * Chaque nœud contient :
- * - un élément de type `Direction` (`element`).
- * - un pointeur vers le nœud suivant (`listeSuivante`).
- */
-typedef struct LCDD_Noeud {
-    Direction element;              
-    struct LCDD_Noeud *listeSuivante; 
-} LCDD_Noeud;
-
-/**
- * @typedef LCDD_ListeChaineeDeDirection
- * @brief Type représentant une liste chaînée de directions.
- */
-typedef LCDD_Noeud* LCDD_ListeChaineeDeDirection;
 
 /**
  * @brief Crée une liste chaînée vide.

@@ -6,8 +6,8 @@
     {
         \affecter{ordres}{listeVide()}
         \instruction{ajouter(ordres, AV)}
-        \affecter{entree}{positionPorteEnOrdre(caseDEntree(l))}
-        \affecter{sortie}{positionPorteEnOrdre(caseDeSortie(l))}
+        \affecter{entree}{positionPorteEnDirection(caseDEntree(l))}
+        \affecter{sortie}{positionPorteEnDirection(caseDeSortie(l))}
         \affecter{directionCasePrecedente}{entree}
         
         \tantque{\non estVide(casesDirections)}

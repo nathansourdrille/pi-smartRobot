@@ -7,7 +7,7 @@
 #define ENSEMBLEDEPILEDENNN
 
 #include <stdbool.h>
-#include "ListeChaineeDePileDeNNN.h"
+#include "Types/ListeChaineeDePileDeNNN.h"
 
 /**
  * @struct EDPDNNN_EnsembleDePileDeNNN

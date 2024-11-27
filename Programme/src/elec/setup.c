@@ -1,4 +1,4 @@
-#include "setup.h"
+#include "elec/setup.h"
 
 void SET_setupBranchement() {
 	wiringPiSetupGpio();

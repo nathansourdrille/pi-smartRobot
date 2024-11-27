@@ -8,8 +8,8 @@
 
 #include <errno.h>
 #include <assert.h>
-#include "Direction.h"
-#include "labyrinthe.h"
+#include "Types/Direction.h"
+#include "Types/labyrinthe.h"
 
 /**
  * @typedef CD_caseEtDirection

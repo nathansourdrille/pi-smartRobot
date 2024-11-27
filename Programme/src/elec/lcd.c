@@ -14,8 +14,8 @@
 #include <time.h>
 #include <string.h>
 #include <stdint.h>
-#include <lcd.h>
-#include "lcd.h"
+
+#include "elec/lcd.h"
 
 //constante LCD
 

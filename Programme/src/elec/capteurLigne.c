@@ -1,5 +1,5 @@
-#include "capteurLigne.h"
-#include "setup.h"
+#include "elec/capteurLigne.h"
+#include "elec/setup.h"
 
 int CL_detectionIntersection() {
 	if ((capteurAv == 1) && ((capteurG == 1) || (capteurD == 1))) {

@@ -7,8 +7,8 @@
 #define ENSEMBLEDEDIRECTION
 
 #include <stdbool.h>
-#include "Direction.h"
-#include "ListeChaineeDeDirection.h"
+#include "Types/Direction.h"
+#include "Types/ListeChaineeDeDirection.h"
 
 /**
  * @struct EDD_EnsembleDeDirection

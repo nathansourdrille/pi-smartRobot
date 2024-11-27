@@ -7,7 +7,7 @@
 #define ENSEMBLEDENNN
 
 #include <stdbool.h>
-#include "ListeChaineeDeNNN.h"
+#include "Types/ListeChaineeDeNNN.h"
 
 /**
  * @struct EDNNN_EnsembleDeNNN

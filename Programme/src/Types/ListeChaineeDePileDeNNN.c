@@ -11,7 +11,7 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "PileDeNNN.h"
+#include "Types/PileDeNNN.h"
 
 /**
  * @struct LCDPDNNN_Noeud

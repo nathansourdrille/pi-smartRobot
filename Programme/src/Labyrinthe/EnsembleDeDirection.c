@@ -2,8 +2,8 @@
 #define ENSEMBLEDEDIRECTION
 
 #include <stdbool.h>
-#include "Direction.h"
-#include "ListeChaineeDeNNN.h"
+#include "Types/Direction.h"
+#include "Types/ListeChaineeDeNNN.h"
 
 
 typedef struct EDD_EnsembleDeDirection{

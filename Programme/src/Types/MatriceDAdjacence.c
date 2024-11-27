@@ -7,8 +7,8 @@
 #define MATRICEDADJACENCE
 
 #include <stdbool.h>
-#include "ListeChaineeDeNNN.h" 
-#include "Labyrinthe.h"
+#include "Types/ListeChaineeDeNNN.h" 
+#include "Types/Labyrinthe.h"
 
 /**
  * @struct MDA_MatriceDAdjacence

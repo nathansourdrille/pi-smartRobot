@@ -1,10 +1,10 @@
-#include "pacoursLabyrinthe.h"
-#include "capteurLigne.h"
-#include "capteurObstacle.h"
-#include "buzz.h"
-#include "codeMoteur.h"
-#include "lcd.h"
-#include "setup.h"
+#include "Labyrinthe/pacoursLabyrinthe.h"
+#include "elec/capteurLigne.h"
+#include "elec/capteurObstacle.h"
+#include "elec/buzz.h"
+#include "elec/codeMoteur.h"
+#include "elec/lcd.h"
+#include "elec/setup.h"
 
 int obstacle = 0;//obstacle devant?
 float distance = 0;//distance mesurer par les capteurs ultrason

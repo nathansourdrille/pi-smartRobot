@@ -1,5 +1,5 @@
-#include "buzz.h"
-#include "setup.h"
+#include "elec/buzz.h"
+#include "elec/setup.h"
 
 void BUZZ_buzz (){
 	digitalWrite(BUZZ,1);//acitve le buzzeur

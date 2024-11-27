@@ -1,5 +1,5 @@
-#include "capteurobstacle.h" 
-#include "setup.h"
+#include "elec/capteurobstacle.h" 
+#include "elec/setup.h"
 
 float CO_distanceMesure()  
 {  

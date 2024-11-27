@@ -9,7 +9,7 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "ListeChaineeDeNNN.h" 
+#include "Types/ListeChaineeDeNNN.h" 
 
 /**
  * @struct LDNNN_ListeDeNNN

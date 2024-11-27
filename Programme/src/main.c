@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <lcd.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -10,12 +9,13 @@
 #include <wiringPi.h>
 #include <softPwm.h>
 #include <sys/time.h> 
-#include "codeMoteur.h"
-#include "capteurObstacle.h"
-#include "capteurLigne.h"
-#include "buzz.h"
-#include "lcd.h"
-#include "setup.h"
+
+#include "elec/lcd.h"
+#include "elec/codeMoteur.h"
+#include "elec/capteurObstacle.h"
+#include "elec/capteurLigne.h"
+#include "elec/buzz.h"
+#include "elec/setup.h"
 
 int main(){
 

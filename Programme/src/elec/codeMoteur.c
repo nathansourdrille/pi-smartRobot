@@ -1,5 +1,5 @@
-#include "setup.h"
-#include "codemoteur.h"
+#include "elec/setup.h"
+#include "elec/codemoteur.h"
 
 void CM_rotation(Sens sensRotation, int vitesse, int situation) {
 	unsigned int vitesseMoteurG = vitesse; 

@@ -11,7 +11,7 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Direction.h"
+#include "Types/Direction.h"
 
 /**
  * @struct LCDD_Noeud

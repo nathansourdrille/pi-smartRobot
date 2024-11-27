@@ -2,7 +2,7 @@
 #define ENSEMBLEDENNN
 
 #include <stdbool.h>
-#include "ListeChaineeDeNNN.h"
+#include "Types/ListeChaineeDeNNN.h"
 
 typedef struct {
     LCDNNN_ListeChaineeDeNNN lesElements;

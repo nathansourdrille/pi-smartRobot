@@ -11,7 +11,7 @@
 #include "Types/Direction.h"
 #include "Types/ListeDeCDC.h"
 #include "Types/Direction.h"
-#include ""
+#include "Types/EnsembleDeNNN.h"
 
 
 void reconnaitreTiret(char* nombreCDC,unsigned int *nombre1,unsigned int *nombre2){

@@ -7,7 +7,7 @@
 #define PILEDENNN
 
 #include <stdbool.h>                  
-#include "ListeChaineeDeNNN.h"        
+#include "Types/ListeChaineeDeNNN.h"        
 
 /**
  * @typedef PDNNN_PileDeNNN

@@ -11,7 +11,7 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Ordre.h"
+#include "Types/Ordre.h"
 
 /**
  * @struct LCDO_Noeud

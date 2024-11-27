@@ -1,6 +1,9 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeChaineeDeNNN.h"
 
 
 /**
@@ -31,7 +34,7 @@ void LCDNNN_ajouter(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){
 	LCDNNN_ListeChaineeDeNNN pNoeud = (LCDNNN_ListeChaineeDeNNN)malloc(sizeof(LCDNNN_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
-	pNoeud -> element = element
+	pNoeud -> element = element;
 	pNoeud -> listeSuivante = *uneListe;
 	*uneListe = pNoeud;
 	}
@@ -57,8 +60,8 @@ unsigned int LCDNNN_obtenirElement(LCDNNN_ListeChaineeDeNNN uneListe){ /* assert
  * @param element [E] Le nouvel élément à stocker (de type `unsigned int`).
  * @pre La liste ne doit pas être vide.
  */
-void LCDNNN_fixerElement(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){/* assert : estVide(uneListe) */
-	assert(!LCDNNN_estVide(*UneListe));
+void LCDNNN_fixerElement(LCDNNN_ListeChaineeDeNNN *uneListe, unsigned int element){/* assert : estVide(*uneListe) */
+	assert(!LCDNNN_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
@@ -89,12 +92,12 @@ void LCDNNN_fixerListeSuivante(LCDNNN_ListeChaineeDeNNN *uneListe, LCDNNN_ListeC
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @pre La liste ne doit pas être vide.
  */
-void LCDNNN_supprimerTete(LCDNNN_ListeChaineeDeNNN *uneListe){ /* assert : estVide(uneListe) */
+void LCDNNN_supprimerTete(LCDNNN_ListeChaineeDeNNN *uneListe){ /* assert : estVide(*uneListe) */
 	LCDNNN_ListeChaineeDeNNN temp;
-	assert(!LCDNNN_estVide(*UneListe));
+	assert(!LCDNNN_estVide(*uneListe));
 	errno=0;
 	temp=*uneListe; 
-	*uneListe = LCDNNN_obtenirListeSuivante(*UneListe);
+	*uneListe = LCDNNN_obtenirListeSuivante(*uneListe);
 	free(temp);
 }
 /**
@@ -108,5 +111,3 @@ void LCDNNN_supprimer(LCDNNN_ListeChaineeDeNNN *uneListe){
 		LCDNNN_supprimer(uneListe);
 	}
 }
-
-#endif

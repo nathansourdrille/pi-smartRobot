@@ -1,7 +1,9 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
-#include "Types/Ordre.h"
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeChaineeDOrdre.h"
 
 /**
  * @brief Crée une liste chaînée vide.
@@ -31,7 +33,7 @@ void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element){
 	LCDO_ListeChaineeDOrdre pNoeud = (LCDO_ListeChaineeDOrdre )malloc(sizeof(LCDO_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
-	pNoeud -> element = element
+	pNoeud -> element = element;
 	pNoeud -> listeSuivante = *uneListe;
 	*uneListe = pNoeud;
 	}
@@ -58,7 +60,7 @@ unsigned int LCDO_obtenirElement(LCDO_ListeChaineeDOrdre uneListe){ /* assert : 
  * @pre La liste ne doit pas être vide.
  */
 void LCDO_fixerElement(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element){ /* assert : estVide(uneListe) */
-	assert(!LCDO_estVide(*UneListe));
+	assert(!LCDO_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
@@ -92,10 +94,10 @@ void LCDO_fixerListeSuivante(LCDO_ListeChaineeDOrdre *uneListe, LCDO_ListeChaine
  */
 void LCDO_supprimerTete(LCDO_ListeChaineeDOrdre *uneListe){ /* assert : estVide(uneListe) */
 	LCDO_ListeChaineeDOrdre temp;
-	assert(!LCDO_estVide(*UneListe));
+	assert(!LCDO_estVide(*uneListe));
 	errno=0;
 	temp=*uneListe; 
-	*uneListe = LCDO_obtenirListeSuivante(*UneListe);
+	*uneListe = LCDO_obtenirListeSuivante(*uneListe);
 	free(temp);
 }
 /**
@@ -109,5 +111,3 @@ void LCDO_supprimer(LCDO_ListeChaineeDOrdre *uneListe){
 		LCDO_supprimer(uneListe);
 	}
 }
-
-#endif

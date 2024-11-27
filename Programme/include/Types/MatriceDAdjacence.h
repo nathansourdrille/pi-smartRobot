@@ -8,20 +8,21 @@
 
 #include <stdbool.h>
 #include "ListeChaineeDeNNN.h" 
-#include "Labyrinthe.h"
 
 /**
  * @struct MDA_MatriceDAdjacence
  * @brief Structure représentant une matrice d'adjacence.
  * 
  * Cette structure est composée de :
- * - Un tableau de pointeurs vers des listes chaînées représentant les connexions entre les cases. ################# A revoir ######################
+ * - Un tableau de pointeurs vers des tableaux de naturels non signés représentant les connexions entre les cases.
  * - Le nombre total de cases dans la matrice (`nbCases`).
  */
 typedef struct MDA_MatriceDAdjacence {
-    LCDNNN_ListeChaineeDeNNN **tableau; /*################# A revoir */ 
-    unsigned int nbCases;              
+    unsigned int **tableau;  
+    unsigned int nbElements;              
 } MDA_MatriceDAdjacence;
+
+#define MDA_ERREUR_MEMOIRE 1
 
 /**
  * @brief Crée une matrice d'adjacence vide.

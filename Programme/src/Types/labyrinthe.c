@@ -37,16 +37,12 @@ int LAB_largeur(LAB_Labyrinthe laby){
   return laby.largeur;
 }
 
-int LAB_caseDEntree(LAB_Labyrinthe laby){
-  unsigned int lEntree;
-  lEntree = CD_obtenirCase(laby.entree);
-  return lEntree;
+CD_CaseEtDirection LAB_caseDEntree(LAB_Labyrinthe laby){
+  return laby.entree;
 }
 
-int LAB_caseDeSortie(LAB_Labyrinthe laby){
-  unsigned int laSortie;
-  laSortie = CD_obtenirCase(laby.sortie);
-  return laSortie;
+CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby){
+  return laby.sortie;
 }
 
 

@@ -23,7 +23,7 @@ int float_egaux(float a, float b, float epsilon) {
 
 
 // partie TU ConversionCases en ordres 
-void ConversionCaseOrdreAvancer(void){
+void test_ConversionCaseOrdreAvancer(void){
     unsigned int case1 = 6;
     unsigned int case2 = 11;
     unsigned int case3 = 16;
@@ -31,7 +31,7 @@ void ConversionCaseOrdreAvancer(void){
     OrdreDonnee = casesEnOrdres(case1 , case2 , case3);
     CU_ASSERT_TRUE(OrdreDonnee == "AV");
 }
-void ConversionCaseOrdreTournerGauche(void){
+void test_ConversionCaseOrdreTournerGauche(void){
     unsigned int case1 = 6;
     unsigned int case2 = 11;
     unsigned int case3 = 12;
@@ -39,7 +39,7 @@ void ConversionCaseOrdreTournerGauche(void){
     OrdreDonnee = casesEnOrdres(case1 , case2 , case3);
     CU_ASSERT_TRUE(OrdreDonnee == "TG");
 }
-void ConversionCaseOrdreTournerDroit(void){
+void test_ConversionCaseOrdreTournerDroit(void){
     unsigned int case1 = 11;
     unsigned int case2 = 12;
     unsigned int case3 = 17;
@@ -52,7 +52,7 @@ void ConversionCaseOrdreTournerDroit(void){
 
 
 // partie initialisation Labyrinthe 
-void initLaby(void){
+void test_initLaby(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -65,7 +65,7 @@ void initLaby(void){
     CU_ASSERT_TRUE();
 }
 
-void casesAccessiblesLabyTrue(void){
+void test_casesAccessiblesLabyTrue(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -84,7 +84,7 @@ void casesAccessiblesLabyTrue(void){
     CU_ASSERT_TRUE(estAccessible == true);
 }
 
-void casesAccessiblesLabyFalse(void){
+void test_casesAccessiblesLabyFalse(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -103,7 +103,7 @@ void casesAccessiblesLabyFalse(void){
     CU_ASSERT_TRUE(estAccessible == false);
 }
 
-void TestcreerPassageTrue(void){
+void test_TestcreerPassageTrue(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -124,7 +124,7 @@ void TestcreerPassageTrue(void){
     CU_ASSERT_TRUE(estAccessible == true);
 }
 
-void TestcreerPassageFalse(void){
+void test_TestcreerPassageFalse(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -150,7 +150,7 @@ void TestcreerPassageFalse(void){
 
 // traitement du labyrinthe et solution de sortie 
 
-void SolutionLaby(void){
+void test_SolutionLaby(void){
     unsigned int largeurLabyrinthe = 5;
     unsigned int entree = 6;
     unsigned int sortie = 20;
@@ -176,9 +176,62 @@ void SolutionLaby(void){
 
 // trouvée chemin 
 
-void trouveLesChemins(void){
+void test_trouveLesChemins(void){
 
 
 
 }
 
+int main(int argc, char* *argv){
+  CU_pSuite pSuiteBoiteBlanche = NULL;
+  CU_pSuite pSuiteBoiteNoire = NULL;
+
+  /* initialisation du registre de tests */
+  if (CUE_SUCCESS != CU_initialize_registry())
+    return CU_get_error();
+
+  /* ajout d'une suite de test, je ne sais pas si on a des tests boites blanches a voir */
+  pSuiteBoiteBlanche = CU_add_suite("Tests (boite blanche)", init_suite_success, clean_suite_success);
+  if (NULL == pSuiteBoiteBlanche) {
+    CU_cleanup_registry();
+    return CU_get_error();
+  }
+
+  pSuiteBoiteNoire = CU_add_suite("Tests (boite noire)", init_suite_success, clean_suite_success);
+  if (NULL == pSuiteBoiteNoire) {
+    CU_cleanup_registry();
+    return CU_get_error();
+  }  
+
+  /* Ajout des tests unitaires */
+
+  if (   
+    
+       (NULL == CU_add_test(pSuiteBoiteNoire, "erreur conversion case en ordre avancer ",test_ConversionCaseOrdreAvancer ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur conversion case en ordre tourner a gauche",test_ConversionCaseOrdreTournerGauche ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur conversion case en ordre tourner a droite",test_ConversionCaseOrdreTournerDroit ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur initialisation du labyrinthe",test_initLaby ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur case acccessibles ",test_casesAccessiblesLabyTrue))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur case non accessibles ",test_casesAccessiblesLabyFalse ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur creer passage ",test_TestcreerPassageTrue ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur non creation du passage ",test_TestcreerPassageFalse))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur solution du labyrinthe ",test_SolutionLaby ))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur trouver les chemins de sortie du labyrinthe ",test_trouveLesChemins ))
+    /* penser a rajouter les derniers tests unitaires pas encore creer */
+    )
+    {
+      CU_cleanup_registry();
+      return CU_get_error();
+    }
+
+  /* Lancement des tests */
+  CU_basic_set_mode(CU_BRM_VERBOSE);
+  CU_basic_run_tests();
+  printf("\n");
+  CU_basic_show_failures(CU_get_failure_list());
+  printf("\n\n");
+
+  /* Nettoyage du registre */
+  CU_cleanup_registry();
+  return CU_get_error();
+}

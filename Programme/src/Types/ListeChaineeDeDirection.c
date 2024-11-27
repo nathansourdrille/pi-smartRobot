@@ -1,6 +1,9 @@
 #include <stdbool.h> 
 #include <stddef.h>  
 #include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/ListeChaineeDeDirection.h"
 #include "Types/Direction.h"
 
 /**
@@ -32,7 +35,7 @@ void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){
 		LCDD_ListeChaineeDeDirection pNoeud = (LCDD_ListeChaineeDeDirection)malloc(sizeof(LCDD_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
-	pNoeud -> element = element
+	pNoeud -> element = element;
 	pNoeud -> listeSuivante = *uneListe;
 	*uneListe = pNoeud;
 	}
@@ -60,7 +63,7 @@ unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ /* asse
  * @pre La liste ne doit pas être vide.
  */
 void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){ /* assert : estVide(uneListe) */
-	assert(!LCDD_estVide(*UneListe));
+	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
@@ -93,10 +96,10 @@ void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeC
  */
 void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe){ /* assert : estVide(uneListe) */
 	LCDD_ListeChaineeDeDirection temp;
-	assert(!LCDD_estVide(*UneListe));
+	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	temp=*uneListe; 
-	*uneListe = LCDD_obtenirListeSuivante(*UneListe);
+	*uneListe = LCDD_obtenirListeSuivante(*uneListe);
 	free(temp);
 }
 /**
@@ -111,4 +114,3 @@ void LCDD_supprimer(LCDD_ListeChaineeDeDirection *uneListe){
 	}
 }
 
-#endif

@@ -6,8 +6,9 @@
 #ifndef MATRICEDADJACENCE
 #define MATRICEDADJACENCE
 
-#include <stdbool.h>
-#include "ListeChaineeDeNNN.h" 
+#include <errno.h>
+#include "ListeChaineeDeNNN.h"
+#include <stdlib.h>" 
 
 /**
  * @struct MDA_MatriceDAdjacence

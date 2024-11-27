@@ -1,5 +1,7 @@
 #include <errno.h>
-#include "ListeChaineeDeNNN"
+#include "ListeChaineeDeNNN.h"
+#include "MatriceDAdjacence.h"
+#include <stdlib.h>
 
 MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){
   MDA_MatriceDAdjacence uneMatrice;
@@ -8,19 +10,19 @@ MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){
   unsigned int i;
   unsigned int j;
   
-  uneMatrice.tableau = (unsigned int**) malloc (uneMatrice.nbElements * sizeof(unsigned int));
-  if (!matrice.tableau){
+  uneMatrice.tableau = (unsigned int**) malloc (uneMatrice.nbElements * sizeof(unsigned int*));
+  if (!uneMatrice.tableau){
     errno = MDA_ERREUR_MEMOIRE;
   }
 
-  for(i=0;i<uneMatrice.nbElements;i++){
-    uneMatrice.tableau[i] = (unsigned int*) malloc (uneMatrice.nbElements * (unsigned int));
-    if (!uneMatrice.tableau[i]){
+  for(i=1;i<=uneMatrice.nbElements;i++){
+    uneMatrice.tableau[i-1] = (unsigned int*) malloc (uneMatrice.nbElements * sizeof(unsigned int));
+    if (!uneMatrice.tableau[i-1]){
       errno = MDA_ERREUR_MEMOIRE;
     }
 
-    for (j=0; j<uneMatrice.nbElements;j++){
-      uneMatrice.tableau[i][j] = 0;
+    for (j=1; j<=uneMatrice.nbElements;j++){
+      uneMatrice.tableau[i-1][j-1] = 0;
     }
   }
 

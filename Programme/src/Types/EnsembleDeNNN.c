@@ -29,9 +29,8 @@ typedef struct EDNNN_EnsembleDeNNN {
  */
 EDNNN_EnsembleDeNNN EDNNN_ensemble(){
 	EDNNN_ensembleDeNNN ensemble;
-	ensemble.lesElements = LCDNNN_listeVide();
+	ensemble.lesElements = LCDD_listeVide();
 	ensemble.nbElements = 0;
-	
 	return ensemble;
 }
 

@@ -28,7 +28,7 @@ typedef struct LDO_ListeDOrdre {
  * @brief Initialise une liste de `Ordre` vide.
  * @return Une liste vide de type `LDO_ListeDOrdre`.
  */
-LDO_ListeDOrdre LDO_liste();
+LDO_ListeDOrdre LDO_liste(){
 	LDO_ListeDOrdre liste;
 	liste.lesElements = LDO_listeVide();
 	liste.nbElements = 0;

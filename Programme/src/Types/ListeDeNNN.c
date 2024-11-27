@@ -28,7 +28,7 @@ typedef struct LDNNN_ListeDeNNN {
  * @brief Initialise une liste de `NNN` vide.
  * @return Une liste vide de type `LDNNN_ListeDeNNN`.
  */
-LDNNN_ListeDeNNN LDNNN_liste();
+LDNNN_ListeDeNNN LDNNN_liste(){
 	LDNNN_ListeDeNNN liste;
 	liste.lesElements = LDNNN_listeVide();
 	liste.nbElements = 0;

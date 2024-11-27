@@ -28,7 +28,12 @@ typedef struct EDD_EnsembleDeDirection {
  * @return Un ensemble de directions vide.
  * @pre Aucune.
  */
-EDD_EnsembleDeDirection EDD_ensemble();
+EDD_EnsembleDeDirection EDD_ensemble(void){
+    EDD_EnsembleDeDirection ensemble;
+    ensemble.lesElements = LCDD_listeVide();
+    ensemble.nbElements = 0;
+    return ensemble;
+}
 
 /**
  * @brief Ajoute une direction à un ensemble.
@@ -36,7 +41,12 @@ EDD_EnsembleDeDirection EDD_ensemble();
  * @param direction [E] La direction à ajouter.
  * @pre La direction ne doit pas déjà être présente dans l'ensemble.
  */
-void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction);
+void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
+    if (!EDD_estPresent(unEnsemble,direction)){
+        unEnsemble->lesElements = LCDD_ajouter(&unEnsemble->lesElements,direction);
+        unEnsemble->nbElements = unEnsemble->nbElements +1;
+    }
+}
 
 /**
  * @brief Retire une direction d'un ensemble.

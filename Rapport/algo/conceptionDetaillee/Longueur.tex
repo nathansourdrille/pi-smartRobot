@@ -3,14 +3,14 @@
     {pile : Pile<noeud>}
     {\nnn}
     {longueurDeLaPile : \naturel}
-    {}
     {   
         \affecter{longueurDeLaPile}{0} 
+        
         \tantque{non estVide(pile)}
             {
-                \affecter{longeurDeLaPile}{longeurDeLaPile + 1}
+                \affecter{longueurDeLaPile}{longueurDeLaPile + 1}
                 \instruction{dépiler(pile)}
             }
-        \retourner{longeurDeLaPile}
+        \retourner{longueurDeLaPile}
     }         
 \end{algorithme}

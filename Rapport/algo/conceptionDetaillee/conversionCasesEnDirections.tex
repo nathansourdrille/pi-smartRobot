@@ -1,19 +1,23 @@
 \begin{algorithm}
 \fonction{conversionCasesEnDirections}{p : Pile<{\nnn}>}{Liste<caseEtDirection>}
-    {
-        casesDirections : Liste<caseEtDirection>,
-        caseActuelle, casePrecedente : \nnn,
-        cd : caseEtDirection
-    }
+    {casesDirections : Liste<caseEtDirection>,
+        caseActuelle : \nnn,
+        casePrecedente : \nnn,
+        cd : caseEtDirection}
     {
         \affecter{caseActuelle}{obtenirElement(p)}
         \instruction{depiler(p)}
         \affecter{casesDirections}{listeVide()}
-        \tantque{non(estVide(p))}{
+        
+        \tantque{\non estVide(p)}
+        {
             \affecter{casePrecedente}{obtenirElement(p)}
             \instruction{fixerCase(cd, casePrecedente)}
-            \sialors{casePrecedente < caseActuelle}{
-                \sialorssinon{casePrecedente + 1 = caseActuelle}{
+            
+            \sialors{casePrecedente < caseActuelle}
+            	{
+                \sialorssinon{casePrecedente + 1 = caseActuelle}
+                {
                     \instruction{fixerDirection(cd, D)}
                     \instruction{ajouter(casesDirections, cd)}
                 }
@@ -22,7 +26,8 @@
                     \instruction{ajouter(casesDirections, cd)}
                 }
             }
-            \sinon{
+            \sinon
+            {
                 \sialorssinon{casePrecedente - 1 = caseActuelle}{
                     \instruction{fixerDirection(cd, G)}
                     \instruction{ajouter(casesDirections, cd)}

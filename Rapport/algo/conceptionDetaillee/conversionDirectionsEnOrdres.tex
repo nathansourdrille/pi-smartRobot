@@ -1,10 +1,8 @@
 \begin{algorithm}
 \fonction{conversionDirectionsEnOrdres}{l : Labyrinthe, casesDirections : Liste<caseEtDirection>}{Liste<Ordre>}
-    {
-        ordres : Liste<Ordre>, 
+    {ordres : Liste<Ordre>, 
         directionCaseActuelle, directionCasePrecedente, entree, sortie : Direction,
-        caseActuelle : \nnn,
-    }
+        caseActuelle : \nnn}
     {
         \affecter{ordres}{listeVide()}
         \instruction{ajouter(ordres, AV)}
@@ -12,13 +10,18 @@
         \affecter{entree}{positionPorteEnOrdre(entree)}
         \affecter{sortie}{positionPorteEnOrdre(sortie)}
         \affecter{directionCasePrecedente}{entree}
-        \tantque{non(estVide(casesDirections))}{
+        
+        \tantque{\non estVide(casesDirections)}
+        {
             \affecter{directionCaseActuelle}{obtenirDirection(obtenirElement(casesDirections))}
             \affecter{caseActuelle}{obtenirCase(obtenirElement(casesDirections))}
+            
             \instruction{choixOrdre(ordres, l, directionCasePrecedente, directionCaseActuelle, caseActuelle)}
+            
             \affecter{casesDirections}{obtenirListeSuivante(casesDirections)}
             \affecter{directionCasePrecedente}{directionCaseActuelle}
         }
+        
         \instruction{choixOrdre(ordres, directionCasePrecedente, sortie)}
         \instruction{inverser(ordres)}
         \retourner{ordres}

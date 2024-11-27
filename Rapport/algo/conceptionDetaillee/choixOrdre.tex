@@ -7,6 +7,7 @@
             {
                 \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)}
                 \affecter{estIntersection}{Vrai}
+                
                 \pourChaque{d}{directionsPossibles}
                 {
                         \sialors{directionCaseActuelle = H}
@@ -47,7 +48,8 @@
             {
                 \sialors{directionCasePrecedente}
                     {
-                        \sialors{directionCasePrecedente = H}{
+                        \sialors{directionCasePrecedente = H}
+                        {
                             \sialorssinon{directionCaseActuelle = G}
                                 {
                                     \affecter{o}{TG}
@@ -56,7 +58,8 @@
                                     \affecter{o}{TD}
                                 }
                         }
-                        \sialors{directionCasePrecedente = B}{
+                        \sialors{directionCasePrecedente = B}
+                        {
                             \sialorssinon{directionCaseActuelle = D}
                                 {
                                     \affecter{o}{TG}
@@ -65,7 +68,8 @@
                                     \affecter{o}{TD}
                                 }
                         }
-                        \sialors{directionCasePrecedente = G}{
+                        \sialors{directionCasePrecedente = G}
+                        {
                             \sialorssinon{directionCaseActuelle = B}
                                 {
                                     \affecter{o}{TG}
@@ -74,7 +78,8 @@
                                     \affecter{o}{TD}
                                 }
                         }
-                        \sialors{directionCasePrecedente = D}{
+                        \sialors{directionCasePrecedente = D}
+                        {
                             \sialorssinon{directionCaseActuelle = H}
                                 {
                                     \affecter{o}{TG}

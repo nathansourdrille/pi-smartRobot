@@ -1,11 +1,9 @@
 \begin{algorithme}
     \fonction{trouverPlusCourtChemin}{labyrinthe : Labyrinthe}{Pile<{\nnn}>}
-        {
-           cheminCourant : Pile<{\nnn}>, 
+        {cheminCourant : Pile<{\nnn}>, 
            premiereCase : \nnn, 
            cheminsPossibles : Ensemble<Pile<{\nnn}>>, 
-           cheminLePlusCourt : Pile<{\nnn}>
-        }
+           cheminLePlusCourt : Pile<{\nnn}>}
         {
            \affecter{cheminCourant}{pile()}
            \affecter{premiereCase}{caseEntree(labyrinthe)}
@@ -13,25 +11,31 @@
            \affecter{cheminsPossibles}{ensemble()}
            \instruction {trouverlesChemins{labyrinthe, cheminCourant, cheminsPossibles}}
            \affecter{cheminLePlusCourt}{comparaisonChemins(cheminsPossibles)}
+           
            \retourner{cheminLePlusCourt}
         }
 \end{algorithme}
 \begin{algorithme}
     \procedure{trouverLesChemins}{
         \paramEntree{labyrinthe : Labyrinthe}, 
-        \paramEntreeSortie{cheminCourant : Pile<{\nnn}>, cheminsPossibles : Ensemble<Pile<{\nnn}>>}
+        \paramEntreeSortie{cheminCourant : Pile<{\nnn}>, 
+        cheminsPossibles : Ensemble<Pile<{\nnn}>>}
         }
         {
-           uneCase : {\nnn}
+           uneCase : \nnn
         }
         {
            \sialors{non(estVide(cheminCourant))}{
+           
               \sialorssinon{obtenirElement(cheminCourant) = caseSortie(labyrinthe)}{
+              
                  \instruction {ajouter(cheminsPossibles, cheminCourant)}
               }
               {
                  \pourChaque{uneCase}{casesAccessibles(obtenirElement(cheminCourant))}{
+                 
                     \sialors{non(estPresent(cheminCourant, uneCase))}{
+                    
                        \affecter{cheminCourant}{empiler(cheminCourant, uneCase)}
                        \instruction {trouverPlusCourtCheminR(labyrinthe, cheminCourant, cheminsPossibles)}
                     }

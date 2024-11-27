@@ -1,24 +1,24 @@
-
-
 \begin{algorithme}
     \fonction{ComparaisonChemins}
         {lesPiles : Ensemble<Pile<noeud>>}
         {Pile<noeud>}
         {}
-        {PlusCoursCheminDeSortie : \naturel , pileDuPlusCourtChemin : Pile<noeud>}
+        {PlusCourtCheminDeSortie : \naturel , pileDuPlusCourtChemin : Pile<noeud>}
         {   
-            \affecter{PlusCoursCheminDeSortie}{1000}
+            \affecter{PlusCourtCheminDeSortie}{1000}
             \affecter{pileDuPlusCourtChemin}{Pile()}
-            \pour{pile dans LesPiles}{}{}{}
+            
+            \pour{pile \dans LesPiles}
                 {
                     \affecter{longeurDeLaPile}{longueur(pile)}
-                    \sialors{longeurDeLaPile $<$ PlusCoursCheminDeSortie}
+                    
+                    \sialors{longeurDeLaPile $<$ PlusCourtCheminDeSortie}
                         {
-                            \affecter{PlusCoursCheminDeSortie}{longeurDeLaPile}
+                            \affecter{PlusCourtCheminDeSortie}{longeurDeLaPile}
                             \affecter{pileDuPlusCourtChemin}{pile}
                         }
                 }
-            \retourner pileDuPlusCourtChemin
+            \retourner {pileDuPlusCourtChemin}
         }           
 
 \end{algorithme}

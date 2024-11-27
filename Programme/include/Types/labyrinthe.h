@@ -77,14 +77,14 @@ int LAB_largeur(LAB_Labyrinthe laby);
  * @param laby [E] Le labyrinthe.
  * @return La case d'entrée.
  */
-int LAB_caseDEntree(LAB_Labyrinthe laby);
+CD_CaseEtDirection LAB_caseDEntree(LAB_Labyrinthe laby);
 
 /**
  * @brief Retourne la case de sortie du labyrinthe.
  * @param laby [E] Le labyrinthe.
  * @return La case de sortie.
  */
-int LAB_caseDeSortie(LAB_Labyrinthe laby);
+CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby);
 
 /**
  * @brief Retourne les directions possibles depuis une case.

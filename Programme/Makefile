@@ -6,6 +6,7 @@
 #	compileTypes : génère les .o associés aux .c du dossier type
 #   compileLaby : génère les .o associés aux .c du dossier Labyrinthe 
 #   compilerElec : génère les .o associés aux .c du dossier elec
+#   clean : supprime tous les fichiers crées 
 
 # Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
 SRCDIR = src
@@ -72,6 +73,6 @@ clean:
 	rm -f $(SRCDIR)/*.o
 	rm -f $(SRCDIR)/tests/*.o
 	rm -f $(SRCDIR)/Types/*.o
-	rm -f $(pointO)/src/Types/*.o
-	rm -f $(pointO)/src/elec/*.o
-	rm -f $(pointO)/src/Labyrinthe/*.o
+	rm -f pointO/src/Types/*.o
+	rm -f pointO/src/elec/*.o
+	rm -f pointO/src/Labyrinthe/*.o

@@ -15,10 +15,10 @@
  * @return Une liste vide de type `LDO_ListeDOrdre`.
  */
 LDO_ListeDOrdre LDO_liste(){
-	LDO_ListeDOrdre liste;
-	liste.lesElements = LCDO_listeVide();
-	liste.nbElements = 0;
-	return liste;
+  LDO_ListeDOrdre liste;
+  liste.lesElements = LCDO_listeVide();
+  liste.nbElements = 0;
+  return liste;
 }
 
 /**
@@ -27,7 +27,7 @@ LDO_ListeDOrdre LDO_liste(){
  * @return `true` si la liste est vide, `false` sinon.
  */
 bool LDO_estVide(LDO_ListeDOrdre liste){
-	return liste.nbElements == 0;
+  return liste.nbElements == 0;
 }
 
 /**
@@ -39,9 +39,9 @@ bool LDO_estVide(LDO_ListeDOrdre liste){
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
 void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int position){
-	decalerVersLaDroite(liste,position);	
-	(*liste).elements[position-1] = element;
-	(*liste).nbElements = (*liste).nbElements + 1;
+  decalerVersLaDroite(liste,position);	
+  (*liste).elements[position-1] = element;
+  (*liste).nbElements = (*liste).nbElements + 1;
 }
 
 /**
@@ -52,8 +52,8 @@ void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int posi
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
 void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position){
-	decalerVersLaGauche(liste, position);
-	(*liste).nbElements = (*liste).nbElements - 1;
+  decalerVersLaGauche(liste, position);
+  (*liste).nbElements = (*liste).nbElements - 1;
 
 }
 
@@ -66,7 +66,7 @@ void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position){
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
 unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
-	return liste.elements[position-1];
+  return liste.elements[position-1];
 }
 
 /**
@@ -76,5 +76,5 @@ unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
  * @return Le nombre d'éléments dans la liste.
  */
 unsigned int LDO_longueur(LDO_ListeDOrdre liste){
-	return liste.nbElements;
+  return liste.nbElements;
 }

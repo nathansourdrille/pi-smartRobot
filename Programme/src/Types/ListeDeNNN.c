@@ -38,10 +38,30 @@ bool LDNNN_estVide(LDNNN_ListeDeNNN liste){
  * @param position [E] La position où insérer l'élément 
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
+
 void LDNNN_inserer(LDNNN_ListeDeNNN *liste, unsigned int element, unsigned int position){
-	decalerVersLaDroite(liste,position);	
-	(*liste).elements[position-1] = element;
-	(*liste).nbElements = (*liste).nbElements + 1;
+
+  if (position == 1) {
+    LCDNNN_ListeChaineeDeNNN nouveauNoeud = (LCDNNN_ListeChaineeDeNNN)malloc(sizeof(LCDNNN_Noeud));
+    nouveauNoeud->element = element;
+    nouveauNoeud->listeSuivante = liste->lesElements;
+    liste->lesElements = nouveauNoeud;
+    liste->nbElements++;
+    return;
+  }
+  else{
+    LCDNNN_ListeChaineeDeNNN courant = liste->lesElements;
+    for (unsigned int i = 1; i < position - 1; i++) {
+      courant = courant->listeSuivante;
+    }
+
+    LCDNNN_ListeChaineeDeNNN nouveauNoeud = (LCDNNN_ListeChaineeDeNNN)malloc(sizeof(LCDNNN_Noeud));
+    nouveauNoeud->element = element;
+    nouveauNoeud->listeSuivante = courant->listeSuivante;
+
+    courant->listeSuivante = nouveauNoeud;
+    liste->nbElements++;
+  }
 }
 
 /**
@@ -52,10 +72,23 @@ void LDNNN_inserer(LDNNN_ListeDeNNN *liste, unsigned int element, unsigned int p
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
 void LDNNN_supprimer(LDNNN_ListeDeNNN *liste, unsigned int position){
-	decalerVersLaGauche(liste, position);
-	(*liste).nbElements = (*liste).nbElements - 1;
+  if (position == 1) {
+    LCDNNN_ListeChaineeDeNNN aSupprimer = liste->lesElements;
+    liste->lesElements = aSupprimer->listeSuivante;         
+    free(aSupprimer);                                    
+  } else {
+    LCDNNN_ListeChaineeDeNNN courant = liste->lesElements;
+    for (unsigned int i = 1; i < position - 1; i++) {
+      courant = courant->listeSuivante;
+    }
 
+    LCDNNN_ListeChaineeDeNNN aSupprimer = courant->listeSuivante;
+    courant->listeSuivante = aSupprimer->listeSuivante;          
+    free(aSupprimer);                                         
+  }
+  liste->nbElements--;
 }
+
 
 /**
  * @brief Obtient un élément à une position donnée dans la liste.
@@ -66,8 +99,13 @@ void LDNNN_supprimer(LDNNN_ListeDeNNN *liste, unsigned int position){
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
 unsigned int LDNNN_obtenirElement(LDNNN_ListeDeNNN liste, unsigned int position){
-	return liste.elements[position-1];
+  LCDNNN_ListeChaineeDeNNN courant = liste.lesElements;
+  for (unsigned int i = 1; i < position; i++) {
+    courant = courant->listeSuivante;
+  }
+  return courant->element;
 }
+
 
 /**
  * @brief Retourne la longueur de la liste.

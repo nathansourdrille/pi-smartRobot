@@ -11,19 +11,19 @@
 #include <string.h>
 #include <stdbool.h>
 
-#include "caseEtDirection.h"
-#include "EnsembleDeDirection.h"
-#include "EnsembleDeNNN.h"
-#include "EnsembleDePileDeNNN.h"
-#include "PileDeNNN.h"
-#include "ListeChaineeDeCDC.h"
-#include "ListeChaineeDeDirection.h"
-#include "ListeChaineeDeNNN.h"
-#include "ListeChaineeDOrdre.h"
-#include "ListeChaineeDePileDeNNN.h"
-#include "ListeDeCDC.h"
-#include "ListeDeNNN.h"
-#include "ListeDOrdre.h"
+#include "Types/caseEtDirection.h"
+#include "Types/EnsembleDeDirection.h"
+#include "Types/EnsembleDeNNN.h"
+#include "Types/EnsembleDePileDeNNN.h"
+#include "Types/PileDeNNN.h"
+#include "Types/ListeChaineeDeCDC.h"
+#include "Types/ListeChaineeDeDirection.h"
+#include "Types/ListeChaineeDeNNN.h"
+#include "Types/ListeChaineeDOrdre.h"
+#include "Types/ListeChaineeDePileDeNNN.h"
+#include "Types/ListeDeCDC.h"
+#include "Types/ListeDeNNN.h"
+#include "Types/ListeDOrdre.h"
 
 // si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {
@@ -2016,7 +2016,7 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres fixer liste suivante ", test_LCDO_fixerListeSuivante)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres supprimer tete de liste ", test_LCDO_supprimerTete)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur liste chainee d'ordres supprimer toute la liste ", test_LCDO_supprimer))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN est vide ", test_LDNNN_estVide))     // liste de NNN implémentéééé avant Liste de CDC
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN est vide ", test_LDNNN_estVide1))     // liste de NNN implémentéééé avant Liste de CDC
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN n'est pas vide ", test_LDNNN_estVide2))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN obtenir element ", test_LDNNN_obtenirElement))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de NNN supprimer element ", test_LDNNN_supprimer))
@@ -2024,7 +2024,8 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC est vide ", test_LDCDC_estVide1))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC non vide ", test_LDCDC_estVide2))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC obtenir element ", test_LDCDC_obtenirElement))
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC supprimer element ", test_LDCDC_supprimer))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC supprimer element ", test_LDCDC_supprimer1))
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC supprimer element ", test_LDCDC_supprimer2))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste de CDC longeur de la liste ", test_LDCDC_longueur))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres est vide ", test_LDO_estVide1))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres n'est pas vide ", test_LDO_estVide2))

@@ -3,25 +3,14 @@
  * @brief Définition des fonctions et structures pour manipuler un ensemble de directions.
  */
 
-#ifndef ENSEMBLEDEDIRECTION
-#define ENSEMBLEDEDIRECTION
-
-#include <stdbool.h>
+#include <stdbool.h> 
+#include <stddef.h>  
+#include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/EnsembleDeDirection.h"
 #include "Types/Direction.h"
 #include "Types/ListeChaineeDeDirection.h"
-
-/**
- * @struct EDD_EnsembleDeDirection
- *  @brief Représente un ensemble de directions utilisant une liste chaînée.
- * 
- * Cette structure contient :
- * - `lesElements` : Une liste chaînée des directions présentes dans l'ensemble.
- * - `nbElements` : Le nombre de directions dans l'ensemble.
- */
-typedef struct EDD_EnsembleDeDirection {
-    LCDD_ListeChaineeDeDirection lesElements;
-    unsigned int nbElements;
-} EDD_EnsembleDeDirection;
 
 /**
  * @brief Initialise un ensemble de directions vide.
@@ -42,8 +31,8 @@ EDD_EnsembleDeDirection EDD_ensemble(void){
  * @pre La direction ne doit pas déjà être présente dans l'ensemble.
  */
 void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
-    if (!EDD_estPresent(unEnsemble,direction)){
-        unEnsemble->lesElements = LCDD_ajouter(&unEnsemble->lesElements,direction);
+    if (!EDD_estPresent(*unEnsemble,direction)){
+        LCDD_ajouter(&unEnsemble->lesElements,direction);
         unEnsemble->nbElements = unEnsemble->nbElements +1;
     }
 }
@@ -54,7 +43,28 @@ void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
  * @param direction [E] La direction à retirer.
  * @pre La direction doit être présente dans l'ensemble.
  */
-void EDD_retirer(EDD_EnsembleDeDirection *unEnsemble, Direction direction);
+void EDD_retirer(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
+	LCDD_ListeChaineeDeDirection *noeudCourant = &(unEnsemble->lesElements);
+   	LCDD_ListeChaineeDeDirection precedent = NULL;
+    	bool directionRetiree = false;
+
+    	while (!LCDD_estVide(*noeudCourant) && !directionRetiree) {
+        	if (LCDD_obtenirElement(*noeudCourant) == direction) {
+            		if (precedent == NULL) { 
+               			LCDD_supprimerTete(noeudCourant);
+           		} else {
+               			LCDD_fixerListeSuivante(&precedent, LCDD_obtenirListeSuivante(*noeudCourant));
+                		free(*noeudCourant);
+               			*noeudCourant = NULL;
+           		}
+            		unEnsemble->nbElements--;
+            		directionRetiree = true;
+        		} else {
+            			precedent = *noeudCourant;
+          			noeudCourant = &(*noeudCourant)->listeSuivante;
+       			}
+    		}
+}
 
 /**
  * @brief Vérifie si une direction est présente dans un ensemble.
@@ -63,7 +73,17 @@ void EDD_retirer(EDD_EnsembleDeDirection *unEnsemble, Direction direction);
  * @return `true` si la direction est présente, `false` sinon.
  * @pre Aucune.
  */
-bool EDD_estPresent(EDD_EnsembleDeDirection unEnsemble, Direction direction);
+bool EDD_estPresent(EDD_EnsembleDeDirection unEnsemble, Direction direction){
+	LCDD_ListeChaineeDeDirection noeudCourant = unEnsemble.lesElements;
+
+    	while (!LCDD_estVide(noeudCourant)) {
+       		if (LCDD_obtenirElement(noeudCourant) == direction) {
+            		return true;
+        	}
+        	noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
+    	}
+    	return false;
+}
 
 /**
  * @brief Retourne le nombre de directions dans un ensemble.
@@ -71,7 +91,9 @@ bool EDD_estPresent(EDD_EnsembleDeDirection unEnsemble, Direction direction);
  * @return Le nombre de directions dans l'ensemble.
  * @pre Aucune.
  */
-unsigned int EDD_cardinalite(EDD_EnsembleDeDirection unEnsemble);
+unsigned int EDD_cardinalite(EDD_EnsembleDeDirection unEnsemble){
+	return unEnsemble.nbElements;
+}
 
 /**
  * @brief Calcule l'union de deux ensembles de directions.
@@ -80,7 +102,23 @@ unsigned int EDD_cardinalite(EDD_EnsembleDeDirection unEnsemble);
  * @return Un nouvel ensemble contenant l'union des deux ensembles.
  * @pre Aucune.
  */
-EDD_EnsembleDeDirection EDD_unionEnsemble(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2);
+EDD_EnsembleDeDirection EDD_unionEnsemble(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2){
+	EDD_EnsembleDeDirection unionEnsemble = EDD_ensemble();
+
+    	LCDD_ListeChaineeDeDirection noeudCourant = e1.lesElements;
+    	while (!LCDD_estVide(noeudCourant)) {
+        	EDD_ajouter(&unionEnsemble, LCDD_obtenirElement(noeudCourant));
+        	noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	noeudCourant = e2.lesElements;
+    	while (!LCDD_estVide(noeudCourant)) {
+        	EDD_ajouter(&unionEnsemble, LCDD_obtenirElement(noeudCourant));
+        	noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	return unionEnsemble;
+}
 
 /**
  * @brief Calcule l'intersection de deux ensembles de directions.
@@ -89,7 +127,20 @@ EDD_EnsembleDeDirection EDD_unionEnsemble(EDD_EnsembleDeDirection e1, EDD_Ensemb
  * @return Un nouvel ensemble contenant l'intersection des deux ensembles.
  * @pre Aucune.
  */
-EDD_EnsembleDeDirection EDD_intersection(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2);
+EDD_EnsembleDeDirection EDD_intersection(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2){
+	EDD_EnsembleDeDirection intersectionEnsemble = EDD_ensemble();
+
+    	LCDD_ListeChaineeDeDirection noeudCourant = e1.lesElements;
+    	while (!LCDD_estVide(noeudCourant)) {
+        	Direction direction = LCDD_obtenirElement(noeudCourant);
+        	if (EDD_estPresent(e2, direction)) {
+            		EDD_ajouter(&intersectionEnsemble, direction);
+        	}
+        	noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
+    	}
+
+   	return intersectionEnsemble;
+}
 
 /**
  * @brief Calcule la soustraction de deux ensembles de directions.
@@ -98,7 +149,18 @@ EDD_EnsembleDeDirection EDD_intersection(EDD_EnsembleDeDirection e1, EDD_Ensembl
  * @return Un nouvel ensemble contenant les éléments de `e1` qui ne sont pas dans `e2`.
  * @pre Aucune.
  */
-EDD_EnsembleDeDirection EDD_soustraction(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2);
+EDD_EnsembleDeDirection EDD_soustraction(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2){
+	EDD_EnsembleDeDirection soustractionEnsemble = EDD_ensemble();
 
-#endif
+   	LCDD_ListeChaineeDeDirection noeudCourant = e1.lesElements;
+    	while (!LCDD_estVide(noeudCourant)) {
+        	Direction direction = LCDD_obtenirElement(noeudCourant);
+        	if (!EDD_estPresent(e2, direction)) {
+            		EDD_ajouter(&soustractionEnsemble, direction);
+        	}
+        	noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	return soustractionEnsemble;
+}
 

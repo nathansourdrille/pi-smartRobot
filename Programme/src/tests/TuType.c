@@ -1202,13 +1202,13 @@ void test_PileDeNNN_Longueur(void) {
 // liste chainée de CDC 
 
 void test_LCDCDC_estVide1(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     bool estVide = LCDCDC_estVide(liste);
     CU_ASSERT_TRUE(estVide);  
 }
 
 void test_LCDCDC_estVide2(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char element = "ok";
     LCDCDC_ajouter(&liste, element);
     bool estVide = LCDCDC_estVide(liste);
@@ -1216,7 +1216,7 @@ void test_LCDCDC_estVide2(void) {
 }
 
 void test_LCDCDC_obtenirElement(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char element = "ok";
     LCDCDC_ajouter(&liste, element);
 
@@ -1225,7 +1225,7 @@ void test_LCDCDC_obtenirElement(void) {
 }
 
 void test_LCDCDC_fixerElement(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char ancienElement = "ok";
     char nouvelElement = "bonjour";
     LCDCDC_ajouter(&liste, ancienElement);
@@ -1237,7 +1237,7 @@ void test_LCDCDC_fixerElement(void) {
 }
 
 void test_LCDCDC_obtenirListeSuivante(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char premierElement = "ok";
     char secondElement = "bonjour";
     LCDCDC_ajouter(&liste, premierElement);
@@ -1250,13 +1250,13 @@ void test_LCDCDC_obtenirListeSuivante(void) {
 }
 
 void test_LCDCDC_fixerListeSuivante(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char premierElement = "ok";
     char secondElement = "bonjour";
     LCDCDC_ajouter(&liste, premierElement);
     LCDCDC_ajouter(&liste, secondElement);
 
-    LCDCDC_ListeChaineeDeCDC nouvelleListeSuivante = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC nouvelleListeSuivante = LCDCDC_liste();
     char troisiemeElement = "bye";
     LCDCDC_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
@@ -1269,7 +1269,7 @@ void test_LCDCDC_fixerListeSuivante(void) {
 }
 
 void test_LCDCDC_supprimerTete(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char element = "ok";
     LCDCDC_ajouter(&liste, element);
     LCDCDC_supprimerTete(&liste);
@@ -1278,7 +1278,7 @@ void test_LCDCDC_supprimerTete(void) {
 }
 
 void test_LCDCDC_supprimer1(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     char element1 = "ok";
     char element2 = "bonjour";
     char element3 = "bye";
@@ -1292,7 +1292,7 @@ void test_LCDCDC_supprimer1(void) {
 }
 
 void test_LCDCDC_supprimer2(void) {
-    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_listeVide();
+    LCDCDC_ListeChaineeDeCDC liste = LCDCDC_liste();
     LCDCDC_supprimer(&liste);
     CU_ASSERT_TRUE(LCDCDC_estVide(liste)); 
 }
@@ -1301,13 +1301,13 @@ void test_LCDCDC_supprimer2(void) {
 // liste chainee de Direction 
 
 void test_LCDD_estVide1(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     bool estVide = LCDD_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LCDD_estVide2(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     direction element = "G";
     LCDD_ajouter(&liste, element);
     bool estVide = LCDD_estVide(liste);
@@ -1315,7 +1315,7 @@ void test_LCDD_estVide2(void) {
 }
 
 void test_LCDD_obtenirElement(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     direction element = "G";
     LCDD_ajouter(&liste, element);
 
@@ -1324,7 +1324,7 @@ void test_LCDD_obtenirElement(void) {
 }
 
 void test_LCDD_fixerElement(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction ancienElement = "G";
     Direction nouvelElement = "D";
     LCDD_ajouter(&liste, ancienElement);
@@ -1336,7 +1336,7 @@ void test_LCDD_fixerElement(void) {
 }
 
 void test_LCDD_obtenirListeSuivante(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction premierElement = "G";
     Direction secondElement = "D";
     LCDD_ajouter(&liste, premierElement);
@@ -1349,13 +1349,13 @@ void test_LCDD_obtenirListeSuivante(void) {
 }
 
 void test_LCDD_fixerListeSuivante(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction premierElement = "G";
     Direction secondElement = "H";
     LCDD_ajouter(&liste, premierElement);
     LCDD_ajouter(&liste, secondElement);
 
-    LCDD_ListeChaineeDeDirection nouvelleListeSuivante = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection nouvelleListeSuivante = LCDD_liste();
     Direction troisiemeElement = "D";
     LCDD_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
@@ -1368,7 +1368,7 @@ void test_LCDD_fixerListeSuivante(void) {
 }
 
 void test_LCDD_supprimerTete1(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction element = "G";
     LCDD_ajouter(&liste, element);
     LCDD_supprimerTete(&liste);
@@ -1377,7 +1377,7 @@ void test_LCDD_supprimerTete1(void) {
 }
 
 void test_LCDD_supprimerTete2(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction element = "G";
     Direction element = "B";
     LCDD_ajouter(&liste, element);
@@ -1388,7 +1388,7 @@ void test_LCDD_supprimerTete2(void) {
 }
 
 void test_LCDD_supprimer1(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
     Direction element1 = "G";
     Direction element2 = "D";
     Direction element3 = "H";
@@ -1402,7 +1402,7 @@ void test_LCDD_supprimer1(void) {
 }
 
 void test_LCDD_supprimer2(void) {
-    LCDD_ListeChaineeDeDirection liste = LCDD_listeVide();
+    LCDD_ListeChaineeDeDirection liste = LCDD_liste();
 
     LCDD_supprimer(&liste);
     CU_ASSERT_TRUE(LCDD_estVide(liste));
@@ -1412,13 +1412,13 @@ void test_LCDD_supprimer2(void) {
 // Liste chainee de pile de NNN 
 
 void test_LCDPDNNN_estVide1(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     bool estVide = LCDPDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LCDPDNNN_estVide2(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     LCDPDNNN_ajouter(&liste, pile);
@@ -1427,7 +1427,7 @@ void test_LCDPDNNN_estVide2(void) {
 }
 
 void test_LCDPDNNN_obtenirElement(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     LCDPDNNN_ajouter(&liste, pile);
@@ -1437,7 +1437,7 @@ void test_LCDPDNNN_obtenirElement(void) {
 }
 
 void test_LCDPDNNN_fixerElement(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile1 = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
@@ -1451,7 +1451,7 @@ void test_LCDPDNNN_fixerElement(void) {
 }
 
 void test_LCDPDNNN_obtenirListeSuivante(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile1 = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
@@ -1466,7 +1466,7 @@ void test_LCDPDNNN_obtenirListeSuivante(void) {
 }
 
 void test_LCDPDNNN_fixerListeSuivante(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile1 = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
@@ -1474,7 +1474,7 @@ void test_LCDPDNNN_fixerListeSuivante(void) {
     LCDPDNNN_ajouter(&liste, pile1);
     LCDPDNNN_ajouter(&liste, pile2);
 
-    LCDPDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile, 30);
     LCDPDNNN_ajouter(&nouvelleListeSuivante, pile3);
@@ -1488,7 +1488,7 @@ void test_LCDPDNNN_fixerListeSuivante(void) {
 }
 
 void test_LCDPDNNN_supprimerTete(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     LCDPDNNN_ajouter(&liste, pile);
@@ -1498,7 +1498,7 @@ void test_LCDPDNNN_supprimerTete(void) {
 }
 
 void test_LCDPDNNN_supprimer(void) {
-    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_listeVide();
+    LCDPDNNN_ListeChaineeDePileDeNNN liste = LCDPDNNN_liste();
     PDNNN_PileDeNNN pile1 = PDNNN_pile();
     PDNNN_empiler(&pile, 10);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
@@ -1518,13 +1518,13 @@ void test_LCDPDNNN_supprimer(void) {
 // Liste chainée de NNN 
 
 void test_LCDNNN_estVide1(void) {
-    LCDNNN_ListeChaineeDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDeNNN liste = LCDNNN_liste();
     bool estVide = LCDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LCDNNN_estVide2(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int element = 10;
     LCDNNN_ajouter(&liste, element);
     bool estVide = LCDNNN_estVide(liste);
@@ -1532,7 +1532,7 @@ void test_LCDNNN_estVide2(void) {
 }
 
 void test_LCDNNN_obtenirElement(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int element = 10;
     LCDNNN_ajouter(&liste, element);
 
@@ -1541,7 +1541,7 @@ void test_LCDNNN_obtenirElement(void) {
 }
 
 void test_LCDNNN_fixerElement(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int ancienElement = 10;
     unsigned int nouvelElement = 20;
     LCDNNN_ajouter(&liste, ancienElement);
@@ -1553,7 +1553,7 @@ void test_LCDNNN_fixerElement(void) {
 }
 
 void test_LCDNNN_obtenirListeSuivante(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int premierElement = 10;
     unsigned int secondElement = 20;
     LCDNNN_ajouter(&liste, premierElement);
@@ -1566,13 +1566,13 @@ void test_LCDNNN_obtenirListeSuivante(void) {
 }
 
 void test_LCDNNN_fixerListeSuivante(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int premierElement = 10;
     unsigned int secondElement = 20;
     LCDNNN_ajouter(&liste, premierElement);
     LCDNNN_ajouter(&liste, secondElement);
 
-    LCDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN nouvelleListeSuivante = LCDNNN_liste();
     unsigned int troisiemeElement = 30;
     LCDNNN_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
@@ -1585,7 +1585,7 @@ void test_LCDNNN_fixerListeSuivante(void) {
 }
 
 void test_LCDNNN_supprimerTete(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int element = 10;
     LCDNNN_ajouter(&liste, element);
     LCDNNN_supprimerTete(&liste);
@@ -1594,7 +1594,7 @@ void test_LCDNNN_supprimerTete(void) {
 }
 
 void test_LCDNNN_supprimer(void) {
-    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_listeVide();
+    LCDNNN_ListeChaineeDePileDeNNN liste = LCDNNN_liste();
     unsigned int element1 = 10;
     unsigned int element2 = 20;
     unsigned int element3 = 30;
@@ -1611,75 +1611,75 @@ void test_LCDNNN_supprimer(void) {
 // liste chainee d'ordres 
 
 void test_LCDO_estVide1(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
     bool estVide = LCDO_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LCDO_estVide2(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre element = "TG";
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre element = TG;
     LCDO_ajouter(&liste, element);
     bool estVide = LCDO_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
 
 void test_LCDO_obtenirElement(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre element = "TG";  
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre element = TG;  
     LCDO_ajouter(&liste, element);
 
-    Ordre premierElement = LCDO_obtenirElement(liste);
+    enum Ordre premierElement = LCDO_obtenirElement(liste);
     CU_ASSERT_TRUE(premierElement == element);
 }
 
 void test_LCDO_fixerElement(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre ancienElement = "TG"; 
-    Ordre nouvelElement = "TD";  
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre ancienElement = TG; 
+    enum Ordre nouvelElement = TD;  
     LCDO_ajouter(&liste, ancienElement);
 
     LCDO_fixerElement(&liste, nouvelElement);
-    Ordre premierElement = LCDO_obtenirElement(liste);
+    enum Ordre premierElement = LCDO_obtenirElement(liste);
 
     CU_ASSERT_TRUE(premierElement == nouvelElement);
 }
 
 void test_LCDO_obtenirListeSuivante(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre premierElement = "TG";  
-    Ordre secondElement = "TD"; 
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre premierElement = TG;  
+    enum Ordre secondElement = TD; 
     LCDO_ajouter(&liste, premierElement);
     LCDO_ajouter(&liste, secondElement);
 
     LCDO_ListeChaineeDOrdre listeSuivante = LCDO_obtenirListeSuivante(liste);
-    Ordre elementSuivant = LCDO_obtenirElement(listeSuivante);
+    enum Ordre elementSuivant = LCDO_obtenirElement(listeSuivante);
 
     CU_ASSERT_TRUE(elementSuivant == secondElement);
 }
 
 void test_LCDO_fixerListeSuivante(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre premierElement = "TG"; 
-    Ordre secondElement = "TD"; 
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre premierElement = TG; 
+    enum Ordre secondElement = TD; 
     LCDO_ajouter(&liste, premierElement);
     LCDO_ajouter(&liste, secondElement);
 
-    LCDO_ListeChaineeDOrdre nouvelleListeSuivante = LCDO_listeVide();
-    Ordre troisiemeElement = "AV";  
+    LCDO_ListeChaineeDOrdre nouvelleListeSuivante = LCDO_liste();
+    enum Ordre troisiemeElement = AV;  
     LCDO_ajouter(&nouvelleListeSuivante, troisiemeElement);
 
     LCDO_fixerListeSuivante(&liste, nouvelleListeSuivante);
 
     LCDO_ListeChaineeDOrdre listeSuivante = LCDO_obtenirListeSuivante(liste);
-    Ordre elementSuivant = LCDO_obtenirElement(listeSuivante);
+    enum Ordre elementSuivant = LCDO_obtenirElement(listeSuivante);
 
     CU_ASSERT_TRUE(elementSuivant == troisiemeElement);
 }
 
 void test_LCDO_supprimerTete(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre element = "TG";  
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre element = TG;  
     LCDO_ajouter(&liste, element);
     LCDO_supprimerTete(&liste);
 
@@ -1687,10 +1687,10 @@ void test_LCDO_supprimerTete(void) {
 }
 
 void test_LCDO_supprimer(void) {
-    LCDO_ListeChaineeDOrdre liste = LCDO_listeVide();
-    Ordre element1 = "TG";  
-    Ordre element2 = "TD";  
-    Ordre element3 = "AV";  
+    LCDO_ListeChaineeDOrdre liste = LCDO_liste();
+    enum Ordre element1 = TG;  
+    enum Ordre element2 = TD;  
+    enum Ordre element3 = AV;  
 
     LCDO_ajouter(&liste, element1);
     LCDO_ajouter(&liste, element2);
@@ -1703,59 +1703,55 @@ void test_LCDO_supprimer(void) {
 // Liste de CDC
 
 void test_LDCDC_estVide1(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
     bool estVide = LDCDC_estVide(liste);
     CU_ASSERT_TRUE(estVide);  
 }
 
 void test_LDCDC_estVide2(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
     char element = "ok";
     unsigned int position = 1;
-    LDCDC_inserer(liste, element, position);
+    LDCDC_inserer(&liste, element, position);
     bool estVide = LDCDC_estVide(liste);
     CU_ASSERT_FALSE(estVide); 
 }
 
 void test_LDCDC_obtenirElement(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
     char element = "ok";
     unsigned int position = 1
-    LDCDC_inserer(liste, element, position);
+    LDCDC_inserer(&liste, element, position);
 
     char ElementPosition = LDCDC_obtenirElement(liste, position);
     CU_ASSERT_TRUE(ElementPosition == element);  
 }
 
 void test_LDCDC_supprimer1(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
     char element = "unElement";
-    unsigned position = 1;
     for (i=1;i=3;i++){
-    	position = i;
-	LDCDC_inserer(liste, element, position);
+	LDCDC_inserer(&liste, element, i);
     }
     for (i=1;i=3;i++){
-    	position = i;
-	LDCDC_supprimer(liste, position);
+	LDCDC_supprimer(&liste, i);
     }
     
     CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
 }
 
 void test_LDCDC_supprimer2(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
-    LDCDC_supprimer(liste, position);
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
+    unsigned int position = 1;
+    LDCDC_supprimer(&liste, position);
     CU_ASSERT_TRUE(LDCDC_estVide(liste)); 
 }
 
 void test_LDCDC_longueur(void) {
-    LDCDC_ListeDeCDC liste = LDCDC_listeVide();
+    LDCDC_ListeDeCDC liste = LDCDC_liste();
     char element = "unElement";
-    unsigned position = 1;
-    for (i=1;i=3;i++){
-    	position = i;
-	LDCDC_inserer(liste, element, position);
+    for (i=1;i==3;i++){
+	    LDCDC_inserer(&liste, element, i);
     } 
            	                         
     CU_ASSERT_TRUE(LDCDC_longueur(liste) == 3);
@@ -1764,54 +1760,51 @@ void test_LDCDC_longueur(void) {
 // Liste de NNN
 
 void test_LDNNN_estVide1(void) {
-    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    LDNNN_ListeDeNNN liste = LDNNN_liste();
     bool estVide = LDNNN_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LDNNN_estVide2(void) {
-    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    LDNNN_ListeDeNNN liste = LDNNN_liste();
     unsigned int element = 10;
-    LDNNN_inserer(liste, element);
+    LDNNN_inserer(&liste, element);
     bool estVide = LDNNN_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
 
 void test_LDNNN_obtenirElement(void) {
-    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    LDNNN_ListeDeNNN liste = LDNNN_liste();
     unsigned int element = 10;
     unsigned int position = 1;
-    LDNNN_inserer(liste, element, position);
+    LDNNN_inserer(&liste, element, position);
 
     unsigned int elementPosition = LDNNN_obtenirElement(liste, position);
     CU_ASSERT_TRUE(elementPosition == element);
 }
 
 void test_LDNNN_supprimer(void) {
-    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    LDNNN_ListeDeNNN liste = LDNNN_liste();
     unsigned int element = 10;
     unsigned int i = 1;
 
-    for (i=1;i=3;i++){
-    	position = i;
-	LDNNN_inserer(liste, element, position);
+    for (i=1;i==3;i++){
+	LDNNN_inserer(&liste, element, i);
     }
-    for (i=1;i=3;i++){
-    	position = i;
-	LDNNN_supprimer(liste, position);
+    for (i=1;i==3;i++){
+	LDNNN_supprimer(&liste, i);
     }
     
     CU_ASSERT_TRUE(LCDNNN_estVide(liste));
 }
 
 void test_LDNNN_longueur(void) {
-    LDNNN_ListeDeNNN liste = LDNNN_listeVide();
+    LDNNN_ListeDeNNN liste = LDNNN_liste();
     unsigned int element = 10;
     unsigned int i = 1;
 
-    for (i=1;i=3;i++){
-    	position = i;
-	LDNNN_inserer(liste, element, position);
+    for (i=1;i==3;i++){
+	LDNNN_inserer(&liste, element, i);
     }
     
     CU_ASSERT_TRUE(LDNNN_longueur(liste) == 3); 
@@ -1820,53 +1813,51 @@ void test_LDNNN_longueur(void) {
 // Liste d'ordres 
 
 void test_LDO_estVide1(void) {
-    LDO_ListeDOrdre liste = LDO_listeVide();
+    LDO_ListeDOrdre liste = LDO_liste();
     bool estVide = LDO_estVide(liste);
     CU_ASSERT_TRUE(estVide);
 }
 
 void test_LDO_estVide2(void) {
-    LDO_ListeDOrdre liste = LDO_listeVide();
-    Ordre element = "TG";
-    LDO_ajouter(liste, element);
+    LDO_ListeDOrdre liste = LDO_liste();
+    enum Ordre element = TG;
+    unsigned int position = 1;
+    LDO_ajouter(&liste, element, position);
     bool estVide = LDO_estVide(liste);
     CU_ASSERT_FALSE(estVide);
 }
 
 void test_LDO_obtenirElement(void) {
-    LDO_ListeDOrdre liste = LDO_listeVide();
-    Ordre element = "TG";  
-    unsigned int position = 1
-    LDO_inserer(liste, element, position);
+    LDO_ListeDOrdre liste = LDO_liste();
+    enum Ordre element = TG;  
+    unsigned int position = 1;
+    LDO_inserer(&liste, element, position);
 
-    Ordre elementPosition = LDO_obtenirElement(liste, position);
+    enum Ordre elementPosition = LDO_obtenirElement(liste, position);
     CU_ASSERT_TRUE(elementPosition == element);
 }
 
 void test_LDO_supprimer(void) {
-    LDO_ListeDOrdre liste = LDO_listeVide();
-    Ordre element = "TG";  
+    LDO_ListeDOrdre liste = LDO_liste();
+    enum Ordre element = TG;  
     unsigned int i = 1;
 
-    for (i=1;i=3;i++){
-    	position = i;
-	LDO_inserer(liste, element, position);
+    for (i=1;i==3;i++){
+	    LDO_inserer(&liste, element, i);
     }
-    for (i=1;i=3;i++){
-    	position = i;
-	LDO_supprimer(liste, position);
+    for (i=1;i==3;i++){
+	    LDO_supprimer(&liste, i);
     }
-    CU_ASSERT_TRUE(LCDO_estVide(liste));
+    bool estVide = LDO_estVide(liste);
+    CU_ASSERT_TRUE(estVide);
 }
 
 void test_LDO_longueur(void) {
-    LDO_ListeDOrdre liste = LDO_listeVide();
-    Ordre element = "TG";  
+    LDO_ListeDOrdre liste = LDO_liste();
+    enum Ordre element = TG;  
     unsigned int i = 1;
-
-    for (i=1;i=3;i++){
-    	position = i;
-	LDO_inserer(liste, element, position);
+    for (i=1;i==3;i++){
+	    LDO_inserer(&liste, element, i);
     }
     
     CU_ASSERT_TRUE(liste.nbElements == 3);

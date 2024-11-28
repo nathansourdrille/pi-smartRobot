@@ -1,8 +1,12 @@
 # Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
 SRCDIR = src
+TYPESDIR = src/Types
+LabyDIR = src/Labyrinthe
+ElecDIR = src/elec
 BINDIR = bin
 TESTDIR = test
 INCLUDEDIR = include
+POINTO = pointO
 
 EXEC = $(BINDIR)/total
 TEST_SOURCES = $(SRCDIR)/tests/TU.c $(SRCDIR)/tests/TuType.c
@@ -29,6 +33,29 @@ $(TESTDIR)/%: $(SRCDIR)/tests/%.c
 
 $(SRCDIR)/%.o: $(SRCDIR)/%.c
 	$(CC) -o $@ -c $< $(CFLAGS) -I$(INCLUDEDIR)
+
+
+compileTypes: 
+# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
+	for file in $(shell ls $(TYPESDIR)/*.c);do \
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+	done 
+
+	
+compileLaby: 
+# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
+	for file in $(shell ls $(LabyDIR)/*.c);do \
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+	done 
+# compilation generalisee cf derniere page de cours 
+
+compileElec: 
+# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
+	for file in $(shell ls $(ElecDIR)/*.c);do \
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o elec/$${file%.c}.o;\
+	done 
+# compilation generalisee cf derniere page de cours 
+
 
 clean:
 	rm -rf $(BINDIR)/*

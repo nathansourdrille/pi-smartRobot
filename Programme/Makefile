@@ -13,14 +13,14 @@ SRCDIR = src
 TYPESDIR = src/Types
 LabyDIR = src/Labyrinthe
 ElecDIR = src/elec
+TESTSDIR = src/tests
 BINDIR = bin
 TESTDIR = src/tests
 INCLUDEDIR = include
 POINTO = pointO
 
 EXEC = $(BINDIR)/total
-TEST_SOURCES = $(SRCDIR)/tests/TU.c $(SRCDIR)/tests/TuType.c
-TESTS = $(TEST_SOURCES:$(SRCDIR)/tests/%.c=$(TESTDIR)/%)
+
 
 
 # Compilateur gcc et options de debeugage et de warning obligatoires 
@@ -36,13 +36,11 @@ $(EXEC): $(SRCDIR)/main.o
 	$(CC) -o $@ $^ $(LDFLAGS)
 
 # Compilation des tests unitaires
-tu: $(TESTS)
-
-$(TESTDIR)/%: $(SRCDIR)/tests/%.c
-	$(CC) -o $@ $^ $(LDFLAGS) -I$(INCLUDEDIR)
-
-$(SRCDIR)/%.o: $(SRCDIR)/%.c
-	$(CC) -o $@ -c $< $(CFLAGS) -I$(INCLUDEDIR)
+tu:
+# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
+	for file in $(shell ls $(TESTDIR)/*.c);do \
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+	done 
 
 
 compileTypes: 

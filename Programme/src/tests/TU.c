@@ -169,11 +169,11 @@ void test_SolutionLaby(void){
 
 
 
-    Liste<Ordre> resultat;
+    LDO_ListeDOrdre resultat;
 
     resultat = LDO_ListeDOrdre resolution(LAB_Labyrinthe laby);
 
-    Liste<Ordre> resultatAttendu = AV TD AV TG AV TD AV TG AV AV AV TG AV TD AV ;
+    LDO_ListeDOrdre resultatAttendu = "AV TD AV TG AV TD AV TG AV AV AV TG AV TD AV ";
     CU_ASSERT_TRUE(resultat == resultatAttendu)
 }
 
@@ -186,6 +186,18 @@ void test_trouveLesChemins(void){
 
 
 
+}
+
+
+
+
+int init_suite_success(void) { 
+  // defini les var globales du sys 
+  return 0; 
+}
+
+int clean_suite_success(void) { 
+  return 0; 
 }
 
 int main(int argc, char* *argv){

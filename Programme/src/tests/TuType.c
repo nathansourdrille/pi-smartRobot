@@ -1874,6 +1874,15 @@ void test_LDO_longueur(void) {
 
 //implementation des tests unitaires des types 
 
+int init_suite_success(void) { 
+  // defini les var globales du sys 
+  return 0; 
+}
+
+int clean_suite_success(void) { 
+  return 0; 
+}
+
 
 int main(int argc, char* *argv){
   CU_pSuite pSuiteBoiteBlanche = NULL;

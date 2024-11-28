@@ -35,7 +35,7 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble();
  * @param element [E] La pile de naturels non nuls à ajouter.
  * @pre La pile ne doit pas déjà être présente dans l'ensemble.
  */
-void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element);
+void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN element);
 
 /**
  * @brief Retire une pile d'un ensemble.
@@ -43,7 +43,7 @@ void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int eleme
  * @param element [E] La pile de naturels non nuls à retirer.
  * @pre La pile doit être présente dans l'ensemble.
  */
-void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element);
+void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN element);
 
 /**
  * @brief Vérifie si une pile est présente dans un ensemble.
@@ -52,7 +52,7 @@ void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int eleme
  * @return `true` si la pile est présente, `false` sinon.
  * @pre Aucune.
  */
-bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, unsigned int element);
+bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, PDNNN_PileDeNNN element);
 
 /**
  * @brief Retourne le nombre de piles dans un ensemble.

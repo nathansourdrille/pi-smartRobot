@@ -3,24 +3,13 @@
  * @brief Définition des fonctions et structures pour manipuler un ensemble de piles de naturels non nuls.
  */
 
-#ifndef ENSEMBLEDEPILEDENNN
-#define ENSEMBLEDEPILEDENNN
-
-#include <stdbool.h>
+#include <stdbool.h> 
+#include <stddef.h>  
+#include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/EnsembleDePileDeNNN.h"
 #include "Types/ListeChaineeDePileDeNNN.h"
-
-/**
- * @struct EDPDNNN_EnsembleDePileDeNNN
- * @brief Représente un ensemble de piles de naturels non nuls.
- * 
- * Cette structure contient :
- * - `lesElements` : Une liste chaînée des piles de naturels non nuls.
- * - `nbElements` : Le nombre de piles dans l'ensemble.
- */
-typedef struct EDPDNNN_EnsembleDePileDeNNN {
-    LCDPDNNN_ListeChaineeDePileDeNNN lesElements; 
-    unsigned int nbElements; 
-} EDPDNNN_EnsembleDePileDeNNN;
 
 /**
  * @brief Initialise un ensemble de piles de naturels non nuls vide.
@@ -40,14 +29,41 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble(){
  * @param element [E] La pile de naturels non nuls à ajouter.
  * @pre La pile ne doit pas déjà être présente dans l'ensemble.
  */
-void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element);
+void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN element){
+	if (!EDPDNNN_estPresent(*unEnsemble, element)) {
+        LCDPDNNN_ajouter(&unEnsemble->lesElements, element);
+        unEnsemble->nbElements++;
+    }
+}
+
 /**
  * @brief Retire une pile d'un ensemble.
  * @param unEnsemble [E/S] Pointeur vers l'ensemble dont retirer la pile.
  * @param element [E] La pile de naturels non nuls à retirer.
  * @pre La pile doit être présente dans l'ensemble.
  */
-void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int element)
+void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN element){
+	LCDPDNNN_ListeChaineeDePileDeNNN *noeudCourant = &(unEnsemble->lesElements);
+    	LCDPDNNN_ListeChaineeDePileDeNNN precedent = NULL;
+    	bool elementRetire = false;
+
+    	while (!LCDPDNNN_estVide(*noeudCourant) && !elementRetire) {
+    		if (LCDPDNNN_obtenirElement(*noeudCourant) == element){
+            		if (precedent == NULL) {
+                		LCDPDNNN_supprimerTete(noeudCourant);
+            		} else {
+                		LCDPDNNN_fixerListeSuivante(&precedent, LCDPDNNN_obtenirListeSuivante(*noeudCourant));
+                		free(*noeudCourant);
+                		*noeudCourant = NULL;
+            		}
+            		unEnsemble->nbElements--;
+            		elementRetire = true;
+        		} else {
+        	    	precedent = *noeudCourant;
+            		noeudCourant = &(*noeudCourant)->listeSuivante;
+        		}
+    		}
+}
 
 /**
  * @brief Vérifie si une pile est présente dans un ensemble.
@@ -56,7 +72,19 @@ void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, unsigned int eleme
  * @return `true` si la pile est présente, `false` sinon.
  * @pre Aucune.
  */
-bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, unsigned int element);
+bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, PDNNN_PileDeNNN element){
+	LCDPDNNN_ListeChaineeDePileDeNNN noeudCourant = unEnsemble.lesElements;
+    	bool estPresent = false;
+
+   	while (!LCDPDNNN_estVide(noeudCourant) && !estPresent) {
+   		if (LCDPDNNN_obtenirElement(noeudCourant) == element){
+            		estPresent = true;
+        	}
+        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
+    		}
+
+    		return estPresent;
+}
 
 /**
  * @brief Retourne le nombre de piles dans un ensemble.
@@ -64,7 +92,9 @@ bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, unsigned int ele
  * @return Le nombre de piles dans l'ensemble.
  * @pre Aucune.
  */
-unsigned int EDPDNNN_cardinalite(EDPDNNN_EnsembleDePileDeNNN unEnsemble);
+unsigned int EDPDNNN_cardinalite(EDPDNNN_EnsembleDePileDeNNN unEnsemble){
+    return unEnsemble.nbElements;
+}
 
 /**
  * @brief Calcule l'union de deux ensembles.
@@ -73,7 +103,23 @@ unsigned int EDPDNNN_cardinalite(EDPDNNN_EnsembleDePileDeNNN unEnsemble);
  * @return Un nouvel ensemble contenant l'union des deux ensembles.
  * @pre Aucune.
  */
-EDPDNNN_EnsembleDePileDeNNN EDPDNNN_unionEnsemble(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2);
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_unionEnsemble(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2){
+	EDPDNNN_EnsembleDePileDeNNN unionEnsemble = EDPDNNN_ensemble();
+
+   	LCDPDNNN_ListeChaineeDePileDeNNN noeudCourant = e1.lesElements;
+    	while (!LCDPDNNN_estVide(noeudCourant)) {
+       		EDPDNNN_ajouter(&unionEnsemble, LCDPDNNN_obtenirElement(noeudCourant));
+        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	noeudCourant = e2.lesElements;
+    	while (!LCDPDNNN_estVide(noeudCourant)) {
+        	EDPDNNN_ajouter(&unionEnsemble, LCDPDNNN_obtenirElement(noeudCourant));
+        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	return unionEnsemble;
+}
 
 /**
  * @brief Calcule l'intersection de deux ensembles.
@@ -82,7 +128,20 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_unionEnsemble(EDPDNNN_EnsembleDePileDeNNN e1
  * @return Un nouvel ensemble contenant l'intersection des deux ensembles.
  * @pre Aucune.
  */
-EDPDNNN_EnsembleDePileDeNNN EDPDNNN_intersection(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2);
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_intersection(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2){
+	EDPDNNN_EnsembleDePileDeNNN intersectionEnsemble = EDPDNNN_ensemble();
+
+    	LCDPDNNN_ListeChaineeDePileDeNNN noeudCourant = e1.lesElements;
+    	while (!LCDPDNNN_estVide(noeudCourant)) {
+        	PDNNN_PileDeNNN element = LCDPDNNN_obtenirElement(noeudCourant);
+        	if (EDPDNNN_estPresent(e2, element)) {
+            		EDPDNNN_ajouter(&intersectionEnsemble, element);
+        	}
+        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	return intersectionEnsemble;
+}
 
 /**
  * @brief Calcule la soustraction de deux ensembles.
@@ -91,6 +150,17 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_intersection(EDPDNNN_EnsembleDePileDeNNN e1,
  * @return Un nouvel ensemble contenant les éléments de `e1` qui ne sont pas dans `e2`.
  * @pre Aucune.
  */
-EDPDNNN_EnsembleDePileDeNNN EDPDNNN_soustraction(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2);
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_soustraction(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2){
+	EDPDNNN_EnsembleDePileDeNNN soustractionEnsemble = EDPDNNN_ensemble();
 
-#endif
+   	LCDPDNNN_ListeChaineeDePileDeNNN noeudCourant = e1.lesElements;
+    	while (!LCDPDNNN_estVide(noeudCourant)) {
+        	PDNNN_PileDeNNN element = LCDPDNNN_obtenirElement(noeudCourant);
+        	if (!EDPDNNN_estPresent(e2, element)) {
+            		EDPDNNN_ajouter(&soustractionEnsemble, element);
+       		}
+        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
+    	}
+
+    	return soustractionEnsemble;
+}

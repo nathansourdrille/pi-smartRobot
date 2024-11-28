@@ -9,10 +9,16 @@
 #include <stdbool.h>
 
 
-#include "casesEnOrdres.h"
-#include "initialisationLabyrinthe.h"
-#include "traitementLabyrinthe.h"
-#include "trouverChemin.h"
+#include "Labyrinthe/casesEnOrdres.h"
+#include "Labyrinthe/initialisationLabyrinthe.h"
+#include "Labyrinthe/traitementLabyrinthe.h"
+#include "Labyrinthe/trouverChemin.h"
+
+#include "Types/Ordre.h"
+#include "Types/Direction.h"
+#include "Types/ListeDeCDC.h"
+#include "Types/labyrinthe.h"
+
 
 
 // si utilisé dans le futur (a modifier)
@@ -27,7 +33,7 @@ void test_ConversionCaseOrdreAvancer(void){
     unsigned int case1 = 6;
     unsigned int case2 = 11;
     unsigned int case3 = 16;
-    ordre OrdreDonnee;
+    Ordre OrdreDonnee;
     OrdreDonnee = casesEnOrdres(case1 , case2 , case3);
     CU_ASSERT_TRUE(OrdreDonnee == "AV");
 }
@@ -35,7 +41,7 @@ void test_ConversionCaseOrdreTournerGauche(void){
     unsigned int case1 = 6;
     unsigned int case2 = 11;
     unsigned int case3 = 12;
-    ordre OrdreDonnee;
+    Ordre OrdreDonnee;
     OrdreDonnee = casesEnOrdres(case1 , case2 , case3);
     CU_ASSERT_TRUE(OrdreDonnee == "TG");
 }
@@ -43,7 +49,7 @@ void test_ConversionCaseOrdreTournerDroit(void){
     unsigned int case1 = 11;
     unsigned int case2 = 12;
     unsigned int case3 = 17;
-    ordre OrdreDonnee;
+    Ordre OrdreDonnee;
     OrdreDonnee = casesEnOrdres(case1 , case2 , case3);
     CU_ASSERT_TRUE(OrdreDonnee == "TD");
 }
@@ -163,11 +169,11 @@ void test_SolutionLaby(void){
 
 
 
-    Liste<ordre> resultat;
+    Liste<Ordre> resultat;
 
     resultat = LDO_ListeDOrdre resolution(LAB_Labyrinthe laby);
 
-    Liste<ordre> resultatAttendu = AV TD AV TG AV TD AV TG AV AV AV TG AV TD AV ;
+    Liste<Ordre> resultatAttendu = AV TD AV TG AV TD AV TG AV AV AV TG AV TD AV ;
     CU_ASSERT_TRUE(resultat == resultatAttendu)
 }
 

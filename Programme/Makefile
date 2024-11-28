@@ -14,7 +14,7 @@ TYPESDIR = src/Types
 LabyDIR = src/Labyrinthe
 ElecDIR = src/elec
 BINDIR = bin
-TESTDIR = test
+TESTDIR = src/tests
 INCLUDEDIR = include
 POINTO = pointO
 

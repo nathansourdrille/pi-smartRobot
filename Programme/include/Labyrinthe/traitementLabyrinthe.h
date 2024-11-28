@@ -11,8 +11,8 @@
 
 #include "Types/labyrinthe.h"
 #include "Types/ListeDOrdre.h"
-#include "TrouverChemin.h"
-#include "CasesEnOrdres.h"
+#include "trouverChemin.h"
+#include "casesEnOrdres.h"
 
 /**
  * @brief Résout le labyrinthe donné et retourne la liste des ordres nécessaires pour le parcourir.

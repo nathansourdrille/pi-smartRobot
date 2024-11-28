@@ -15,7 +15,7 @@
 #include "Types/caseEtDirection.h"
 #include "Types/labyrinthe.h"
 #include "Types/PileDeNNN.h"
-#include "Types/ListeDeDirection.h"
+//#include "Types/ListeDeDirection.h"
 #include "Types/ListeDOrdre.h"
 
 

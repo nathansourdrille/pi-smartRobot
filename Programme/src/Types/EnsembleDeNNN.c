@@ -3,24 +3,12 @@
  * @brief Définition des fonctions et structures pour manipuler un ensemble de naturels non nuls.
  */
 
-#ifndef ENSEMBLEDENNN
-#define ENSEMBLEDENNN
-
-#include <stdbool.h>
-#include "Types/ListeChaineeDeNNN.h"
-
-/**
- * @struct EDNNN_EnsembleDeNNN
- * @brief Représente un ensemble de naturels non nuls.
- * 
- * Cette structure contient :
- * - `lesElements` : Une liste chaînée des naturels non nuls présents dans l'ensemble.
- * - `nbElements` : Le nombre d'éléments dans l'ensemble.
- */
-typedef struct EDNNN_EnsembleDeNNN {
-    LCDNNN_ListeChaineeDeNNN lesElements; 
-    unsigned int nbElements;
-} EDNNN_EnsembleDeNNN;
+#include <stdbool.h> 
+#include <stddef.h>  
+#include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include "Types/EnsembleDeNNN.h"
 
 /**
  * @brief Initialise un ensemble de naturels non nuls vide.
@@ -28,8 +16,8 @@ typedef struct EDNNN_EnsembleDeNNN {
  * @pre Aucune.
  */
 EDNNN_EnsembleDeNNN EDNNN_ensemble(){
-	EDNNN_ensembleDeNNN ensemble;
-	ensemble.lesElements = LCDD_listeVide();
+	EDNNN_EnsembleDeNNN ensemble;
+	ensemble.lesElements = LCDNNN_listeVide();
 	ensemble.nbElements = 0;
 	return ensemble;
 }
@@ -73,7 +61,7 @@ void EDNNN_retirer(EDNNN_EnsembleDeNNN *unEnsemble, unsigned int element){
        			} 
        		else {
         		precedent = *noeudCourant;
-         		noeudCourant = &(LCDNNN_obtenirListeSuivante(*noeudCourant));
+         		noeudCourant = &(*noeudCourant)->listeSuivante;
         	}
     	}
 }
@@ -85,16 +73,16 @@ void EDNNN_retirer(EDNNN_EnsembleDeNNN *unEnsemble, unsigned int element){
  * @return `true` si l'élément est présent, `false` sinon.
  * @pre Aucune.
  */
-bool EDNNN_estPresent(EDNNN_EnsembleDeNNN unEnsemble, unsigned int element);
+bool EDNNN_estPresent(EDNNN_EnsembleDeNNN unEnsemble, unsigned int element){
 	LCDNNN_ListeChaineeDeNNN noeudCourant = unEnsemble.lesElements;
    	 bool estPresent = false;
 
-    	while (!LCDNNN_estVide(noeudCourant) || (estPresent == false)) {
+    	while (!LCDNNN_estVide(noeudCourant) && !estPresent) {
         	if (LCDNNN_obtenirElement(noeudCourant) == element) {
        	        	estPresent = true;
         }
         noeudCourant = LCDNNN_obtenirListeSuivante(noeudCourant);
-    }
+   	}
 
     return estPresent;
 }
@@ -164,7 +152,7 @@ EDNNN_EnsembleDeNNN EDNNN_intersection(EDNNN_EnsembleDeNNN e1, EDNNN_EnsembleDeN
  * @pre Aucune.
  */
 EDNNN_EnsembleDeNNN EDNNN_soustraction(EDNNN_EnsembleDeNNN e1, EDNNN_EnsembleDeNNN e2){
-	LDNNN_EnsembleDeNNN soustractionEnsemble = EDNNN_ensemble();
+	EDNNN_EnsembleDeNNN soustractionEnsemble = EDNNN_ensemble();
 
     	LCDNNN_ListeChaineeDeNNN noeudCourant = e1.lesElements;
     	while (!LCDNNN_estVide(noeudCourant)) {
@@ -177,5 +165,3 @@ EDNNN_EnsembleDeNNN EDNNN_soustraction(EDNNN_EnsembleDeNNN e1, EDNNN_EnsembleDeN
 
     return soustractionEnsemble;
 }
-
-#endif

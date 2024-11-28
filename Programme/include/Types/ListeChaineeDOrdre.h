@@ -36,7 +36,7 @@ typedef LCDO_Noeud* LCDO_ListeChaineeDOrdre;
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
-LCDO_ListeChaineeDOrdre LCDNNN_listeVide();
+LCDO_ListeChaineeDOrdre LCDO_listeVide();
 
 /**
  * @brief Vérifie si une liste chaînée est vide.

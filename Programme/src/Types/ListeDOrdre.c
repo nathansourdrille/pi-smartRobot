@@ -14,7 +14,7 @@
  * @brief Initialise une liste de `Ordre` vide.
  * @return Une liste vide de type `LDO_ListeDOrdre`.
  */
-LDO_ListeDOrdre LDO_liste(){
+LDO_ListeDOrdre LDO_liste() {
   LDO_ListeDOrdre liste;
   liste.lesElements = LCDO_listeVide();
   liste.nbElements = 0;
@@ -26,7 +26,7 @@ LDO_ListeDOrdre LDO_liste(){
  * @param liste [E] La liste à vérifier.
  * @return `true` si la liste est vide, `false` sinon.
  */
-bool LDO_estVide(LDO_ListeDOrdre liste){
+bool LDO_estVide(LDO_ListeDOrdre liste) {
   return liste.nbElements == 0;
 }
 
@@ -36,12 +36,26 @@ bool LDO_estVide(LDO_ListeDOrdre liste){
  * @param liste [E/S] Pointeur vers la liste dans laquelle insérer l'élément.
  * @param element [E] L'élément à insérer.
  * @param position [E] La position où insérer l'élément.
- * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
+ * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != NULL`).
  */
-void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int position){
-  decalerVersLaDroite(liste,position);	
-  (*liste).elements[position-1] = element;
-  (*liste).nbElements = (*liste).nbElements + 1;
+void LDO_inserer(LDO_ListeDOrdre *liste, Ordre element, unsigned int position) {
+
+  if (position == 1) {
+    LCDO_ajouter(&(liste->lesElements), element);
+  }
+  else {
+    LCDO_ListeChaineeDOrdre courant = liste->lesElements;
+    for (unsigned int i = 1; i < position - 1; i++) {
+      courant = courant->listeSuivante;
+    }
+
+    LCDO_Noeud *nouveauNoeud = (LCDO_Noeud*)malloc(sizeof(LCDO_Noeud));
+    nouveauNoeud->element = element;
+    nouveauNoeud->listeSuivante = courant->listeSuivante;
+    courant->listeSuivante = nouveauNoeud;
+
+    liste->nbElements++;
+  }
 }
 
 /**
@@ -51,10 +65,24 @@ void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int posi
  * @param position [E] La position de l'élément à supprimer.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position){
-  decalerVersLaGauche(liste, position);
-  (*liste).nbElements = (*liste).nbElements - 1;
+void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position) {
 
+
+  if (position == 1) {
+    LCDO_supprimerTete(&(liste->lesElements));
+  }
+  else {
+    LCDO_ListeChaineeDOrdre courant = liste->lesElements;
+    for (unsigned int i = 1; i < position - 1; i++) {
+      courant = courant->listeSuivante;
+    }
+
+    LCDO_Noeud *aSupprimer = courant->listeSuivante;
+    courant->listeSuivante = aSupprimer->listeSuivante;
+    free(aSupprimer);
+
+    liste->nbElements--;
+  }
 }
 
 /**
@@ -65,8 +93,12 @@ void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position){
  * @return L'élément à la position spécifiée.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
-  return liste.elements[position-1];
+Ordre LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position) {
+  LCDO_ListeChaineeDOrdre courant = liste.lesElements;
+  for (unsigned int i = 1; i < position; i++) {
+    courant = courant->listeSuivante;
+  }
+  return courant->element;
 }
 
 /**
@@ -75,6 +107,6 @@ unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position){
  * @param liste [E] La liste dont on veut connaître la longueur.
  * @return Le nombre d'éléments dans la liste.
  */
-unsigned int LDO_longueur(LDO_ListeDOrdre liste){
+unsigned int LDO_longueur(LDO_ListeDOrdre liste) {
   return liste.nbElements;
 }

@@ -45,7 +45,7 @@ bool LDO_estVide(LDO_ListeDOrdre liste);
  * @param position [E] La position où insérer l'élément.
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
-void LDO_inserer(LDO_ListeDOrdre *liste, unsigned int element, unsigned int position);
+void LDO_inserer(LDO_ListeDOrdre *liste, Ordre element, unsigned int position);
 
 /**
  * @brief Supprime un élément à une position donnée dans la liste.
@@ -64,7 +64,7 @@ void LDO_supprimer(LDO_ListeDOrdre *liste, unsigned int position);
  * @return L'élément à la position spécifiée.
  * @pre `position` doit être compris entre `1` et `nbElements`.
  */
-unsigned int LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position);
+Ordre LDO_obtenirElement(LDO_ListeDOrdre liste, unsigned int position);
 
 /**
  * @brief Retourne la longueur de la liste.

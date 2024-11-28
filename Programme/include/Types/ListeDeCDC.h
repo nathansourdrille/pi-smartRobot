@@ -45,7 +45,7 @@ bool LDCDC_estVide(LDCDC_ListeDeCDC liste);
  * @param position [E] La position où insérer l'élément.
  * @pre `position` doit être compris entre `1` et `nbElements + 1`. L'élément ne doit pas être nul (`element != 0`).
  */
-void LDCDC_inserer(LDCDC_ListeDeCDC *liste, unsigned int element, unsigned int position); 
+void LDCDC_inserer(LDCDC_ListeDeCDC *liste, char* element, unsigned int position); 
 
 /**
  * @brief Supprime un élément à une position donnée dans la liste.

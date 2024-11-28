@@ -9,7 +9,7 @@
  * @brief Crée une liste chaînée vide.
  * @return Une liste chaînée vide.
  */
-LCDO_ListeChaineeDOrdre LCDNNN_listeVide(){
+LCDO_ListeChaineeDOrdre LCDO_listeVide(){
 	errno=0;
 	return NULL;
 }
@@ -29,7 +29,7 @@ bool LCDO_estVide(LCDO_ListeChaineeDOrdre uneListe){
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément de type `Ordre` à ajouter.
  */
-void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element){
+void LCDO_ajouter(LCDO_ListeChaineeDOrdre *uneListe, Ordre element){
 	LCDO_ListeChaineeDOrdre pNoeud = (LCDO_ListeChaineeDOrdre )malloc(sizeof(LCDO_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
@@ -59,7 +59,7 @@ unsigned int LCDO_obtenirElement(LCDO_ListeChaineeDOrdre uneListe){ /* assert : 
  * @param element [E] Le nouvel élément de type `Ordre` à stocker.
  * @pre La liste ne doit pas être vide.
  */
-void LCDO_fixerElement(LCDO_ListeChaineeDOrdre *uneListe, unsigned int element){ /* assert : estVide(uneListe) */
+void LCDO_fixerElement(LCDO_ListeChaineeDOrdre *uneListe, Ordre element){ /* assert : estVide(uneListe) */
 	assert(!LCDO_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;

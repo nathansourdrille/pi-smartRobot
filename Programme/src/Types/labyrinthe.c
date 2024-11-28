@@ -46,7 +46,7 @@ CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby){
 }
 
 
-EDD_EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase){
+EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase){
   LCDNNN_ListeChaineeDeNNN laListeDesLiaisons;
   EDD_EnsembleDeDirections directionsPossibles;
   laListeDesLiaisons = MDA_obtenirLiens(laby.liaisonsCases,uneCase);

@@ -12,13 +12,13 @@
 #include "labyrinthe.h"
 
 /**
- * @typedef CD_caseEtDirection
+ * @typedef CD_CaseEtDirection
  * @brief Structure associant une case et une direction dans un labyrinthe.
  */
-typedef struct CD_caseEtDirection {
+typedef struct CD_CaseEtDirection {
     unsigned int laCase; /**< Représente une case dans le labyrinthe. */
     Direction laDirection; /**< Représente une direction associée à la case. */
-} CD_caseEtDirection;
+} CD_CaseEtDirection;
 
 /**
  * @brief Initialise une structure CD_caseEtDirection avec une case et une direction données.
@@ -27,7 +27,7 @@ typedef struct CD_caseEtDirection {
  * @return Une structure CD_caseEtDirection initialisée.
  * @pre Aucune.
  */
-CD_caseEtDirection CD_caseEtDirection(unsigned int c, Direction d);
+struct CD_CaseEtDirection CD_caseEtDirection(unsigned int c, Direction d);
 
 /**
  * @brief Fixe une nouvelle case dans une structure CD_caseEtDirection existante.
@@ -37,7 +37,7 @@ CD_caseEtDirection CD_caseEtDirection(unsigned int c, Direction d);
  * @pre c <= largeur(labyrinthe)².
  * @note Si `c > largeur(labyrinthe)²`, une assertion échouera.
  */
-CD_CaseEtDirection CD_fixerCase(CD_caseEtDirection *cd, unsigned int c); /*assertion: c > largeur(labyrinthe)² */
+void CD_fixerCase(CD_CaseEtDirection *cd, unsigned int c); /*assertion: c > largeur(labyrinthe)² */
 
 /**
  * @brief Fixe une nouvelle direction dans une structure CD_caseEtDirection existante.
@@ -47,7 +47,7 @@ CD_CaseEtDirection CD_fixerCase(CD_caseEtDirection *cd, unsigned int c); /*asser
  * @pre `d` doit être une direction valide définie dans le type `Direction`.
  * @note Si `d` n'est pas dans `Direction`, une assertion échouera.
  */
-CD_CaseEtDirection CD_fixerDirection(CD_caseEtDirection *cd, Direction d); /*assertion: d pas dans Direction */
+void CD_fixerDirection(CD_CaseEtDirection *cd, Direction d); /*assertion: d pas dans Direction */
 
 /**
  * @brief Obtient la case associée à une structure CD_caseEtDirection.
@@ -55,7 +55,7 @@ CD_CaseEtDirection CD_fixerDirection(CD_caseEtDirection *cd, Direction d); /*ass
  * @return La case associée (un entier non nul).
  * @pre Aucune.
  */
-unsigned int CD_obtenirCase(CD_caseEtDirection cd);
+unsigned int CD_obtenirCase(CD_CaseEtDirection cd);
 
 /**
  * @brief Obtient la direction associée à une structure CD_caseEtDirection.
@@ -63,6 +63,6 @@ unsigned int CD_obtenirCase(CD_caseEtDirection cd);
  * @return La direction associée.
  * @pre Aucune.
  */
-Direction CD_obtenirDirection(CD_caseEtDirection cd);
+Direction CD_obtenirDirection(CD_CaseEtDirection cd);
 
 #endif

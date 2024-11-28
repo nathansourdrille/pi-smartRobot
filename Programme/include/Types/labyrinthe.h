@@ -88,7 +88,7 @@ CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby);
  * @return Un ensemble de directions possibles.
  * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
  */
-EDD_EnsembleDeDirections LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase);
+EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase);
 
 /**
  * @brief Retourne les cases accessibles depuis une case donnée.

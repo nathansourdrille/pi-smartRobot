@@ -1,12 +1,12 @@
 #include <errno.h>
 #include <assert.h>
-#include "Direction.h"
-#include "EnsembleDeNNN.h"
-#include "EnsembleDeDirection.h"
-#include "MatriceDAdjacence.h"
-#include "caseEtDirection.h"
-#include "labyrinthe.h"
-#include "ListeChaineeDeNNN.h"
+#include "Types/Direction.h"
+#include "Types/EnsembleDeNNN.h"
+#include "Types/EnsembleDeDirection.h"
+#include "Types/MatriceDAdjacence.h"
+#include "Types/caseEtDirection.h"
+#include "Types/labyrinthe.h"
+#include "Types/ListeChaineeDeNNN.h"
 
 
 LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie){
@@ -150,4 +150,3 @@ void LAB_DirectionEntreeEtSortie(LAB_Labyrinthe laby, Direction* directionEntree
   directionEntree = CD_obtenirDirection(laby.entree);
   directionSortie = CD_obtenirDirection(laby.sortie);
 }
-#endif

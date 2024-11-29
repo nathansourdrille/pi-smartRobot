@@ -1,22 +1,22 @@
-\subsection{Labyrinthe}
-
 \begin{tad}
     \tadNom{\Labyrinthe}
-    \tadDependances{{\nnn}, Direction, Ensemble}
-    \begin{tadOperations}{}
+    \tadDependances{nnn, Direction, Ensemble}
+    \begin{tadOperations}
         \tadOperationAvecPreconditions{labyrinthe}{\tadTroisParams{\nnn}{\nnn}{\nnn}}{\tadUnParam{\Labyrinthe}}
         \tadOperationAvecPreconditions{casserMur}{\tadTroisParams{\Labyrinthe}{\nnn}{\nnn}}{\tadUnParam{\Labyrinthe}}
         \tadOperation{largeur}{\tadUnParam{\Labyrinthe}}{\tadUnParam{\nnn}}
         \tadOperation{caseDEntree}{\tadUnParam{\Labyrinthe}}{\tadUnParam{\nnn}}
-        \tadOperation{caseDeSortie}{\tadDeuxParams{\Labyrinthe}{\nnn}}{\tadUnParam{\nnn}}
-        \tadOperation{directionsPossible}{\tadDeuxParams{\Labyrinthe}{\nnn}}{\tadUnParam{Ensemble<Direction>}}
+        \tadOperation{caseDeSortie}{\tadDeuxParams{\Labyrinthe}{\nnn}}\\
+        {\tadUnParam{\nnn}}
+        \tadOperation{directionsPossible}{\tadDeuxParams{\Labyrinthe}{\nnn}}\\{\tadUnParam{Ensemble<Direction>}}
         \tadOperationAvecPreconditions{caseDestination}{\tadTroisParams{\Labyrinthe}{\nnn}{Direction}}{\tadUnParam{\nnn}}
         \tadOperationAvecPreconditions{casesAdjacentes}{\tadTroisParams{\nnn}{\nnn}{\nnn}}{\tadUnParam{\Labyrinthe}}
-        \tadOperationAvecPreconditions{casesAccessibles}{\tadDeuxParams{\Labyrinthe}{\nnn}}{Ensemble<NaturelNonNul>}
+        \tadOperationAvecPreconditions{casesAccessibles}{\tadDeuxParams{\Labyrinthe}\\
+        {\nnn}}{Ensemble<NaturelNonNul>}
         \tadOperationAvecPreconditions{casesNonAccessibles}{\tadDeuxParams{\Labyrinthe}{\nnn}}{\tadUnParam{Ensemble<{\nnn}>}}
         \tadOperation{directionEntreeEtSortie}{\tadUnParam{\Labyrinthe}}{\tadDeuxParams{Direction}{Direction}}
     \end{tadOperations}
-    \begin{tadSemantiques}{}
+    \begin{tadSemantiques}
         \tadSemantique{labyrinthe}{Créer un labyrinthe muré de taille n².}
         \tadSemantique{casserMur}{Crée un accès d'une case à une autre.}
         \tadSemantique{largeur}{Renvoie la largeur d'un labyrinthe.}
@@ -29,7 +29,7 @@
         \tadSemantique{casesNonAccessibles}{Renvoie les cases non accessibles depuis une case.}
         \tadSemantique{directionEntreeEtSortie}{Renvoie les directions des portes d'entrée et de sortie du labyrinthe.}
     \end{tadSemantiques}
-    \begin{tadPreconditions}{}
+    \begin{tadPreconditions}
         \tadPrecondition{labyrinthe(n,entree,sortie)}{entree != sortie , $entree \in [|1,n|]+[|n²-n,n²|] + \{ k \in [|1,n|] (k \times n) \} +  \{ k \in [|1,n|] (k \times n)+1 \}$\\$et , sortie \in [|1,n|]+[|n²-n,n²|] + \{k \in [|1,n|]  (k \times n) \} + \{k \in [|1,n|]  (k \times n)+1 \} $}
         \tadPrecondition{casserMur(c1,c2,l)}{c1 != c2 et c1 <= largeur(l)² et c2 <= largeur(l)²}
         \tadPrecondition{caseDestination(l,c,d)}{estPresent(directionsPossible(l,c),d)}

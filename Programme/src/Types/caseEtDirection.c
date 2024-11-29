@@ -1,7 +1,6 @@
 #include <errno.h>
 #include <assert.h>
 #include "../../include/Types/Direction.h"
-#include "../../include/Types/labyrinthe.h"
 #include "../../include/Types/caseEtDirection.h"
 
 

@@ -39,7 +39,7 @@ $(EXEC): $(SRCDIR)/main.o
 tu:
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
 	for file in $(shell ls $(TESTDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+		$(CC) -c $$file $(LDFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c};\
 	done 
 
 
@@ -67,10 +67,11 @@ compileElec:
 
 clean:
 	rm -rf $(BINDIR)/*
-	rm -rf $(TESTDIR)/*
+	rm -rf $(TESTDIR)/*.o
 	rm -f $(SRCDIR)/*.o
 	rm -f $(SRCDIR)/tests/*.o
 	rm -f $(SRCDIR)/Types/*.o
 	rm -f pointO/src/Types/*.o
 	rm -f pointO/src/elec/*.o
 	rm -f pointO/src/Labyrinthe/*.o
+	rm -f pointO/src/tests/*

@@ -12,6 +12,7 @@
 #include "Types/ListeDeCDC.h"
 #include "Types/Direction.h"
 #include "Types/EnsembleDeNNN.h"
+#include "labyrinthe.h"
 
 /**
  * @brief reconnaitreTiret permet de renvoyer les nombres avant et apres le tiret ex:  14-15 renvoit 14 et 15 
@@ -66,7 +67,7 @@ void reconnaitreTiret(char* nombreCDC,unsigned int *nombre1,unsigned int *nombre
 LAB_Labyrinthe initialisationLabyrinthe(unsigned int caseDEntree, unsigned int caseDeSortie, unsigned int largeurLabyrinthe, LDCDC_ListeDeCDC chaineLiaisonCase, Direction directionEntree,Direction directionSortie){
 
     // initialisation du labyrinthe 
-    Laby = LAB_labyrinthe(largeurLabyrinthe, caseDEntree, caseDeSortie, directionEntree, directionSortie);
+    LAB_Labyrinthe Laby = LAB_labyrinthe(largeurLabyrinthe, caseDEntree, caseDeSortie, directionEntree, directionSortie);
 
     // casser les murs  (necessité de reconnaitre case1 et case2)
     unsigned int longeur = LAB_largeur(Laby);
@@ -77,8 +78,9 @@ LAB_Labyrinthe initialisationLabyrinthe(unsigned int caseDEntree, unsigned int c
         reconnaitreTiret(element,&case1,&case2);
         EDNNN_EnsembleDeNNN ensembleDeCase = LAB_casesAccessibles(Laby,case1);
         bool estCase2Present = EDNNN_estPresent(ensembleDeCase,case2);  // case 2 voisine accessible de case 1 ? si oui il n'y a pas de mur 
-        if (estCase2Present and case1 != case2 and case1 < longeur*longeur and case2< longeur*longeur){    // respect de la préondition de casser mur 
+        if ((estCase2Present ) && (case1 != case2) && (case1 < longeur*longeur) && (case2< longeur*longeur)){    // respect de la préondition de casser mur 
             LAB_casserMur(&Laby,case1,case2);
         }
     }
+    return Laby;
 }

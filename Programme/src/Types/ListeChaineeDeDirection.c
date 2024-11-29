@@ -31,7 +31,7 @@ bool LCDD_estVide(LCDD_ListeChaineeDeDirection uneListe){
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @param element [E] L'élément de type Direction à ajouter.
  */
-void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){
+void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 		LCDD_ListeChaineeDeDirection pNoeud = (LCDD_ListeChaineeDeDirection)malloc(sizeof(LCDD_Noeud));
 	if (pNoeud!=NULL){
 	errno = 0;
@@ -50,7 +50,7 @@ void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){
  * @return L'élément du premier nœud (de type Direction).
  * @pre La liste ne doit pas être vide.
  */
-unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ /* assert : estVide(uneListe) */
+Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ 
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
 	return uneListe->element;
@@ -62,7 +62,7 @@ unsigned int LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ /* asse
  * @param element [E] Le nouvel élément à stocker (de type Direction).
  * @pre La liste ne doit pas être vide.
  */
-void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, unsigned int element){ /* assert : estVide(uneListe) */
+void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
@@ -73,7 +73,7 @@ void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, unsigned int elem
  * @return La liste chaînée suivante.
  * @pre La liste ne doit pas être vide.
  */
-LCDD_ListeChaineeDeDirection LCDD_obtenirListeSuivante(LCDD_ListeChaineeDeDirection uneListe){ /* assert : estVide(uneListe) */
+LCDD_ListeChaineeDeDirection LCDD_obtenirListeSuivante(LCDD_ListeChaineeDeDirection uneListe){ 
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
 	return uneListe->listeSuivante;
@@ -84,7 +84,7 @@ LCDD_ListeChaineeDeDirection LCDD_obtenirListeSuivante(LCDD_ListeChaineeDeDirect
  * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
  * @pre La liste ne doit pas être vide.
  */
-void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeChaineeDeDirection nelleSuite){ /* assert : estVide(uneListe) */
+void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeChaineeDeDirection nelleSuite){ 
 	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
@@ -94,7 +94,7 @@ void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeC
  * @param uneListe [E/S] Pointeur vers la liste chaînée.
  * @pre La liste ne doit pas être vide.
  */
-void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe){ /* assert : estVide(uneListe) */
+void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe){
 	LCDD_ListeChaineeDeDirection temp;
 	assert(!LCDD_estVide(*uneListe));
 	errno=0;

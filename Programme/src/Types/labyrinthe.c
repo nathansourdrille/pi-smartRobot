@@ -12,7 +12,7 @@
 LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie){
   LAB_Labyrinthe laby;
   CD_CaseEtDirection  lEntree;
-  CD_CaseEtDirection  lEntree;
+  CD_CaseEtDirection  laSortie;
   MDA_MatriceDAdjacence lesLiaisons;
   
   laby.largeur = largeurLabyrinthe;
@@ -30,7 +30,7 @@ LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entre
 }
 
 void LAB_casserMur(LAB_Labyrinthe* laby, unsigned int case1, unsigned int case2){
-  MDA_creerLiens((&laby).liaisonsCases,case1,case2);
+  MDA_creerLien(&laby->liaisonsCases,case1,case2);
 }
 
 int LAB_largeur(LAB_Labyrinthe laby){
@@ -48,9 +48,9 @@ CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby){
 
 EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase){
   LCDNNN_ListeChaineeDeNNN laListeDesLiaisons;
-  EDD_EnsembleDeDirections directionsPossibles;
+  EDD_EnsembleDeDirection directionsPossibles;
   laListeDesLiaisons = MDA_obtenirLiens(laby.liaisonsCases,uneCase);
-  while !(laListeDesLaisons==NULL){
+  while (!(laListeDesLiaisons==NULL)){
       if (LCDNNN_obtenirElement(laListeDesLiaisons)==(uneCase+1)){
         EDD_ajouter(&directionsPossibles,D);
 	}
@@ -67,13 +67,14 @@ EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned in
     }
   return directionsPossibles;
 }
-EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby, unsigned int uneCase);
+EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby, unsigned int uneCase){
   LCDNNN_ListeChaineeDeNNN laListeDesLiaisons;
   EDNNN_EnsembleDeNNN casesAccessibles;
-  laListeDesLiaisons = MDA_obtenirLiens(laby.liaisonsCases,uneCase);
-  while !(laListeDesLaisons==NULL){
+  laListeDesLiaisons = LCDNNN_listeVide();
+  LCDNNN_fixerListeSuivante(&laListeDesLiaisons, MDA_obtenirLiens(laby.liaisonsCases,uneCase));
+  while (!(laListeDesLiaisons==NULL)){
       if (LCDNNN_obtenirElement(laListeDesLiaisons)!=(uneCase)){
-        EDNNN_ajouter(&casesAcessibles,LCDNNN_obtenirElement(laListeDesLiaisons));
+        EDNNN_ajouter(&casesAccessibles,LCDNNN_obtenirElement(laListeDesLiaisons));
       }
       laListeDesLiaisons = LCDNNN_obtenirListeSuivante(laListeDesLiaisons);
     }
@@ -98,7 +99,7 @@ unsigned int LAB_caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Dire
 }
 
 
-EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unsigned int uneCase){
+EDNNN_EnsembleDeNNN LAB_casesAdjacentes(LAB_Labyrinthe laby, unsigned int uneCase){
   unsigned int maxl;
   unsigned int minl;
   unsigned int maxh;
@@ -120,7 +121,7 @@ EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unsigned int uneCas
   else{
     maxl=uneCase+1;
   }
-  if ((uneCase>=1)&&(uneCase<=largeur.laby)){
+  if ((uneCase>=1)&&(uneCase<=laby.largeur)){
     minh=1;
   }
   else{
@@ -136,7 +137,7 @@ EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unsigned int uneCas
   for (i=minl;i<=maxl;i++){
     for (j=minh-1;j<=maxh-1;j++){
       caseCourante = i+(j*laby.largeur);
-      EDNNN_ajouter(casesAdjacentes,caseCourante);
+      EDNNN_ajouter(&casesAdjacentes,caseCourante);
     }
   }
   return casesAdjacentes;
@@ -147,6 +148,6 @@ EDNNN_EnsembleDeNNN LAB_casesNonAccesbiles(LAB_Labyrinthe laby, unsigned int une
 }
 
 void LAB_DirectionEntreeEtSortie(LAB_Labyrinthe laby, Direction* directionEntree, Direction* directionSortie){
-  directionEntree = CD_obtenirDirection(laby.entree);
-  directionSortie = CD_obtenirDirection(laby.sortie);
+  *directionEntree = CD_obtenirDirection(laby.entree);
+  *directionSortie = CD_obtenirDirection(laby.sortie);
 }

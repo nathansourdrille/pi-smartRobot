@@ -116,7 +116,7 @@ unsigned int LAB_caseDestination(LAB_Labyrinthe laby, unsigned int uneCase, Dire
  * @return Un ensemble de cases adjacentes.
  * @pre `uneCase` doit être inférieure à `largeur(labyrinthe)²`.
  */
-EDNNN_EnsembleDeNNN LAB_casesAdjecentes(LAB_Labyrinthe laby, unsigned int uneCase);
+EDNNN_EnsembleDeNNN LAB_casesAdjacentes(LAB_Labyrinthe laby, unsigned int uneCase);
 
 /**
  * @brief Retourne les cases non accessibles depuis une case donnée.

@@ -70,7 +70,7 @@ unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
  * @param pile [E] La pile à interroger.
  * @return L'élément à chercher.
  */
-bool PDNNN_estPresent(PDNNN_PileDeNNN pile);
+bool PDNNN_estPresent(PDNNN_PileDeNNN pile, unsigned int e);
 
 #endif
 

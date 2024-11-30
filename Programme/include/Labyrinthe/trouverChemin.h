@@ -12,6 +12,8 @@
 #include "Types/labyrinthe.h"
 #include "Types/PileDeNNN.h"
 #include "Types/EnsembleDePileDeNNN.h"
+#include "Types/caseEtDirection.h"
+#include "Types/EnsembleDeNNN.h"
 
 /**
  * @brief Trouve tous les chemins possibles dans le labyrinthe.
@@ -24,7 +26,7 @@
  * - `cheminCourant` doit être une pile initialisée.
  * - `cheminsPossibles` doit être un ensemble initialisé.
  */
-void trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPDNNN_EnsembleDePileDeNNN *cheminsPossibles);
+void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPDNNN_EnsembleDePileDeNNN *cheminsPossibles);
 
 /**
  * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
@@ -36,7 +38,7 @@ void trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPD
  * @pre
  * - Le labyrinthe `laby` doit être correctement initialisé.
  */
-PDNNN_PileDeNNN trouverPlusCourtChemin(LAB_Labyrinthe laby);
+PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby);
 
 /**
  * @brief Compare les chemins possibles pour déterminer le plus court.
@@ -48,6 +50,6 @@ PDNNN_PileDeNNN trouverPlusCourtChemin(LAB_Labyrinthe laby);
  * @pre
  * - `cheminsPossibles` doit contenir au moins un chemin valide.
  */
-PDNNN_PileDeNNN comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibles);
+PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibles);
 
 #endif

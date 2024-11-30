@@ -90,6 +90,15 @@ EDD_EnsembleDeDirection EDD_intersection(EDD_EnsembleDeDirection e1, EDD_Ensembl
  */
 EDD_EnsembleDeDirection EDD_soustraction(EDD_EnsembleDeDirection e1, EDD_EnsembleDeDirection e2);
 
+
+/**
+ * @brief Donne le Premier élément qui se trouve dans l'ensemble
+ * @param [e] un ensemble.
+ * @return La première direction qui se trouve dans l'ensemble.
+ * @pre L'ensemble n'est pas vide.
+ */
+Direction EDD_obtenirPremierElement(EDD_EnsembleDeDirection unEnsemble);
+
 #endif
 
 

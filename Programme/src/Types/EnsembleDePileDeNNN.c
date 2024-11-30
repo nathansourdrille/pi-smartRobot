@@ -164,3 +164,16 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_soustraction(EDPDNNN_EnsembleDePileDeNNN e1,
 
     	return soustractionEnsemble;
 }
+
+
+/**
+ * @brief Donne le Premier élément qui se trouve dans l'ensemble
+ * @param [e] un ensemble.
+ * @return La première pile de NNN qui se trouve dans l'ensemble.
+ * @pre L'ensemble n'est pas vide.
+ */
+PDNNN_PileDeNNN EDPDNNN_obtenirPremierElement(EDPDNNN_EnsembleDePileDeNNN unEnsemble){
+  PDNNN_PileDeNNN unePile;
+  unePile = LCDPDNNN_obtenirElement(unEnsemble.lesElements);
+  return unePile;
+}

@@ -165,3 +165,17 @@ EDNNN_EnsembleDeNNN EDNNN_soustraction(EDNNN_EnsembleDeNNN e1, EDNNN_EnsembleDeN
 
     return soustractionEnsemble;
 }
+
+
+
+/**
+ * @brief Donne le Premier élément qui se trouve dans l'ensemble
+ * @param [e] un ensemble.
+ * @return Le premier NNN qui se trouve dans l'ensemble.
+ * @pre L'ensemble n'est pas vide.
+ */
+unsigned int EDNNN_obtenirPremierElement(EDNNN_EnsembleDeNNN unEnsemble){
+  unsigned int uneValeur;
+  uneValeur = LCDNNN_obtenirElement(unEnsemble.lesElements);
+  return uneValeur;
+}

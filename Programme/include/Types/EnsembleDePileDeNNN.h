@@ -89,4 +89,12 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_intersection(EDPDNNN_EnsembleDePileDeNNN e1,
  */
 EDPDNNN_EnsembleDePileDeNNN EDPDNNN_soustraction(EDPDNNN_EnsembleDePileDeNNN e1, EDPDNNN_EnsembleDePileDeNNN e2);
 
+/**
+ * @brief Donne le Premier élément qui se trouve dans l'ensemble
+ * @param [e] un ensemble.
+ * @return La première pile de NNN qui se trouve dans l'ensemble.
+ * @pre L'ensemble n'est pas vide.
+ */
+PDNNN_PileDeNNN EDPDNNN_obtenirPremierElement(EDPDNNN_EnsembleDePileDeNNN unEnsemble);
+
 #endif

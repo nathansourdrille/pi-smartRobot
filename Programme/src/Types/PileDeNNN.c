@@ -79,4 +79,17 @@ unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
 	}
 	return longueur;
 }
-#endif
+
+bool PDNNN_estPresent(PDNNN_PileDeNNN pile, unsigned int e){
+  bool presence;
+  while ((!LCDNNN_estVide(pile)) || (!(presence == true))){
+    if (LCDNNN_obtenirElement(pile) == e){
+      presence = false;
+    }
+    else{
+      presence = true;
+    }
+    pile = LCDNNN_obtenirListeSuivante(pile);
+  }
+  return presence;
+}

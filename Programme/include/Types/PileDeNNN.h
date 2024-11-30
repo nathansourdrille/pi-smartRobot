@@ -64,5 +64,13 @@ unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile);
  */
 unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
 
+/**
+ * @brief Vérifie que l'element est dans pile
+ * 
+ * @param pile [E] La pile à interroger.
+ * @return L'élément à chercher.
+ */
+bool PDNNN_estPresent(PDNNN_PileDeNNN pile);
+
 #endif
 

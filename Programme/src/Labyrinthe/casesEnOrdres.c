@@ -17,7 +17,7 @@
 
 
 /**
- * @brief convertis les cases données en type caseEtDirection.
+ * @brief convertis les cases données en type caseEtDirection (entrée : la liste des cases a parcourir pour aller a la sortie    sortie : la liste des directions pour sortir du labyrinthe ).
  * 
  * @param une pile de cases à a parcourir.
  *
@@ -44,20 +44,36 @@ LDCD_ListeDeCaseEtDirection conversionCasesEnDirections(LAB_Labyrinthe laby, PDN
 
         if ((element1 + largeur == element2) && (element2 + 1 == element3)){
             Direction direction = TG;
+            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
 
         }
         if ((element1 + largeur == element2) && (element2 - 1 == element3)){
             Direction direction = TD;
+            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
 
         }
         if ((element1 - largeur == element2) && (element2 - 1 == element3)){
             Direction direction = TG;
+            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
         }
         if ((element1 - largeur == element2) && (element2 + 1 == element3)){
             Direction direction = TD;
+            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
         }
-        LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-        
+        if (((element1 + largeur == element2 ) && (element2 + largeur == element3 )) || ((element1 + 1 == element2 ) && (element2 + 1 == element3 )) || ((element1 - 1 == element2 ) && (element2 - 1 == element3 )) || ((element1 - largeur == element2 ) && (element2 - largeur == element3 )))
+            if !(LDCD_estVide(listeDeDirection)){
+                if (LDCD_obtenirElement(LDCD_longueur(listeDeDirection) != AV)){
+                    Direction direction = AV;
+                    LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
+                }
+                else{
+                    EDNNN_EnsembleDeNNN ensemble = LAB_casesAccessibles(laby,element1);
+                    if (EDNNN_cardinalite(ensemble) <= 2 ){
+                        Direction direction = AV;
+                        LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
+                    }
+                }   
+            }
     }
     return listeDeDirection;
 }
@@ -71,7 +87,7 @@ LDCD_ListeDeCaseEtDirection conversionCasesEnDirections(LAB_Labyrinthe laby, PDN
  * @return une liste représentant les ordres à suivre.
  */
 LDO_ListeDOrdre conversionDirectionsEnOrdres(LDCED_ListeDeCaseEtDirection casesEtDirections, LAB_Labyrinthe laby){
-
+    //v il me faut plus de details sur le format de la liste d'entree 
 }
 
 /**
@@ -82,7 +98,7 @@ LDO_ListeDOrdre conversionDirectionsEnOrdres(LDCED_ListeDeCaseEtDirection casesE
  * @return la direction.
  */
 Direction positionPorteEnDirection(Direction d){
-
+    
 }
 
 /**

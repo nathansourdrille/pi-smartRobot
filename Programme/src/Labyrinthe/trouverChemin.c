@@ -29,7 +29,7 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
   unsigned int uneCase;
   EDNNN_EnsembleDeNNN lesCasesAccessibles;
   
-  if (!(PDNNN_estVide(*chemincourant))){
+  if (!(PDNNN_estVide(*cheminCourant))){
     if (PDNNN_obtenirElement(*cheminCourant) == CD_obtenirCase(LAB_caseDeSortie(laby))){
       EDPDNNN_ajouter(cheminsPossibles,*cheminCourant);
     }
@@ -37,7 +37,7 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
       lesCasesAccessibles = LAB_casesAccessibles(laby,PDNNN_obtenirElement(*cheminCourant));
       while (!(EDNNN_cardinalite(lesCasesAccessibles) == 0)){
 	uneCase = EDNNN_obtenirPremierElement(lesCasesAccessibles);
-	EDNNN_retirer(&lesCasesAccesssibles,uneCase);
+	EDNNN_retirer(&lesCasesAccessibles,uneCase);
 	if (!(PDNNN_estPresent(*cheminCourant,uneCase))){
 	  PDNNN_empiler(cheminCourant,uneCase);
 	  TC_trouverLesChemins(laby,cheminCourant,cheminsPossibles);
@@ -63,15 +63,14 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
  * - Le labyrinthe `laby` doit être correctement initialisé.
  */
 PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby){
-  PDNNN_PileDeNNN cheminCourant;
-  unsigned int premiereCase;
-  EDPDNNN_EnsembleDePileDeNNN cheminsPossibles;
-  PDNNN_PileDeNNN cheminLeplusCourt;
+  unsigned int premiereCase = CD_obtenirCase(LAB_caseDEntree(laby));
+  EDPDNNN_EnsembleDePileDeNNN cheminsPossibles = EDPDNNN_ensemble();;
+  PDNNN_PileDeNNN cheminLeplusCourt = PDNNN_pile();
 
-  cheminCourant = PDNNN_pile();
-  premiereCase = CD_obtenirCase(LAB_caseDEntree(laby));
+  PDNNN_PileDeNNN cheminCourant = PDNNN_pile();
   PDNNN_empiler(&cheminCourant,premiereCase);
-  cheminsPossibles = EDPDNNN_ensemble();
+
+  // attentio a bien definir ce qu'est un cheminLePlusCourt car on connait pas son type 
   TC_trouverLesChemins(laby,&cheminCourant,&cheminsPossibles);
   cheminLePlusCourt = TC_comparaisonChemins(cheminsPossibles);
   return cheminLePlusCourt;
@@ -101,7 +100,7 @@ PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibl
   plusPetitePile = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
   plusPetiteLongueur = PDNNN_longueur(plusPetitePile);
   EDPDNNN_retirer(&lesCheminsPossibles,plusPetitePile);
-  while (!(EDPDNNN_cardinalite == 0)){
+  while (!(EDPDNNN_cardinalite(lesCheminsPossibles) == 0)){
     pileCourante = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
     EDPDNNN_retirer(&lesCheminsPossibles,pileCourante);
     longueurCourante = PDNNN_longueur(pileCourante);

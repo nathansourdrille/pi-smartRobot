@@ -1,5 +1,5 @@
 /**
- * @file casesENOrdres.c
+ * @file casesENOrdres.h
  * @brief convertis les cases données en ordre pour le robot
  */
 
@@ -9,127 +9,200 @@
 
 #include <errno.h>
 #include <assert.h>
-#include <math.h>
 #include <stdbool.h>
-#include <string.h>
-#include "Types/Ordre.h"
-#include "Types/labyrinthe.h"
-#include "Types/Ordres.h"
-#include "Types/PileDeNNN.h"
+#include "../../include/Types/Ordre.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/PileDeNNN.h"
+#include "../../include/Types/ListeDOrdre.h"
+#include "../../include/Types/ListeDeCaseEtDirection.h"
+#include "../../include/Types/EnsembleDeDirection.h"
 
 
 /**
- * @brief convertis les cases données en type caseEtDirection (entrée : la liste des cases a parcourir pour aller a la sortie    sortie : la liste des directions pour sortir du labyrinthe ).
+ * @brief Détermine l'ordre à choisir à une certaine position dans le labyrinthe.
  * 
- * @param p une pile de cases à a parcourir.      --> il me faut plus d'instruction sur la pile  et une fonction copier pile serais peut etre la bien venue 
- * @param Laby un labyrinthe 
- * @param texteCaseEntree le texte qui defini la case d'entree ex : 6G pour la case 6 a gauche 
- * @param texteCaseSortie le texte qui defini la case de sortie ex : 7D pour la case de sortie 6 avec le direction droite 
- *
- * @return une liste représentant les cases et les directions à suivre.
+ * @param laby [E] Le labyrinthe à explorer.
+ * @param directionCasePrecedente [E] la direction de la case précédente.
+ * @param directionCaseActuelle [E] la direction de la case actuelle.
+ * @param caseActuelle [E] la case actuelle.
+ * @param ordres [E/S] la liste des ordres à effectuer.
  */
-LDCD_ListeDeCaseEtDirection conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p){
-    PDNNN_PileDeNNN copie =p;                               // creation d'une copie car on ne doit pas modifier p 
-    LDCD_ListeDeCaseEtDirection listeDeDirection =LDCD_liste();
-    int largeur = LAB_largeur(laby);
+void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Direction directionCaseActuelle, unsigned int caseActuelle, LDO_ListeDOrdre *ordres, unsigned int *iEcriture) {
+  Ordre o;
+  EDD_EnsembleDeDirection directionsPossibles;
+  Direction d;
+  bool estIntersection = false;
 
-    // traitement case d'entrée :
-    unsigned int casePreRentrée = positionPorteEnCase(texteDEntree , );
-
-
-    // il me faut 3 éléments pour pouvoir determiner un ordre 
-    while (PDNNN_longueur(copie) > 2){
-        PDNNN_PileDeNNN tempsGeneral = copie;
-
-        PDNNN_PileDeNNN temp1 = tempsGeneral;
-        
-        PDNNN_depiler(tempsGeneral);
-        PDNNN_PileDeNNN temp2 = tempsGeneral
-        
-        PDNNN_depiler(tempsGeneral);
-        PDNNN_PileDeNNN temp3 = tempsGeneral
-
-        unsigned int element1 = PDNNN_obtenirElement(temp1);
-        unsigned int element2 = PDNNN_obtenirElement(temp2);
-        unsigned int element3 = PDNNN_obtenirElement(temp3);
-
-        if ((element1 + largeur == element2) && (element2 + 1 == element3)){
-            Direction direction = TG;
-            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-
-        }
-        if ((element1 + largeur == element2) && (element2 - 1 == element3)){
-            Direction direction = TD;
-            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-
-        }
-        if ((element1 - largeur == element2) && (element2 - 1 == element3)){
-            Direction direction = TG;
-            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-        }
-        if ((element1 - largeur == element2) && (element2 + 1 == element3)){
-            Direction direction = TD;
-            LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-        }
-        if (((element1 + largeur == element2 ) && (element2 + largeur == element3 )) || ((element1 + 1 == element2 ) && (element2 + 1 == element3 )) || ((element1 - 1 == element2 ) && (element2 - 1 == element3 )) || ((element1 - largeur == element2 ) && (element2 - largeur == element3 )))
-            // on regarde si la liste est non vide pour valider la precondition de obtenirElement 
-            if !(LDCD_estVide(listeDeDirection)){
-                // on regarde si AV est deja dans la liste en dernier car si il n'y a pas d'intersection ca reste le mm avancé 
-                if (LDCD_obtenirElement(LDCD_longueur(listeDeDirection) != AV)){
-                    Direction direction = AV;
-                    LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-                }
-                else{
-                    EDNNN_EnsembleDeNNN ensemble = LAB_casesAccessibles(laby,element1);
-                    if (EDNNN_cardinalite(ensemble) <= 2 ){
-                        Direction direction = AV;
-                        LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-                    }
-                }   
-            }
-            else{
-                // liste vide de base --> on la remplie avec AV 
-                Direction direction = AV;
-                LDCD_inserer(&listeDeDirection,direction,LDCD_longueur(listeDeDirection)+1)
-            }
+  if (directionCasePrecedente == directionCaseActuelle) {
+    directionsPossibles = LAB_directionsPossibles(laby, caseActuelle);
+    while (!(EDD_cardinalite(directionsPossibles) == 0)) {
+      d = EDD_obtenirPremierElement(directionsPossibles);
+      EDD_retirer(&directionsPossibles, d);
+      switch (d) {
+      case H :
+	if (!((d == H) || (d == B))) {
+	  estIntersection = true;
+	}
+	break;
+      case B :
+	if (!((d == H) || (d == B))) {
+	  estIntersection = true;
+	}
+	break;
+      case G :
+	if (!((d == G) || (d == D))) {
+	  estIntersection = true;
+	}
+	break;
+      case D :
+	if (!((d == G) || (d == D))) {
+	  estIntersection = true;
+	}
+	break;
+      }
     }
-    return listeDeDirection;
+    if (estIntersection) {
+      LDO_inserer(ordres, AV, *iEcriture);
+      *iEcriture = *iEcriture + 1;
+    }
+  }
+  else {
+    switch (directionCasePrecedente) {
+    case H :
+      if  (directionCaseActuelle == G) {
+	o = TG;
+      }
+      else {
+	o = TD;
+      }
+      break;
+    case B :
+      if  (directionCaseActuelle == D) {
+	o = TG;
+      }
+      else {
+	o = TD;
+      }
+      break;
+    case G :
+      if  (directionCaseActuelle == B) {
+	o = TG;
+      }
+      else {
+	o = TD;
+      }
+      break;
+    case D :
+      if  (directionCaseActuelle == H) {
+	o = TG;
+      }
+      else {
+	o = TD;
+      }
+      break;
+    }
+    LDO_inserer(ordres, o, *iEcriture);
+    *iEcriture = *iEcriture + 1;
+    LDO_inserer(ordres, o, *iEcriture);
+    *iEcriture = *iEcriture + 1;
+  }
 }
-
 
 /**
  * @brief renvoie la direction en fonction de la position de la porte.
  * 
- * @param texteDEntree (ou texteDeSortie) le texte de la porte d'entree ou de sortie ex: 6G  (case 6 à gauche du laby)
- * @param Laby le labyrinthe 
+ * @param la position de la porte de la porte.
  *
- * @return la case Virtuelle de la pré rentrée
+ * @return la direction.
  */
+Direction CEN_positionPorteEnDirection(Direction d) {
+  Direction res;
 
-unsigned int positionPorteEnCase(LAB_Labyrinthe Laby, char* texteDEntree){
-    unsigned int caseVoulue;
-    unsigned int i = 0;
-    char* nombre[strlen(texteDEntree)];
-    while ((texteDEntree[i] == '1') || (texteDEntree[i] == '2') || (texteDEntree[i] == '3') || (texteDEntree[i] == '4') || (texteDEntree[i] == '5') || (texteDEntree[i] == '6') || (texteDEntree[i] == '7') || (texteDEntree[i] == '8') || (texteDEntree[i] == '9')) {
-        nombre[i] = texteDEntree[i];
-        i = i +1;
-    }
-    Direction direction = (Direction)texteDEntree[i];
-    unsigned int nbCaseEntree = atoi(nombre);
-    if (direction==G){
-        caseVoulue = nbCaseEntree - 1;
-    }
-    else if (direction==D){
-        caseVoulue = nbCaseEntree + 1;
-    }
-    else if (direction==H){
-        caseVoulue = nbCaseEntree - LAB_largeur(Laby);
-    }
-    else if (direction==B){
-        caseVoulue = nbCaseEntree + LAB_largeur(Laby);
-    }
-    return caseVoulue
+  switch (d) {
+  case H :
+    res = B;
+    break;
+  case B :
+    res = H;
+    break;
+  case G :
+    res = D;
+    break;
+  case D:
+    res = G;
+    break;
+  }
+  return res;
 }
 
+/**
+ * @brief convertis les cases données en type caseEtDirection.
+ * 
+ * @param une pile de cases à a parcourir.
+ *
+ * @return une liste représentant les cases et les directions à suivre.
+ */
+LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p) {
+  LDCD_ListeDeCaseEtDirection casesDirections = LDCD_liste();
+  unsigned int caseActuelle, casePrecedente;
+  Direction porteEntree, porteSortie;
+
+  caseActuelle = PDNNN_obtenirElement(p);
+  LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
+  LDCD_inserer(&casesDirections, CD_caseEtDirection(caseActuelle, CEN_positionPorteEnDirection(porteSortie)), 1);
+  PDNNN_depiler(&p);
+  while (!PDNNN_estVide(p)) {
+    casePrecedente = PDNNN_obtenirElement(p);
+    if (casePrecedente < caseActuelle) {
+      if (casePrecedente + 1 == caseActuelle) {
+	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, D), 1);
+      }
+      else {
+	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, B), 1);
+      }
+    }
+    else {
+      if (casePrecedente - 1 == caseActuelle) {
+	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, G), 1);
+      }
+      else {
+	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, H), 1);
+      }
+    }
+    PDNNN_depiler(&p);
+    caseActuelle = casePrecedente;
+  }
+  return casesDirections;
+}
+
+/**
+ * @brief convertis les cases et les directions en ordres.
+ * 
+ * @param une liste représentant les cases et les directions à suivre.
+ * @param le labyrinthe à explorer.
+ *
+ * @return une liste représentant les ordres à suivre.
+ */
+LDO_ListeDOrdre CEN_conversionDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby) {
+  LDO_ListeDOrdre ordres = LDO_liste();
+  Direction directionCaseActuelle, directionCasePrecedente, porteEntree, porteSortie;
+  unsigned int caseActuelle, iLecture, iEcriture;
+
+  iLecture = 1;
+  iEcriture = 1;
+  LDO_inserer(&ordres, AV, iEcriture);
+  LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
+  directionCasePrecedente = CEN_positionPorteEnDirection(porteEntree);
+  while (!LDCD_estVide(casesDirections)) {
+    directionCaseActuelle = CD_obtenirDirection(LDCD_obtenirElement(casesDirections, iLecture));
+    caseActuelle = CD_obtenirCase(LDCD_obtenirElement(casesDirections, iLecture));
+    iLecture = iLecture + 1;
+    CEN_choixOrdre(laby, directionCasePrecedente, directionCaseActuelle, caseActuelle, &ordres, &iEcriture);
+    directionCasePrecedente = directionCaseActuelle;
+  }
+  return ordres;
+}
 
 #endif

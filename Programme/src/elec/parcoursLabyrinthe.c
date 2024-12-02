@@ -1,3 +1,7 @@
+/**
+ * @file parcoursLabyrinthe.c
+ * @brief Spécifie comment parcourir le labyrinthe
+ */
 #include "Labyrinthe/pacoursLabyrinthe.h"
 #include "elec/capteurLigne.h"
 #include "elec/capteurObstacle.h"
@@ -54,6 +58,14 @@ PI_THREAD(lcd){
     return 0;
 }
 
+/**
+ * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation. obstacle permet grâce à un thread externe de detecter un obstacle face au robot. situation est actualisé pendant la progression du robot afin de mettre à jour l'écran lcd via un thread externe.
+ * 
+ * @param vitesseInput vitesse souhaité lors du parcours
+ * @param lcdHandleInput variable relative à l'écran lcd afin de l'actualisé au cours du parcours
+ * @param laListeDOrdres une liste d'ordres de type Ordre qui nous permettrons de parcourir le labyrinthe
+ *
+ */
 void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
   
   lcdHandle = lcdHandleInput;
@@ -67,26 +79,26 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
   unOrdre = obtenirElement(laListeDOrdres,i);
   while(unOrdre != .){
     switch (unOrdre){
-    case A:
-      while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
-	if(obstacle == 0){
-	  situation = 1;//avancer
-	  CM_avancer(vitesse, situation);
-	}
-	situation = 0;//intersection
+      case A:
+        while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+          }
+          situation = 0;//intersection
+        }
+        break;
+      case D:
+        situation = 2;//droite
+        CM_tourner(DROITE, vitesse, obstacle);
+        break;
+      case G:
+        situation = 3;//gauche
+        CM_tourner(GAUCHE, vitesse, obstacle);
+        break;
+      default:
+        break;   
       }
-      break;
-    case D:
-      situation = 2;//droite
-      CM_tourner(DROITE, vitesse, situation);
-      break;
-    case G:
-      situation = 3;//gauche
-      CM_tourner(GAUCHE, vitesse, situation);
-      break;
-    default:
-      break;   
-    }
     i=i+1;
     unOrdre = obtenirElement(laListeDOrdres,i);
   }

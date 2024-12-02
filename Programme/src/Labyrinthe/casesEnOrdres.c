@@ -144,7 +144,7 @@ Direction CEN_positionPorteEnDirection(Direction d) {
  *
  * @return une liste représentant les cases et les directions à suivre.
  */
-LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p) {
+LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnCasesEtDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p) {
   LDCD_ListeDeCaseEtDirection casesDirections = LDCD_liste();
   unsigned int caseActuelle, casePrecedente;
   Direction porteEntree, porteSortie;
@@ -185,7 +185,7 @@ LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnDirections(LAB_Labyrinthe laby,
  *
  * @return une liste représentant les ordres à suivre.
  */
-LDO_ListeDOrdre CEN_conversionDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby) {
+LDO_ListeDOrdre CEN_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby) {
   LDO_ListeDOrdre ordres = LDO_liste();
   Direction directionCaseActuelle, directionCasePrecedente, porteEntree, porteSortie;
   unsigned int caseActuelle, iLecture, iEcriture;

@@ -1,96 +1,80 @@
 \begin{algorithm}
-    \procedure{choixOrdre}
-        {\paramEntreeSortie{ordres : Liste<Ordre>} \paramEntree{ l : \Labyrinthe, directionCasePrecedente : Direction, directionCaseActuelle : Direction, caseActuelle : \nnn}}
-        {o : Ordre, directionsPossibles : Ensemble<Direction>, d : Direction, estIntersection : \booleen}
-        {
-            \sialorssinon{directionCasePrecedente = directionCaseActuelle}
-            {
-                \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)}
-                \affecter{estIntersection}{Vrai}
-                
-                \pourChaque{d}{directionsPossibles}
-                {
-                        \sialors{directionCaseActuelle = H}
-                            {
-                                \sialors{non(d = H ou d = B)}
-                                    {
-                                        \affecter{estIntersection}{Faux}
-                                    }
-                            }
-                        \sialors{directionCaseActuelle = B}
-                            {
-                                \sialors{non(d = H ou d = B)}
-                                    {
-                                        \affecter{estIntersection}{Faux}
-                                    }
-                            }
-                        \sialors{directionCaseActuelle = G}
-                            {
-                                \sialors{non(d = G ou d = D)}
-                                    {
-                                        \affecter{estIntersection}{Faux}
-                                    }
-                            }
-                            \sialors{directionCaseActuelle = D}
-                            {
-                                \sialors{non(d = G ou d = D)}
-                                    {
-                                        \affecter{estIntersection}{Faux}
-                                    }
-                            }
-                }
-                
-                \sialors{non estIntersection}
-                    {
-                        \instruction{ajouter(ordres, AV)}
-                    }
+  \procedure{choixOrdre}
+  {\paramEntreeSortie{ordres : Liste<Ordre>, iEcriture : \nnn} \paramEntree{ l : \Labyrinthe, directionCasePrecedente : Direction, directionCaseActuelle : Direction, caseActuelle : \nnn}}
+  {o : Ordre, directionsPossibles : Ensemble<Direction>, d : Direction, estIntersection : \booleen}
+  {
+    \sialorssinon{directionCasePrecedente = directionCaseActuelle}{
+      \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)}
+      \affecter{estIntersection}{Faux}
+      \pourChaque{d}{directionsPossibles}{
+        \cas{directionCaseActuelle}{
+          \clausegenerale{H}{
+            \sialors{non(d = H ou d = B)}{
+              \affecter{estIntersection}{Vrai}
             }
-            {
-                \sialors{directionCasePrecedente}
-                    {
-                        \sialors{directionCasePrecedente = H}
-                        {
-                            \sialorssinon{directionCaseActuelle = G}
-                                {
-                                    \affecter{o}{TG}
-                                }
-                                {
-                                    \affecter{o}{TD}
-                                }
-                        }
-                        \sialors{directionCasePrecedente = B}
-                        {
-                            \sialorssinon{directionCaseActuelle = D}
-                                {
-                                    \affecter{o}{TG}
-                                }
-                                {
-                                    \affecter{o}{TD}
-                                }
-                        }
-                        \sialors{directionCasePrecedente = G}
-                        {
-                            \sialorssinon{directionCaseActuelle = B}
-                                {
-                                    \affecter{o}{TG}
-                                }
-                                {
-                                    \affecter{o}{TD}
-                                }
-                        }
-                        \sialors{directionCasePrecedente = D}
-                        {
-                            \sialorssinon{directionCaseActuelle = H}
-                                {
-                                    \affecter{o}{TG}
-                                }
-                                {
-                                    \affecter{o}{TD}
-                                }
-                        }
-                    }
-                \instruction{ajouter(ordres, o)}
-                \instruction{ajouter(ordres, AV)}
+          }
+          \clausegenerale{B}{
+            \sialors{non(d = H ou d = B)}{
+              \affecter{estIntersection}{Vrai}
             }
+          }
+          \clausegenerale{G}{
+            \sialors{non(d = G ou d = D)}{
+              \affecter{estIntersection}{Vrai}
+            }
+          }
+          \clausegenerale{D}{
+            \sialors{non(d = G ou d = D)}{
+              \affecter{estIntersection}{Vrai}
+            }
+          }
         }
+      }
+      
+      \sialors{estIntersection}{
+        \instruction{inserer(ordres, AV, iEcriture)}
+        \affecter{iEcriture}{iEcriture + 1}
+      }
+    }
+    {
+      \cas{directionCasePrecedente}{
+        \clausegenerale{H}{
+          \sialorssinon{directionCaseActuelle = G}{
+            \affecter{o}{TG}
+          }
+          {
+            \affecter{o}{TD}
+          }
+        }
+        \clausegenerale{B}{
+          \sialorssinon{directionCaseActuelle = D}{
+            \affecter{o}{TG}
+          }
+          {
+            \affecter{o}{TD}
+          }
+        }
+        \clausegenerale{G}{
+          \sialorssinon{directionCaseActuelle = B}{
+            \affecter{o}{TG}
+          }
+          {
+            \affecter{o}{TD}
+          }
+        }
+        \clausegenerale{D}{
+          \sialorssinon{directionCaseActuelle = H}{
+            \affecter{o}{TG}
+          }
+          {
+            \affecter{o}{TD}
+          }
+        }
+      }
+      \instruction{inserer(ordres, o, iEcriture)}
+      \affecter{iEcriture}{iEcriture + 1}
+      \instruction{inserer(ordres, AV, iEcriture)}
+      \affecter{iEcriture}{iEcriture + 1}
+    }
+  }
 \end{algorithm}

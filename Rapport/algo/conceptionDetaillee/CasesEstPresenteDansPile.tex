@@ -1,23 +1,21 @@
 \begin{algorithme}
     \fonction{CasesEstPresenteDansPile}
-    {pileCase : Pile<noeud> , pile : Pile<noeud>}
+    {pileCase : \text{Pile<noeud>} , pile : \text{Pile<noeud>}}
     {\booleen}
-    {}
-    {estPresent : \booleen , pileCaseTemp : Pile<noeud> ,pileTemp : Pile<noeud>}
-    {   
+    {estPresent : \booleen , pileCaseTemp : \text{Pile<noeud>} , pileTemp : \text{Pile<noeud>}}
+    {
         \affecter{estPresent}{Faux}
-        \tantque{\non {estVide(pile)} \ou {estPresent = Vrai}}
+        \tantque{\non estVide(pile) \ou (estPresent = Vrai)}
             {
                 \sialorssinon{obtenirElement(pile) = obtenirElement(pileCase)}
                     {   
                         \affecter{pileCaseTemp}{CopiePile(pileCase)}
                         \affecter{pileTemp}{CopiePile(pile)}
                         
-                        \tantque{\non {estVide(pileCaseTemp)} \et {obtenirElement(pileTemp) = obtenirElement(pileCaseTemp)}}
+                        \tantque{\non estVide(pileCaseTemp) \et (obtenirElement(pileTemp) = obtenirElement(pileCaseTemp))}
                             {
                                 \instruction{dépiler(pileTemp)}
                                 \instruction{dépiler(pileCaseTemp)}
-
                             }
                         \sialors{estVide(pileCaseTemp)}
                             {
@@ -31,3 +29,4 @@
         \retourner{estPresent}
     }         
 \end{algorithme}
+

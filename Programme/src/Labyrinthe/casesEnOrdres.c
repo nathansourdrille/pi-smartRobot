@@ -1,9 +1,3 @@
-/**
- * @file casesENOrdres.h
- * @brief convertis les cases données en ordre pour le robot
- */
-
-
 #ifndef CASESENORDRES
 #define CASESENORDRES
 
@@ -20,16 +14,7 @@
 #include "../../include/Types/EnsembleDeDirection.h"
 
 
-/**
- * @brief Détermine l'ordre à choisir à une certaine position dans le labyrinthe.
- * 
- * @param laby [E] Le labyrinthe à explorer.
- * @param directionCasePrecedente [E] la direction de la case précédente.
- * @param directionCaseActuelle [E] la direction de la case actuelle.
- * @param caseActuelle [E] la case actuelle.
- * @param ordres [E/S] la liste des ordres à effectuer.
- */
-void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Direction directionCaseActuelle, unsigned int caseActuelle, LDO_ListeDOrdre *ordres, unsigned int *iEcriture) {
+void CEO_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Direction directionCaseActuelle, unsigned int caseActuelle, LDO_ListeDOrdre *ordres) {
   Ordre o;
   EDD_EnsembleDeDirection directionsPossibles;
   Direction d;
@@ -40,7 +25,7 @@ void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
     while (!(EDD_cardinalite(directionsPossibles) == 0)) {
       d = EDD_obtenirPremierElement(directionsPossibles);
       EDD_retirer(&directionsPossibles, d);
-      switch (d) {
+      switch (directionCaseActuelle) {
       case H :
 	if (!((d == H) || (d == B))) {
 	  estIntersection = true;
@@ -64,8 +49,7 @@ void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
       }
     }
     if (estIntersection) {
-      LDO_inserer(ordres, AV, *iEcriture);
-      *iEcriture = *iEcriture + 1;
+      LDO_inserer(ordres, AV, LDO_longueur(*ordres));
     }
   }
   else {
@@ -103,21 +87,13 @@ void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
       }
       break;
     }
-    LDO_inserer(ordres, o, *iEcriture);
-    *iEcriture = *iEcriture + 1;
-    LDO_inserer(ordres, o, *iEcriture);
-    *iEcriture = *iEcriture + 1;
+    LDO_inserer(ordres, o, LDO_longueur(*ordres));
+    LDO_inserer(ordres, AV, LDO_longueur(*ordres));
   }
 }
 
-/**
- * @brief renvoie la direction en fonction de la position de la porte.
- * 
- * @param la position de la porte de la porte.
- *
- * @return la direction.
- */
-Direction CEN_positionPorteEnDirection(Direction d) {
+
+Direction CEO_positionPorteEnDirection(Direction d) {
   Direction res;
 
   switch (d) {
@@ -137,21 +113,15 @@ Direction CEN_positionPorteEnDirection(Direction d) {
   return res;
 }
 
-/**
- * @brief convertis les cases données en type caseEtDirection.
- * 
- * @param une pile de cases à a parcourir.
- *
- * @return une liste représentant les cases et les directions à suivre.
- */
-LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnCasesEtDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p) {
+
+LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnCasesEtDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p) {
   LDCD_ListeDeCaseEtDirection casesDirections = LDCD_liste();
   unsigned int caseActuelle, casePrecedente;
   Direction porteEntree, porteSortie;
 
   caseActuelle = PDNNN_obtenirElement(p);
   LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
-  LDCD_inserer(&casesDirections, CD_caseEtDirection(caseActuelle, CEN_positionPorteEnDirection(porteSortie)), 1);
+  LDCD_inserer(&casesDirections, CD_caseEtDirection(caseActuelle, CEO_positionPorteEnDirection(porteSortie)), 1);
   PDNNN_depiler(&p);
   while (!PDNNN_estVide(p)) {
     casePrecedente = PDNNN_obtenirElement(p);
@@ -177,29 +147,21 @@ LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnCasesEtDirections(LAB_Labyrinth
   return casesDirections;
 }
 
-/**
- * @brief convertis les cases et les directions en ordres.
- * 
- * @param une liste représentant les cases et les directions à suivre.
- * @param le labyrinthe à explorer.
- *
- * @return une liste représentant les ordres à suivre.
- */
-LDO_ListeDOrdre CEN_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby) {
+
+LDO_ListeDOrdre CEO_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby) {
   LDO_ListeDOrdre ordres = LDO_liste();
   Direction directionCaseActuelle, directionCasePrecedente, porteEntree, porteSortie;
-  unsigned int caseActuelle, iLecture, iEcriture;
+  unsigned int caseActuelle, iLecture;
 
   iLecture = 1;
-  iEcriture = 1;
-  LDO_inserer(&ordres, AV, iEcriture);
+  LDO_inserer(&ordres, AV, LDO_longueur(ordres));
   LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
-  directionCasePrecedente = CEN_positionPorteEnDirection(porteEntree);
+  directionCasePrecedente = CEO_positionPorteEnDirection(porteEntree);
   while (!LDCD_estVide(casesDirections)) {
     directionCaseActuelle = CD_obtenirDirection(LDCD_obtenirElement(casesDirections, iLecture));
     caseActuelle = CD_obtenirCase(LDCD_obtenirElement(casesDirections, iLecture));
     iLecture = iLecture + 1;
-    CEN_choixOrdre(laby, directionCasePrecedente, directionCaseActuelle, caseActuelle, &ordres, &iEcriture);
+    CEO_choixOrdre(laby, directionCasePrecedente, directionCaseActuelle, caseActuelle, &ordres);
     directionCasePrecedente = directionCaseActuelle;
   }
   return ordres;

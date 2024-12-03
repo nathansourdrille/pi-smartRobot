@@ -29,7 +29,7 @@
  * @param caseActuelle [E] la case actuelle.
  * @param ordres [E/S] la liste des ordres à effectuer.
  */
-void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Direction directionCaseActuelle, unsigned int caseActuelle, LDO_ListeDOrdre *ordres, unsigned int *iEcriture); 
+void CEO_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Direction directionCaseActuelle, unsigned int caseActuelle, LDO_ListeDOrdre *ordres); 
 
 /**
  * @brief renvoie la direction en fonction de la position de la porte.
@@ -38,7 +38,7 @@ void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
  *
  * @return la direction.
  */
- Direction CEN_positionPorteEnDirection(Direction d);
+ Direction CEO_positionPorteEnDirection(Direction d);
 
 /**
  * @brief convertis les cases données en type caseEtDirection.
@@ -47,7 +47,7 @@ void CEN_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
  *
  * @return une liste représentant les cases et les directions à suivre.
  */
-LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p);
+LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p);
 
 /**
  * @brief convertis les cases et les directions en ordres.
@@ -57,6 +57,6 @@ LDCD_ListeDeCaseEtDirection CEN_conversionCasesEnDirections(LAB_Labyrinthe laby,
  *
  * @return une liste représentant les ordres à suivre.
  */
-LDO_ListeDOrdre CEN_conversionDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby);
+LDO_ListeDOrdre CEO_conversionDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby);
 
 #endif

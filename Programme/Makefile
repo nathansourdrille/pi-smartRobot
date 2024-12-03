@@ -77,9 +77,8 @@ compileElec:
 
 
 clean:
-	rm -rf $(BINDIR)/*
 	rm -rf $(TESTDIR)/*.o
-	rm -f $(DOCDIR)
+	rm -f $(DOCDIR)/*
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o

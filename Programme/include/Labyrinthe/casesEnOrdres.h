@@ -11,7 +11,7 @@
 #include <assert.h>
 #include <stdbool.h>
 #include "Types/Ordre.h"
-#include "Types/Directions.h"
+#include "Types/Direction.h"
 #include "Types/caseEtDirection.h"
 #include "Types/labyrinthe.h"
 #include "Types/PileDeNNN.h"
@@ -47,7 +47,7 @@ void CEO_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
  *
  * @return une liste représentant les cases et les directions à suivre.
  */
-LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p);
+LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnCasesEtDirections(LAB_Labyrinthe laby, PDNNN_PileDeNNN p);
 
 /**
  * @brief convertis les cases et les directions en ordres.
@@ -57,6 +57,6 @@ LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnDirections(LAB_Labyrinthe laby,
  *
  * @return une liste représentant les ordres à suivre.
  */
-LDO_ListeDOrdre CEO_conversionDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby);
+LDO_ListeDOrdre CEO_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirection casesDirections, LAB_Labyrinthe laby);
 
 #endif

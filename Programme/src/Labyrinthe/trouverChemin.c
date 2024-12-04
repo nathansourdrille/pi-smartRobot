@@ -53,34 +53,6 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
 
 
 /**
- * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
- * 
- * @param laby [E] Le labyrinthe à analyser.
- * 
- * @return Une pile représentant le chemin le plus court.
- * 
- * @pre
- * - Le labyrinthe `laby` doit être correctement initialisé.
- */
-PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby){
-  unsigned int premiereCase = CD_obtenirCase(LAB_caseDEntree(laby));
-  EDPDNNN_EnsembleDePileDeNNN cheminsPossibles = EDPDNNN_ensemble();;
-  PDNNN_PileDeNNN cheminLeplusCourt = PDNNN_pile();
-
-  PDNNN_PileDeNNN cheminCourant = PDNNN_pile();
-  PDNNN_empiler(&cheminCourant,premiereCase);
-
-  // attentio a bien definir ce qu'est un cheminLePlusCourt car on connait pas son type 
-  TC_trouverLesChemins(laby,&cheminCourant,&cheminsPossibles);
-  cheminLePlusCourt = TC_comparaisonChemins(cheminsPossibles);
-  return cheminLePlusCourt;
-}
-
-
-
-
-
-/**
  * @brief Compare les chemins possibles pour déterminer le plus court.
  * 
  * @param cheminsPossibles [E] L'ensemble des chemins à comparer.
@@ -110,4 +82,32 @@ PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibl
     }
   }
   return plusPetitePile;
+}
+
+
+
+
+
+/**
+ * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
+ * 
+ * @param laby [E] Le labyrinthe à analyser.
+ * 
+ * @return Une pile représentant le chemin le plus court.
+ * 
+ * @pre
+ * - Le labyrinthe `laby` doit être correctement initialisé.
+ */
+PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby){
+  unsigned int premiereCase = CD_obtenirCase(LAB_caseDEntree(laby));
+  EDPDNNN_EnsembleDePileDeNNN cheminsPossibles = EDPDNNN_ensemble();;
+  PDNNN_PileDeNNN cheminLePlusCourt = PDNNN_pile();
+
+  PDNNN_PileDeNNN cheminCourant = PDNNN_pile();
+  PDNNN_empiler(&cheminCourant,premiereCase);
+
+  // attentio a bien definir ce qu'est un cheminLePlusCourt car on connait pas son type 
+  TC_trouverLesChemins(laby,&cheminCourant,&cheminsPossibles);
+  cheminLePlusCourt = TC_comparaisonChemins(cheminsPossibles);
+  return cheminLePlusCourt;
 }

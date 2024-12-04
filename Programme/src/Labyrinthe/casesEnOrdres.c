@@ -49,7 +49,7 @@ void CEO_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
       }
     }
     if (estIntersection) {
-      LDO_inserer(ordres, AV, LDO_longueur(*ordres));
+      LDO_inserer(ordres, AV, LDO_longueur(*ordres) + 1);
     }
   }
   else {
@@ -87,8 +87,8 @@ void CEO_choixOrdre(LAB_Labyrinthe laby, Direction directionCasePrecedente, Dire
       }
       break;
     }
-    LDO_inserer(ordres, o, LDO_longueur(*ordres));
-    LDO_inserer(ordres, AV, LDO_longueur(*ordres));
+    LDO_inserer(ordres, o, LDO_longueur(*ordres) + 1);
+    LDO_inserer(ordres, AV, LDO_longueur(*ordres) + 1);
   }
 }
 
@@ -154,7 +154,7 @@ LDO_ListeDOrdre CEO_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirect
   unsigned int caseActuelle, iLecture;
 
   iLecture = 1;
-  LDO_inserer(&ordres, AV, LDO_longueur(ordres));
+  LDO_inserer(&ordres, AV, LDO_longueur(ordres) + 1);
   LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
   directionCasePrecedente = CEO_positionPorteEnDirection(porteEntree);
   while (!LDCD_estVide(casesDirections)) {

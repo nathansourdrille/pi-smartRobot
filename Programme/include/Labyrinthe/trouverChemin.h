@@ -29,18 +29,6 @@
 void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPDNNN_EnsembleDePileDeNNN *cheminsPossibles);
 
 /**
- * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
- * 
- * @param laby [E] Le labyrinthe à analyser.
- * 
- * @return Une pile représentant le chemin le plus court.
- * 
- * @pre
- * - Le labyrinthe `laby` doit être correctement initialisé.
- */
-PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby);
-
-/**
  * @brief Compare les chemins possibles pour déterminer le plus court.
  * 
  * @param cheminsPossibles [E] L'ensemble des chemins à comparer.
@@ -51,5 +39,17 @@ PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby);
  * - `cheminsPossibles` doit contenir au moins un chemin valide.
  */
 PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibles);
+
+/**
+ * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
+ * 
+ * @param laby [E] Le labyrinthe à analyser.
+ * 
+ * @return Une pile représentant le chemin le plus court.
+ * 
+ * @pre
+ * - Le labyrinthe `laby` doit être correctement initialisé.
+ */
+PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby);
 
 #endif

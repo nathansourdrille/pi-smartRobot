@@ -1,11 +1,14 @@
-\begin{algorithm}
-  \procedure{choixOrdre}
-  {\paramEntreeSortie{ordres : Liste<Ordre>, iEcriture : \nnn} \paramEntree{ l : \Labyrinthe, directionCasePrecedente : Direction, directionCaseActuelle : Direction, caseActuelle : \nnn}}
-  {o : Ordre, directionsPossibles : Ensemble<Direction>, d : Direction, estIntersection : \booleen}
+\begin{algorithme}
+\procedure{choixOrdre}
+  {\paramEntreeSortie{ordres : Liste<Ordre>, iEcriture : \nnn}, 
+   \paramEntree{l : \Labyrinthe, directionCasePrecedente, directionCaseActuelle : Direction, \\ 
+   caseActuelle : \nnn}}
+  {o : Ordre, directionsPossibles : Ensemble<Direction>, \\
+   d : Direction, estIntersection : \booleen}
   {
     \sialorssinon{directionCasePrecedente = directionCaseActuelle}{
-      \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)}
-      \affecter{estIntersection}{Faux}
+      \affecter{directionsPossibles}{obtenirDirectionsPossibles(l, caseActuelle)} \\
+      \affecter{estIntersection}{Faux} \\
       \pourChaque{d}{directionsPossibles}{
         \cas{directionCaseActuelle}{
           \clausegenerale{H}{
@@ -32,7 +35,7 @@
       }
       
       \sialors{estIntersection}{
-        \instruction{inserer(ordres, AV, iEcriture)}
+        \instruction{inserer(ordres, AV, iEcriture)} \\
         \affecter{iEcriture}{iEcriture + 1}
       }
     }
@@ -71,10 +74,11 @@
           }
         }
       }
-      \instruction{inserer(ordres, o, iEcriture)}
-      \affecter{iEcriture}{iEcriture + 1}
-      \instruction{inserer(ordres, AV, iEcriture)}
+      \instruction{inserer(ordres, o, iEcriture)} \\
+      \affecter{iEcriture}{iEcriture + 1} \\
+      \instruction{inserer(ordres, AV, iEcriture)} \\
       \affecter{iEcriture}{iEcriture + 1}
     }
   }
-\end{algorithm}
+\end{algorithme}
+

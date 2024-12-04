@@ -1,7 +1,12 @@
+
+#include <stdbool.h> 
+#include <stddef.h>  
+#include <assert.h>
 #include <errno.h>
+#include <stdlib.h>
 #include "Types/ListeChaineeDeNNN.h"
 #include "Types/MatriceDAdjacence.h"
-#include <stdlib.h>
+
 
 MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){
   MDA_MatriceDAdjacence uneMatrice;

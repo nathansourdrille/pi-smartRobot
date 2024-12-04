@@ -6,31 +6,20 @@
 #include "Types/ListeChaineeDeDirection.h"
 #include "Types/Direction.h"
 
-/**
- * @brief Crée une liste chaînée vide.
- * @return Une liste chaînée vide.
- */
+
 LCDD_ListeChaineeDeDirection LCDD_listeVide(){
 	errno=0;
 	return NULL;
 }
 
 
-/**
- * @brief Vérifie si une liste chaînée est vide.
- * @param uneListe [E] La liste chaînée à vérifier.
- * @return `true` si la liste est vide, `false` sinon.
- */
+
 bool LCDD_estVide(LCDD_ListeChaineeDeDirection uneListe){
 	errno=0;
 	return uneListe == NULL;
 }
 
-/**
- * @brief Ajoute un élément à la tête de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param element [E] L'élément de type Direction à ajouter.
- */
+
 void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 		LCDD_ListeChaineeDeDirection pNoeud = (LCDD_ListeChaineeDeDirection)malloc(sizeof(LCDD_Noeud));
 	if (pNoeud!=NULL){
@@ -44,56 +33,32 @@ void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 	}
 }
 
-/**
- * @brief Obtient l'élément stocké dans le premier nœud de la liste.
- * @param uneListe [E] La liste chaînée.
- * @return L'élément du premier nœud (de type Direction).
- * @pre La liste ne doit pas être vide.
- */
+
 Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ 
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
 	return uneListe->element;
 }
 
-/**
- * @brief Remplace l'élément du premier nœud de la liste.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param element [E] Le nouvel élément à stocker (de type Direction).
- * @pre La liste ne doit pas être vide.
- */
+
 void LCDD_fixerElement(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
-/**
- * @brief Obtient la liste chaînée suivante.
- * @param uneListe [E] La liste chaînée.
- * @return La liste chaînée suivante.
- * @pre La liste ne doit pas être vide.
- */
+
 LCDD_ListeChaineeDeDirection LCDD_obtenirListeSuivante(LCDD_ListeChaineeDeDirection uneListe){ 
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
 	return uneListe->listeSuivante;
 }
-/**
- * @brief Fixe le nœud suivant de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
- * @pre La liste ne doit pas être vide.
- */
+
 void LCDD_fixerListeSuivante(LCDD_ListeChaineeDeDirection *uneListe, LCDD_ListeChaineeDeDirection nelleSuite){ 
 	assert(!LCDD_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
 }
-/**
- * @brief Supprime le premier nœud de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @pre La liste ne doit pas être vide.
- */
+
 void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe){
 	LCDD_ListeChaineeDeDirection temp;
 	assert(!LCDD_estVide(*uneListe));
@@ -102,10 +67,7 @@ void LCDD_supprimerTete(LCDD_ListeChaineeDeDirection *uneListe){
 	*uneListe = LCDD_obtenirListeSuivante(*uneListe);
 	free(temp);
 }
-/**
- * @brief Supprime tous les nœuds de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- */
+
 void LCDD_supprimer(LCDD_ListeChaineeDeDirection *uneListe){
 	errno=0;
 	if (!LCDD_estVide(*uneListe)){

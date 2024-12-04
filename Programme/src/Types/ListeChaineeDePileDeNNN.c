@@ -3,32 +3,21 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
+#include "Types/PildeDeNNN.h"
 #include "Types/ListeChaineeDePileDeNNN.h"
 
-/**
- * @brief Crée une liste chaînée vide.
- * @return Une liste chaînée vide.
- */
+
 LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_listeVide(){
 	errno=0;
 	return NULL;
 }
 
-/**
- * @brief Vérifie si une liste chaînée est vide.
- * @param uneListe [E] La liste chaînée à vérifier.
- * @return `true` si la liste est vide, `false` sinon.
- */
+
 bool LCDPDNNN_estVide(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){
 	errno=0;
 	return uneListe == NULL;
 }
 
-/**
- * @brief Ajoute une pile à la tête de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param element [E] La pile à ajouter (de type `PDNNN_PileDeNNN`).
- */
 
 void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element){
 	LCDPDNNN_ListeChaineeDePileDeNNN pNoeud = (LCDPDNNN_ListeChaineeDePileDeNNN)malloc(sizeof(LCDPDNNN_Noeud));
@@ -43,55 +32,31 @@ void LCDPDNNN_ajouter(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNN
 	}
 }
 
-/**
- * @brief Obtient la pile stockée dans le premier nœud de la liste.
- * @param uneListe [E] La liste chaînée.
- * @return La pile du premier nœud (de type `PDNNN_PileDeNNN`).
- * @pre La liste ne doit pas être vide.
- */
-PDNNN_PileDeNNN LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ /* assert : estVide(uneListe) */
+
+PDNNN_PileDeNNN LCDPDNNN_obtenirElement(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ 
 	assert(!LCDPDNNN_estVide(uneListe));
 	errno=0;
 	return uneListe->element;
 }
-/**
- * @brief Remplace la pile du premier nœud de la liste.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param element [E] La nouvelle pile à stocker (de type `PDNNN_PileDeNNN`).
- * @pre La liste ne doit pas être vide.
- */
-void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element){ /* assert : estVide(uneListe) */
+
+void LCDPDNNN_fixerElement(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, PDNNN_PileDeNNN element){ 
 	assert(!LCDPDNNN_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->element = element;
 }
-/**
- * @brief Obtient la liste chaînée suivante.
- * @param uneListe [E] La liste chaînée.
- * @return La liste chaînée suivante.
- * @pre La liste ne doit pas être vide.
- */
-LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_obtenirListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ /* assert : estVide(uneListe) */
+
+LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_obtenirListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN uneListe){ 
 	assert(!LCDPDNNN_estVide(uneListe));
 	errno=0;
 	return uneListe->listeSuivante;
 }
-/**
- * @brief Fixe le nœud suivant de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
- * @pre La liste ne doit pas être vide.
- */
+
 void LCDPDNNN_fixerListeSuivante(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe, LCDPDNNN_ListeChaineeDePileDeNNN nelleSuite){ /* assert : estVide(uneListe) */
 	assert(!LCDPDNNN_estVide(*uneListe));
 	errno=0;
 	(*uneListe)->listeSuivante = nelleSuite;
 }
-/**
- * @brief Supprime le premier nœud de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- * @pre La liste ne doit pas être vide.
- */
+
 void LCDPDNNN_supprimerTete(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){ /* assert : estVide(uneListe) */
 	LCDPDNNN_ListeChaineeDePileDeNNN temp;
 	assert(!LCDPDNNN_estVide(*uneListe));
@@ -101,10 +66,7 @@ void LCDPDNNN_supprimerTete(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){ /* asse
 	free(temp);
 }
 
-/**
- * @brief Supprime tous les nœuds de la liste chaînée.
- * @param uneListe [E/S] Pointeur vers la liste chaînée.
- */
+
 void LCDPDNNN_supprimer(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){
 	errno=0;
 	if (!LCDPDNNN_estVide(*uneListe)){

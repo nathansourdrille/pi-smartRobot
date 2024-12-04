@@ -1,6 +1,8 @@
 #ifndef __PARCOURSLABYRINTHE__
 #define __PARCOURSLABYRINTHE__
 
-void PL_parcoursLabyrinthe (laListeDOrdres : Liste<Ordre>);
+#include "Types/ListeDOrdre.h"
+
+void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdre laListeDOrdres);
 
 #endif

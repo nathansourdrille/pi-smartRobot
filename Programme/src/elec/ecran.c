@@ -18,8 +18,9 @@
 #include <time.h>
 #include <string.h>
 #include <stdint.h>
+#include <lcd.h>
 
-#include "elec/lcd.h"
+#include "elec/ecran.h"
 
 //constante LCD
 
@@ -48,7 +49,7 @@ int LCD_initLcd(){//Initialisation de l'ecran LCD
 
     pcf8574Setup(AF_BASE,0x27); //pcf8574 I2C address
     
-    lcdHandle = lcdInit (2, 16, 4, AF_RS, AF_E, AF_DB4,AF_DB5,AF_DB6,AF_DB7, 0,0,0,0) ;
+    lcdHandle = lcdInit(2, 16, 4, AF_RS, AF_E, AF_DB4,AF_DB5,AF_DB6,AF_DB7, 0,0,0,0) ;
     
     if (lcdHandle < 0)
     {

@@ -2,8 +2,18 @@
  * @file capteurObstacle.c
  * @brief Spécifie les fonctions relative à la détection d'un mur devant le robot.
  */
-
-#include "elec/capteurobstacle.h" 
+ 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <errno.h>
+#include <linux/input.h>
+#include <wiringPi.h>
+#include <softPwm.h>
+#include <sys/time.h> 
+#include "elec/capteurObstacle.h" 
 #include "elec/setup.h"
 
 /**
@@ -19,7 +29,7 @@ float CO_distanceMesure()
 	float dis;  
 
 	digitalWrite(Trig, LOW);  
-	delayMicroseconds(2);  BUZZ
+	delayMicroseconds(2);
 
 	digitalWrite(Trig, HIGH);  //produce a pulse
 	delayMicroseconds(10); 

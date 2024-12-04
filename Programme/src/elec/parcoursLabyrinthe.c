@@ -1,14 +1,11 @@
-/**
- * @file parcoursLabyrinthe.c
- * @brief Spécifie comment parcourir le labyrinthe
- */
-#include "Labyrinthe/pacoursLabyrinthe.h"
+#include "elec/parcoursLabyrinthe.h"
 #include "elec/capteurLigne.h"
 #include "elec/capteurObstacle.h"
 #include "elec/buzz.h"
 #include "elec/codeMoteur.h"
-#include "elec/lcd.h"
+#include "elec/ecran.h"
 #include "elec/setup.h"
+#include "Types/Ordre.h"
 
 int obstacle = 0;//obstacle devant?
 float distance = 0;//distance mesurer par les capteurs ultrason
@@ -36,7 +33,7 @@ PI_THREAD(lcd){
     while(1){
       if(obstacle == 1){
         distance = CO_distanceMesure();
-        LCD_afficherArretUrgence(lcdHandle,distance);
+        LCD_afficherArretUrgence(lcdHandle);
       }
       else if(situation == 4){
         LCD_afficherFin(lcdHandle);
@@ -66,7 +63,7 @@ PI_THREAD(lcd){
  * @param laListeDOrdres une liste d'ordres de type Ordre qui nous permettrons de parcourir le labyrinthe
  *
  */
-void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres : Liste<Ordre>){
+void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdre laListeDOrdres){
   
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;
@@ -74,12 +71,12 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
   piThreadCreate(arretDUrgence);
   piThreadCreate(lcd);
 
-  ordre unOrdre;
+  Ordre unOrdre;
   unsigned int i = 1;
-  unOrdre = obtenirElement(laListeDOrdres,i);
+  unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   while(i <= LDO_longueur(laListeDOrdres)){
     switch (unOrdre){
-      case A:
+      case AV:
         while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
           if(obstacle == 0){
             situation = 1;//avancer
@@ -88,11 +85,11 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
           situation = 0;//intersection
         }
         break;
-      case D:
+      case TD:
         situation = 2;//droite
         CM_tourner(DROITE, vitesse, obstacle);
         break;
-      case G:
+      case TG:
         situation = 3;//gauche
         CM_tourner(GAUCHE, vitesse, obstacle);
         break;
@@ -100,7 +97,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
         break;   
       }
     i=i+1;
-    unOrdre = obtenirElement(laListeDOrdres,i);
+    unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   }
   situation = 4;//fin du parcours
   SET_setupMoteur(0,0,1,1,0);

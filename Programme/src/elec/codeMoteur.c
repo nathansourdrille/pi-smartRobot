@@ -4,7 +4,8 @@
  */
 
 #include "elec/setup.h"
-#include "elec/codemoteur.h"
+#include "elec/codeMoteur.h"
+#include "elec/capteurLigne.h"
 
 /**
  * @brief CM_rotation permet au robot d'effectuer une rotation sur lui-même
@@ -29,7 +30,7 @@ void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 	}
 	int stop = 0;
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
-		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+		SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
 	vitesseMoteurD = 0;
@@ -63,12 +64,12 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 	}
 	int stop = 0;
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
-		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+		SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 	}
 	vitesseMoteurG = 0;
 	vitesseMoteurD = 0;
 	stop = 1;
-	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+	SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
 }
 
 
@@ -99,8 +100,8 @@ void CM_avancer(int vitesse, int obstacle) {
   int avanceMoteurD = 1;
   int stop = 0;
   Sens sensRedressage;
-  CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
-  if (seRedresser() == 1) {
+  SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+  if (CL_seRedresser() == 1) {
     if (capteurG == 1) {
       sensRedressage = GAUCHE;
     }

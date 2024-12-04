@@ -4,25 +4,20 @@
     \tadNom{caseEtDirection}
     \tadDependances{NNN, Direction}
     
-    \begin{tadOperations}
         \tadOperation{creerCaseEtDirection}{\tadDeuxParams{\nnn}{Direction}}{\tadUnParam{caseEtDirection}}
         \tadOperationAvecPreconditions{fixerCase}{\tadDeuxParams{caseEtDirection}{NNN}}{\tadUnParam{caseEtDirection}}
-        \tadOperationAvecPreconditions{fixerDirection}{\tadDeuxParams{caseEtDirection}{Direction}}{\tadUnParam{caseEtDirection}}
+        \tadOperation{fixerDirection}{\tadDeuxParams{caseEtDirection}{Direction}}{\tadUnParam{caseEtDirection}}
         \tadOperation{obtenirCase}{\tadUnParam{caseEtDirection}}{\tadUnParam{NNN}}
         \tadOperation{obtenirDirection}{\tadUnParam{caseEtDirection}}{\tadUnParam{Direction}}
-    \end{tadOperations}
 
-    \begin{tadSemantiques}
         \tadSemantique{creerCaseEtDirection}{Créer un objet de type caseEtDirection.}
         \tadSemantique{fixerCase}{Attribue une case à un objet de type caseEtDirection.}
         \tadSemantique{fixerDirection}{Attribue une direction à un objet de type caseEtDirection.}
         \tadSemantique{obtenirCase}{Renvoie la case associée à un objet de type caseEtDirection.}
         \tadSemantique{obtenirDirection}{Renvoie la direction associée à un objet de type caseEtDirection.}
-    \end{tadSemantiques}
 
-    \begin{tadPreconditions}
-        \tadPrecondition{fixerCase}{cd, c \in \text{caseEtDirection}, c \leq \text{largeur}(labyrinthe)^2}
-        \tadPrecondition{fixerDirection}{cd, d \in \text{caseEtDirection}, d \in \text{Direction}}
-    \end{tadPreconditions}
+        \tadPrecondition{fixerCase}{\(c \leq largeur(l)^2\)}
+
 \end{tad}
 
+ 

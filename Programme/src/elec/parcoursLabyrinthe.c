@@ -77,7 +77,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, laListeDOrdres
   ordre unOrdre;
   unsigned int i = 1;
   unOrdre = obtenirElement(laListeDOrdres,i);
-  while(unOrdre != .){
+  while(i <= LDO_longueur(laListeDOrdres)){
     switch (unOrdre){
       case A:
         while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){

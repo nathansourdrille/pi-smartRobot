@@ -8,15 +8,15 @@
  * @def BUZZ
  * Le port physique de la raspberry associer au buzzer
 */
-#define BUZZ 40
+#define BUZZ 20
 /**
  * @def Trig
  * Le port physique de la raspberry lié à la variable trig du capteur d'obstacle
  * @def Echo
  * Le port physique de la raspberry lié à la variable echo du capteur d'obstacle
 */
-#define  Trig    18  
-#define  Echo    16 
+#define  Trig 24  
+#define  Echo 23 
 /**
  * @def moteurEnG
  * Le port physique de la raspberry permettant d'activer le moteur gauche
@@ -31,12 +31,12 @@
   * @def moteurDb2
  * Le port physique de la raspberry permettant de faire reculer le moteur droit
 */
-#define moteurEnG 35
-#define moteurEnD 32
-#define moteurGb1 7 //avancer
-#define moteurGb2 11
-#define moteurDb1 13//avancer
-#define moteurDb2 21
+#define moteurEnG 19
+#define moteurEnD 12
+#define moteurGb1 4 //avancer
+#define moteurGb2 17
+#define moteurDb1 27 //avancer
+#define moteurDb2 9
 /**
  * @def capteurAv
  * Le port physique de la raspberry associer au capteur de ligne avant
@@ -47,10 +47,10 @@
   * @def capteurAr
  * Le port physique de la raspberry associer au capteur de ligne arriere
 */
-#define capteurAv 29
-#define capteurD 33
-#define capteurG 37
-#define capteurAr 31
+#define capteurAv 5
+#define capteurD 13
+#define capteurG 26
+#define capteurAr 6
 
 void SET_setupBranchement();
 void SET_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop);

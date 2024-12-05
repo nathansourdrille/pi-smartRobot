@@ -5,7 +5,7 @@
 
 #include "Types/ListeDeCDC.h"
 
-LDCDC_ListeDeCDC gestionDuFichier(char* pathFichier){  // 1er element de la liste = longeur , 2eme element = case d'entree + direction , 3eme element = case de sortie et direction , le retes = liaisons cases 
+LDCDC_ListeDeCDC GF_gestionDuFichier(char* pathFichier){  // 1er element de la liste = longeur , 2eme element = case d'entree + direction , 3eme element = case de sortie et direction , le retes = liaisons cases 
 
     char* modeDOuverture = "r";
     FILE* fichier = fopen(pathFichier,modeDOuverture);

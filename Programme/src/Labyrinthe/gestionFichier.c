@@ -2,41 +2,90 @@
 #include <stdio.h>
 #include <errno.h>
 #include <stdbool.h>
-
+#include <string.h>
+#include "gestionFichier.h"
 #include "Types/ListeDeCDC.h"
+#include "Types/Direction.h"
 
-LDCDC_ListeDeCDC GF_gestionDuFichier(char* pathFichier){  // 1er element de la liste = longeur , 2eme element = case d'entree + direction , 3eme element = case de sortie et direction , le retes = liaisons cases 
+void GF_gestionDuFichier(char* nomFichier, unsigned int *largeur, unsigned int* caseEntree, unsigned int *caseSortie, Direction *directionPorteEntree, Direction *directionPorteSortie, LDCDC_ListeDeCDC *listeLiaisons){
+  char* modeDOuverture = "r";
+  FILE* fichier = fopen(nomFichier,modeDOuverture);
 
-    char* modeDOuverture = "r";
-    FILE* fichier = fopen(pathFichier,modeDOuverture);
+  unsigned int val = 0;
+  unsigned int i = 1;
+  char* unCar="";
+  int nombreDeCaractereMaxAlire = 30;
+  char* point = ".";
+  if (fichier != NULL){
 
-    int nombreDeCaractèreMaxAlire = 50;
-    char* point = ".";
-    if (fichier != NULL){
+    char chaine[30] ="";
+    bool EstunPoint = false;
+    
+    fgets(chaine,nombreDeCaractereMaxAlire,fichier);
+    *largeur = (unsigned int)atoi(chaine);
 
-        char* chaine ="";
-        bool EstunPoint = true;
-        LDCDC_ListeDeCDC listeDeLiaisonDeCase = LDCDC_liste();
-
-        while (fgets(chaine,nombreDeCaractèreMaxAlire,fichier) != NULL || !(EstunPoint)){ // NULL quand il n'y a plus de ligne 
-
-            if (chaine == point){
-                EstunPoint = true;
-            }
-            else {
-                // possibilité de rajouté un post traitement de la chaine à voir ce que l'on a en sortie 
-                LDCDC_inserer(&listeDeLiaisonDeCase,chaine,LDCDC_longueur(listeDeLiaisonDeCase)+1);
-            }
-        }
-        fclose(fichier);
-        return listeDeLiaisonDeCase;
+    fgets(chaine,nombreDeCaractereMaxAlire,fichier);
+    while (!(chaine[i] == 'D' || chaine[i] == 'G' || chaine[i] == 'H' || chaine[i] == 'B' )){
+      *unCar = chaine[i];
+      val = val*10 + (unsigned int)atoi(unCar);
+      i++;
     }
-    else{
-        errno = 1;
-        printf("fichier vide ou inexistant");
-        LDCDC_ListeDeCDC listeDeLiaisonDeCase = LDCDC_liste();
-        return listeDeLiaisonDeCase;
+    *caseEntree = val;
+    switch (chaine[i]){
+	case 'D':
+	  *directionPorteEntree = D;
+	  break;
+	case 'G':
+	  *directionPorteEntree = G;
+	  break;
+	case 'H':
+	  *directionPorteEntree = H;
+	  break;
+	case 'B':
+	  *directionPorteEntree = B;
+	  break;
+      }
+    
+    val = 0;
+    i=1;
+    
+    fgets(chaine,nombreDeCaractereMaxAlire,fichier);
+    while (!(chaine[i] == 'D' || chaine[i] == 'G' || chaine[i] == 'H' || chaine[i] == 'B' )){
+      *unCar = chaine[i];
+      val = val*10 + (unsigned int)atoi(unCar);
+      i++;
     }
+    *caseSortie = val;
+    switch (chaine[i]){
+	case 'D':
+	  *directionPorteSortie = D;
+	  break;
+	case 'G':
+	  *directionPorteSortie = G;
+	  break;
+	case 'H':
+	  *directionPorteSortie = H;
+	  break;
+	case 'B':
+	  *directionPorteSortie = B;
+	  break;
+    }
+	  
+
+    while (fgets(chaine,nombreDeCaractereMaxAlire,fichier) != NULL && !(EstunPoint)){
+      if (!strcmp(chaine,point)){
+	EstunPoint = true;
+      }
+      else {
+	LDCDC_inserer(listeLiaisons,chaine,LDCDC_longueur(*listeLiaisons)+1);
+      }
+    }
+    fclose(fichier);
+  }
+  else{
+    errno = 1;
+    printf("fichier vide ou inexistant");
+  }
 }
 
 

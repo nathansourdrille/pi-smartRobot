@@ -15,4 +15,3 @@ LDO_ListeDOrdre resolution(LAB_Labyrinthe laby){
   LDO_ListeDOrdre ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);
   return ordres;
 }
-    

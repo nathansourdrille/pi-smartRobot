@@ -4,7 +4,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include "caseEtDirection.h"
-#include "../../include/Types/ListeChaineeDeCaseEtDirection.h"
+#include "Types/ListeChaineeDeCaseEtDirection.h"
 
 
 LCDCD_ListeChaineeDeCaseEtDirection LCDCD_listeVide() {

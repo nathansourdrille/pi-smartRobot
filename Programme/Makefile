@@ -57,14 +57,14 @@ $(TESTS)/%.%:
 compileTypes: 
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
 	for file in $(shell ls $(TYPESDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o src/pointO/$${file%.c}.o;\
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
 	done 
 
-	
+
 compileLaby: 
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
 	for file in $(shell ls $(LabyDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o src/pointO/$${file%.c}.o;\
+		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
 	done 
 # compilation generalisee cf derniere page de cours 
 
@@ -78,7 +78,7 @@ compileElec:
 
 clean:
 	rm -rf $(TESTDIR)/*.o
-	rm -f $(DOCDIR)/*
+	rm -rf $(DOCDIR)/*
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o

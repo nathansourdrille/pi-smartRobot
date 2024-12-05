@@ -4,8 +4,8 @@
 #include <errno.h>
 #include <stdlib.h>
 #include "Types/caseEtDirection.h"
-#include "Types/ListesChaineeDeCaseEtDirection.h"
-#include "../../include/Types/ListeDeCaseEtDirection.h" 
+#include "Types/ListeChaineeDeCaseEtDirection.h"
+#include "Types/ListeDeCaseEtDirection.h" 
 
 
 LDCD_ListeDeCaseEtDirection LDCD_liste() {

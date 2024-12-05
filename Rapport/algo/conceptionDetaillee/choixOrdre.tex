@@ -1,8 +1,8 @@
 \begin{algorithme}
 \procedure{choixOrdre}
-  {\paramEntreeSortie{ordres : Liste<Ordre>, iEcriture : \nnn}, 
-   \paramEntree{l : \Labyrinthe, directionCasePrecedente, directionCaseActuelle : Direction, \\ 
-   caseActuelle : \nnn}}
+	{\paramEntreeSortie{ordres : Liste<Ordre>, iEcriture : \\\naturelNonNul}, 
+   \paramEntree{l : \Labyrinthe, directionCasePrecedente, \\directionCaseActuelle : Direction, 
+   caseActuelle : \naturelNonNul}}
   {o : Ordre, directionsPossibles : Ensemble<Direction>, \\
    d : Direction, estIntersection : \booleen}
   {
@@ -11,22 +11,22 @@
       \affecter{estIntersection}{Faux} \\
       \pourChaque{d}{directionsPossibles}{
         \cas{directionCaseActuelle}{
-          \clausegenerale{H}{
+          \casclausegenerale{H}{
             \sialors{non(d = H ou d = B)}{
               \affecter{estIntersection}{Vrai}
             }
           }
-          \clausegenerale{B}{
+          \casclausegenerale{B}{
             \sialors{non(d = H ou d = B)}{
               \affecter{estIntersection}{Vrai}
             }
           }
-          \clausegenerale{G}{
+          \casclausegenerale{G}{
             \sialors{non(d = G ou d = D)}{
               \affecter{estIntersection}{Vrai}
             }
           }
-          \clausegenerale{D}{
+          \casclausegenerale{D}{
             \sialors{non(d = G ou d = D)}{
               \affecter{estIntersection}{Vrai}
             }
@@ -41,7 +41,7 @@
     }
     {
       \cas{directionCasePrecedente}{
-        \clausegenerale{H}{
+        \casclausegenerale{H}{
           \sialorssinon{directionCaseActuelle = G}{
             \affecter{o}{TG}
           }
@@ -49,7 +49,7 @@
             \affecter{o}{TD}
           }
         }
-        \clausegenerale{B}{
+        \casclausegenerale{B}{
           \sialorssinon{directionCaseActuelle = D}{
             \affecter{o}{TG}
           }
@@ -57,7 +57,7 @@
             \affecter{o}{TD}
           }
         }
-        \clausegenerale{G}{
+        \casclausegenerale{G}{
           \sialorssinon{directionCaseActuelle = B}{
             \affecter{o}{TG}
           }
@@ -65,7 +65,7 @@
             \affecter{o}{TD}
           }
         }
-        \clausegenerale{D}{
+        \casclausegenerale{D}{
           \sialorssinon{directionCaseActuelle = H}{
             \affecter{o}{TG}
           }
@@ -81,4 +81,7 @@
     }
   }
 \end{algorithme}
+
+
+
 

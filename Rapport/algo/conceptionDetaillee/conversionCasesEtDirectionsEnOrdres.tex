@@ -1,9 +1,9 @@
 \begin{algorithme}
-	\fonction{conversionCasesEtDirectionsEnOrdres}{laby : Labyrinthe, casesDirections : 		Liste<caseEtDirection>}{Liste<Ordre>}
+	\fonction{conversionCasesEtDirectionsEnOrdres}{laby : Labyrinthe, \\casesDirections : 		Liste<caseEtDirection>}{Liste<Ordre>}
 	{ordres : Liste<Ordre>, directionCaseActuelle,\\
 	directionCasePrecedente,\\
 	porteEntree, porteSortie : Direction,\\
-    	caseActuelle, iLecture, iEcriture : \nnn}{
+    	caseActuelle, iLecture, iEcriture : \naturelNonNul}{
     	
 	\affecter{ordres}{listeVide()}
 	\affecter{iEcriture}{1}
@@ -16,7 +16,7 @@
 	\affecter{directionCaseActuelle}{obtenirDirection(obtenirElement(casesDirections, iLecture))}
 	\affecter{caseActuelle}{obtenirCase(obtenirElement(casesDirections, iLecture))}
 	\affecter{iLecture}{iLecture + 1}
-	\instruction{choixOrdre(ordres, iEcriture, laby, directionCasePrecedente, directionCaseActuelle, caseActuelle)}
+	\instruction{choixOrdre(ordres, iEcriture, laby, directionCasePrecedente,\\ directionCaseActuelle, caseActuelle)}
 	\affecter{directionCasePrecedente}{directionCaseActuelle}
 	}
 	\retourner{ordres}

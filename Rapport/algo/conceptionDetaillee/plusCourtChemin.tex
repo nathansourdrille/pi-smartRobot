@@ -1,9 +1,9 @@
 \begin{algorithme}
-    \fonction{trouverPlusCourtChemin}{labyrinthe : Labyrinthe}{Pile<{\nnn}>}
-        {cheminCourant : Pile<{\nnn}>, 
-           premiereCase : \nnn, 
-           cheminsPossibles : Ensemble<Pile<{\nnn}>>, 
-           cheminLePlusCourt : Pile<{\nnn}>}
+	\fonction{trouverPlusCourtChemin}{labyrinthe : Labyrinthe}{Pile<{\naturelNonNul}>}
+        {cheminCourant : Pile<{\naturelNonNul}>, 
+           premiereCase : \naturelNonNul, 
+           cheminsPossibles : Ensemble<Pile<{\naturelNonNul}> >, 
+           cheminLePlusCourt : Pile<{\naturelNonNul}>}
         {
            \affecter{cheminCourant}{pile()}
            \affecter{premiereCase}{caseEntree(labyrinthe)}
@@ -15,11 +15,12 @@
            \retourner{cheminLePlusCourt}
         }
 \end{algorithme}
+
 \begin{algorithme}
-    \procedure{trouverLesChemins}{
+	\procedure{trouverLesChemins}{
         \paramEntree{labyrinthe : Labyrinthe}, 
-        \paramEntreeSortie{cheminCourant : Pile<{\nnn}>, 
-        cheminsPossibles : Ensemble<Pile<{\nnn}>>}
+        \paramEntreeSortie{cheminCourant : Pile<{\naturelNonNul}>, 
+        cheminsPossibles : Ensemble<Pile<{\\\naturelNonNul}> >}
         }
         {
            uneCase : \nnn
@@ -37,7 +38,7 @@
                     \sialors{non(estPresent(cheminCourant, uneCase))}{
                     
                        \affecter{cheminCourant}{empiler(cheminCourant, uneCase)}
-                       \instruction {trouverPlusCourtCheminR(labyrinthe, cheminCourant, cheminsPossibles)}
+                       \instruction {trouverPlusCourtCheminR(labyrinthe, cheminCourant,\\ cheminsPossibles)}
                     }
                  }
               }

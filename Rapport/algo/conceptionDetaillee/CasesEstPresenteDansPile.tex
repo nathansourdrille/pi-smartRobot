@@ -2,7 +2,7 @@
     \fonction{CasesEstPresenteDansPile}
     {pileCase : {Pile<noeud>}, pile : {Pile<noeud>}}
     {\booleen}
-    {estPresent : \booleen , pileCaseTemp : {Pile<noeud>} , pileTemp : {Pile<noeud>}}
+    {estPresent : \booleen , pileCaseTemp : {Pile<noeud>} , \\pileTemp : {Pile<noeud>}}
     {
         \affecter{estPresent}{Faux}
         \tantque{non estVide(pile) ou (estPresent = Vrai)}
@@ -12,7 +12,7 @@
                         \affecter{pileCaseTemp}{CopiePile(pileCase)}
                         \affecter{pileTemp}{CopiePile(pile)}
                         
-                        \tantque{non estVide(pileCaseTemp) et (obtenirElement(pileTemp) = obtenirElement(pileCaseTemp))}
+                        \tantque{non estVide(pileCaseTemp) et \\(obtenirElement(pileTemp) = obtenirElement(pileCaseTemp))}
                             {
                                 \instruction{dépiler(pileTemp)}
                                 \instruction{dépiler(pileCaseTemp)}

@@ -1,13 +1,15 @@
+\newcommand{\pourDans}[2]{\textbf{pour} #1 \textbf{dans} #2 \textbf{faire}}
+
 \begin{algorithme}
     \fonction{ComparaisonChemins}
         {lesPiles : Ensemble<Pile<noeud>>}
         {Pile<noeud>}
-        {PlusCourtCheminDeSortie : \naturel , pileDuPlusCourtChemin : Pile<noeud>}
+        {PlusCourtCheminDeSortie : \naturel , \\pileDuPlusCourtChemin : Pile<noeud>}
         {   
             \affecter{PlusCourtCheminDeSortie}{1000}
             \affecter{pileDuPlusCourtChemin}{Pile()}
             
-            pour{pile dans LesPiles}
+            \pourDans{pile}{lesPiles}
                 {
                     \affecter{longeurDeLaPile}{longueur(pile)}
                     

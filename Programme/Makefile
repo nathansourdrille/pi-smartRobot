@@ -82,7 +82,7 @@ clean:
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o
-	rm -f src/pointO/src/Types/*.o
+	rm -f pointO/src/Types/*.o
 	rm -f src/pointO/src/elec/*.o
-	rm -f src/pointO/src/Labyrinthe/*.o
+	rm -f pointO/src/Labyrinthe/*.o
 	rm -f src/pointO/src/tests/*

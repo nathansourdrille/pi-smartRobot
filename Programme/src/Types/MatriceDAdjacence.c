@@ -8,7 +8,7 @@
 #include "Types/MatriceDAdjacence.h"
 
 
-MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){
+MDA_MatriceDAdjacence MDA_creerMatriceDAdjacence(unsigned int nbCases){
   MDA_MatriceDAdjacence uneMatrice;
   uneMatrice.nbElements = nbCases;
   uneMatrice.tableau = NULL;
@@ -35,17 +35,17 @@ MDA_MatriceDAdjacence creerMatriceDAdjacence(unsigned int nbCases){
 }
 
 
-void creerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2){
+void MDA_creerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2){
   laMatrice->tableau[case1-1][case2-1] = 1;
   laMatrice->tableau[case2-1][case1-1] = 1;
 }
 
-void retirerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2){
+void MDA_retirerLien(MDA_MatriceDAdjacence *laMatrice, unsigned int case1, unsigned int case2){
   laMatrice->tableau[case1-1][case2-1] = 0;
   laMatrice->tableau[case2-1][case1-1] = 0;
 }  
 
-LCDNNN_ListeChaineeDeNNN obtenirLiens(MDA_MatriceDAdjacence laMatrice, unsigned int case1){
+LCDNNN_ListeChaineeDeNNN MDA_obtenirLiens(MDA_MatriceDAdjacence laMatrice, unsigned int case1){
   LCDNNN_ListeChaineeDeNNN listeDesLiens = LCDNNN_listeVide();
   unsigned int i;
 
@@ -57,7 +57,7 @@ LCDNNN_ListeChaineeDeNNN obtenirLiens(MDA_MatriceDAdjacence laMatrice, unsigned 
   return listeDesLiens;
 }
 
-void libererMatrice(MDA_MatriceDAdjacence *laMatrice){
+void MDA_libererMatrice(MDA_MatriceDAdjacence *laMatrice){
   unsigned int i;
   
   for (i = 0; i < laMatrice->nbElements; i++) {

@@ -2,6 +2,7 @@
 #include <assert.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 #include "initialisationLabyrinthe.h"
 #include "Types/Direction.h"
@@ -10,6 +11,7 @@
 
 
 LAB_Labyrinthe IL_creerLabyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionPorteEntree, Direction directionPorteSortie, LDCDC_ListeDeCDC liaisonsCases){
+  printf("test");
   LAB_Labyrinthe laby = LAB_labyrinthe(largeurLabyrinthe, entree, sortie, directionPorteEntree, directionPorteSortie);
   IL_creerPassage(&laby, liaisonsCases);
   return laby;

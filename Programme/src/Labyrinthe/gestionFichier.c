@@ -12,22 +12,20 @@ void GF_gestionDuFichier(char* nomFichier, unsigned int *largeur, unsigned int* 
   FILE* fichier = fopen(nomFichier,modeDOuverture);
 
   unsigned int val = 0;
-  unsigned int i = 1;
-  char* unCar="";
+  unsigned int i = 0;
   int nombreDeCaractereMaxAlire = 30;
   char* point = ".";
   if (fichier != NULL){
 
     char chaine[30] ="";
     bool EstunPoint = false;
-    
+
     fgets(chaine,nombreDeCaractereMaxAlire,fichier);
     *largeur = (unsigned int)atoi(chaine);
 
     fgets(chaine,nombreDeCaractereMaxAlire,fichier);
     while (!(chaine[i] == 'D' || chaine[i] == 'G' || chaine[i] == 'H' || chaine[i] == 'B' )){
-      *unCar = chaine[i];
-      val = val*10 + (unsigned int)atoi(unCar);
+      val = val*10 + (chaine[i]-'0');
       i++;
     }
     *caseEntree = val;
@@ -45,14 +43,13 @@ void GF_gestionDuFichier(char* nomFichier, unsigned int *largeur, unsigned int* 
 	  *directionPorteEntree = B;
 	  break;
       }
-    
+
     val = 0;
-    i=1;
+    i=0;
     
     fgets(chaine,nombreDeCaractereMaxAlire,fichier);
     while (!(chaine[i] == 'D' || chaine[i] == 'G' || chaine[i] == 'H' || chaine[i] == 'B' )){
-      *unCar = chaine[i];
-      val = val*10 + (unsigned int)atoi(unCar);
+      val = val*10 + (chaine[i]-'0');
       i++;
     }
     *caseSortie = val;
@@ -70,10 +67,10 @@ void GF_gestionDuFichier(char* nomFichier, unsigned int *largeur, unsigned int* 
 	  *directionPorteSortie = B;
 	  break;
     }
-	  
+
 
     while (fgets(chaine,nombreDeCaractereMaxAlire,fichier) != NULL && !(EstunPoint)){
-      if (!strcmp(chaine,point)){
+      if (chaine[0] == point[0]){
 	EstunPoint = true;
       }
       else {
@@ -81,6 +78,7 @@ void GF_gestionDuFichier(char* nomFichier, unsigned int *largeur, unsigned int* 
       }
     }
     fclose(fichier);
+
   }
   else{
     errno = 1;

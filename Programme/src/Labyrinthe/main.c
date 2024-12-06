@@ -59,13 +59,13 @@ int main(){
   LAB_Labyrinthe laby;
   GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   printf("%d\n", LDCDC_longueur(listeLiaisons));
-  printf("Avant");
+  printf("Avant\n");
   printf("%d\n", LDCDC_longueur(listeLiaisons));
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
   printf("%d\n", LDCDC_longueur(listeLiaisons));
-  printf("Pendant");
+  printf("Pendant\n");
   afficherLaby(laby);
-  printf("Apres");
+  printf("Apres\n");
   
   return 0;
 }

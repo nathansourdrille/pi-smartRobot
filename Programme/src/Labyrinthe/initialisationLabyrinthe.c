@@ -11,7 +11,7 @@
 
 
 LAB_Labyrinthe IL_creerLabyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionPorteEntree, Direction directionPorteSortie, LDCDC_ListeDeCDC liaisonsCases){
-  printf("test");
+  printf("test\n");
   LAB_Labyrinthe laby = LAB_labyrinthe(largeurLabyrinthe, entree, sortie, directionPorteEntree, directionPorteSortie);
   IL_creerPassage(&laby, liaisonsCases);
   return laby;

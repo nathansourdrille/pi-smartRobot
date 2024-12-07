@@ -21,12 +21,14 @@ DOCDIR = docs
 PRG = bin/main
 DOC = docs
 TESTS = test
+algo = bin/algo
 
 # Compilateur gcc et options de debeugage et de warning obligatoires 
 CC = gcc
 AR = ar
 CFLAGS = -Wall -pedantic -g
 LDFLAGS = -lcunit -lm -lc
+LDFLAG = -lm -lc
 DOXYGEN = doxygen
 
 # liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
@@ -47,6 +49,23 @@ $(DOC)/%.% : $(DOCDIR)
 # Compilation des tests unitaires
 tests: $(TESTS)/%.%
 
+
+mainAlgo : $(algo)/*
+
+$(algo)/* : $(LabyDIR)/main.o
+	
+	$(CC)  -o $(algo)/main  $(TYPESDIR)/*.o $(LabyDIR)/*.o $(LDFLAG)
+
+$(LabyDIR)/main.o : $(LabyDIR)/main.c
+	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
+	done 
+	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
+	done 
+
+
+
 $(TESTS)/%.%:
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c dans le repertoire des tests 
 	for file in $(shell ls $(TESTDIR)/*.c);do \
@@ -56,22 +75,21 @@ $(TESTS)/%.%:
 
 compileTypes: 
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(TYPESDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
 	done 
-
 
 compileLaby: 
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(LabyDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o pointO/$${file%.c}.o;\
+	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
 	done 
 # compilation generalisee cf derniere page de cours 
 
 compileElec: 
 # obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(ElecDIR)/*.c);do \
-		$(CC) -c $$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o elec/$${file%.c}.o;\
+	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(ElecDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ElecDIR)/$${file%.c}.o;\
 	done 
 # compilation generalisee cf derniere page de cours 
 
@@ -86,3 +104,4 @@ clean:
 	rm -f src/pointO/src/elec/*.o
 	rm -f pointO/src/Labyrinthe/*.o
 	rm -f src/pointO/src/tests/*
+	rm -f src/Labyrinthe/*.o

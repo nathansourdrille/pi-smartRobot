@@ -17,7 +17,7 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble(){
 
 void EDPDNNN_ajouter(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN element){
 	if (!EDPDNNN_estPresent(*unEnsemble, element)) {
-        LCDPDNNN_ajouter(&unEnsemble->lesElements, element);
+	  LCDPDNNN_ajouter(&(unEnsemble->lesElements), element);
         unEnsemble->nbElements++;
     }
 }

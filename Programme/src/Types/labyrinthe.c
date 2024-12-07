@@ -1,5 +1,6 @@
 #include <errno.h>
 #include <assert.h>
+#include <stdio.h>
 #include "Types/Direction.h"
 #include "Types/EnsembleDeNNN.h"
 #include "Types/EnsembleDeDirection.h"
@@ -69,15 +70,14 @@ EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned in
 }
 EDNNN_EnsembleDeNNN LAB_casesAccessibles(LAB_Labyrinthe laby, unsigned int uneCase){
   LCDNNN_ListeChaineeDeNNN laListeDesLiaisons;
-  EDNNN_EnsembleDeNNN casesAccessibles;
-  laListeDesLiaisons = LCDNNN_listeVide();
-  LCDNNN_fixerListeSuivante(&laListeDesLiaisons, MDA_obtenirLiens(laby.liaisonsCases,uneCase));
-  while (!(laListeDesLiaisons==NULL)){
-      if (LCDNNN_obtenirElement(laListeDesLiaisons)!=(uneCase)){
-        EDNNN_ajouter(&casesAccessibles,LCDNNN_obtenirElement(laListeDesLiaisons));
-      }
-      laListeDesLiaisons = LCDNNN_obtenirListeSuivante(laListeDesLiaisons);
+  EDNNN_EnsembleDeNNN casesAccessibles = EDNNN_ensemble();
+  laListeDesLiaisons = MDA_obtenirLiens(laby.liaisonsCases,uneCase);
+  while (!(LCDNNN_estVide(laListeDesLiaisons))){
+    if (LCDNNN_obtenirElement(laListeDesLiaisons)!=(uneCase)){
+      EDNNN_ajouter(&casesAccessibles,LCDNNN_obtenirElement(laListeDesLiaisons));
     }
+    laListeDesLiaisons = LCDNNN_obtenirListeSuivante(laListeDesLiaisons);
+  }
   return casesAccessibles;
 }
 

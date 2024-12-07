@@ -32,21 +32,19 @@ unsigned int PDNNN_obtenirElement(PDNNN_PileDeNNN pile){
 }
 
 unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile){
+  PDNNN_PileDeNNN temp = pile;
   unsigned int longueur = 0;
-  while (!LCDNNN_estVide(pile)){
+  while (!LCDNNN_estVide(temp)){
     longueur++;
-    pile = LCDNNN_obtenirListeSuivante(pile);
+    temp = LCDNNN_obtenirListeSuivante(temp);
   }
   return longueur;
 }
 
 bool PDNNN_estPresent(PDNNN_PileDeNNN pile, unsigned int e){
-  bool presence;
-  while ((!LCDNNN_estVide(pile)) || (!(presence == true))){
+  bool presence = false;
+  while ((!LCDNNN_estVide(pile)) && (!(presence == true))){
     if (LCDNNN_obtenirElement(pile) == e){
-      presence = false;
-    }
-    else{
       presence = true;
     }
     pile = LCDNNN_obtenirListeSuivante(pile);

@@ -1,9 +1,4 @@
-/**
- * @file trouverChemin.c
- * @brief Implémentation pour la recherche de chemins dans un labyrinthe.
- */
-
-
+#include <stdio.h>
 #include <errno.h>
 #include <assert.h>
 #include <stdbool.h>
@@ -13,25 +8,41 @@
 #include "Types/caseEtDirection.h"
 #include "Types/EnsembleDeNNN.h"
 
+void TC_afficherPile(PDNNN_PileDeNNN p){
+  printf("La pile est \n");
+  while (!(PDNNN_estVide(p))) {
+      printf("%d \n", PDNNN_obtenirElement(p));
+      PDNNN_depiler(&p);
+  }
+}
 
-/**
- * @brief Trouve tous les chemins possibles dans le labyrinthe.
- * 
- * @param laby [E] Le labyrinthe à explorer.
- * @param cheminCourant [E/S] La pile représentant le chemin en cours d'exploration.
- * @param cheminsPossibles [E/S] L'ensemble des chemins trouvés.
- * 
- * @pre
- * - `cheminCourant` doit être une pile initialisée.
- * - `cheminsPossibles` doit être un ensemble initialisé.
- */
+
+PDNNN_PileDeNNN TC_copieCheminCourant(PDNNN_PileDeNNN pile) {
+  PDNNN_PileDeNNN copie = PDNNN_pile();
+  PDNNN_PileDeNNN copieInversee = PDNNN_pile();
+
+  while (!(PDNNN_estVide(pile))) {
+    PDNNN_empiler(&copieInversee, PDNNN_obtenirElement(pile));
+    PDNNN_depiler(&pile);
+  }
+
+  while (!(PDNNN_estVide(copieInversee))) {
+    PDNNN_empiler(&copie, PDNNN_obtenirElement(copieInversee));
+    PDNNN_depiler(&copieInversee);
+  }
+
+  return copie;
+}
+
+
+
 void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPDNNN_EnsembleDePileDeNNN *cheminsPossibles){
   unsigned int uneCase;
   EDNNN_EnsembleDeNNN lesCasesAccessibles;
   
   if (!(PDNNN_estVide(*cheminCourant))){
     if (PDNNN_obtenirElement(*cheminCourant) == CD_obtenirCase(LAB_caseDeSortie(laby))){
-      EDPDNNN_ajouter(cheminsPossibles,*cheminCourant);
+      EDPDNNN_ajouter(cheminsPossibles, TC_copieCheminCourant(*cheminCourant));
     }
     else{
       lesCasesAccessibles = LAB_casesAccessibles(laby,PDNNN_obtenirElement(*cheminCourant));
@@ -40,6 +51,7 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
 	EDNNN_retirer(&lesCasesAccessibles,uneCase);
 	if (!(PDNNN_estPresent(*cheminCourant,uneCase))){
 	  PDNNN_empiler(cheminCourant,uneCase);
+	  printf("TLC case empilee : %d\n", PDNNN_obtenirElement(*cheminCourant)); 
 	  TC_trouverLesChemins(laby,cheminCourant,cheminsPossibles);
 	}
       }
@@ -50,18 +62,6 @@ void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, E
 
 
 
-
-
-/**
- * @brief Compare les chemins possibles pour déterminer le plus court.
- * 
- * @param cheminsPossibles [E] L'ensemble des chemins à comparer.
- * 
- * @return Une pile représentant le chemin le plus court trouvé dans l'ensemble.
- * 
- * @pre
- * - `cheminsPossibles` doit contenir au moins un chemin valide.
- */
 PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibles){
   PDNNN_PileDeNNN pileCourante;
   PDNNN_PileDeNNN plusPetitePile;
@@ -70,12 +70,28 @@ PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibl
   EDPDNNN_EnsembleDePileDeNNN lesCheminsPossibles = cheminsPossibles;
   
   plusPetitePile = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
-  plusPetiteLongueur = PDNNN_longueur(plusPetitePile);
+  printf("CP apres obtenirPremierElement \n");
   EDPDNNN_retirer(&lesCheminsPossibles,plusPetitePile);
+  printf("CP apres retirer elt \n");
+  printf("CP premier element plus petite pile : %d \n", PDNNN_obtenirElement(plusPetitePile));
+ 
+  // a retirer
+  pileCourante = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
+  printf("CP premier element plus petite pile : %d \n", PDNNN_obtenirElement(pileCourante));
+
+
+  
+  printf("CP \n");
+  plusPetiteLongueur = PDNNN_longueur(plusPetitePile);
+  printf("CP apres longueur plus petite pile \n");
   while (!(EDPDNNN_cardinalite(lesCheminsPossibles) == 0)){
+    printf("CP entree while \n");
     pileCourante = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
+    printf("CP apres obtenirPremierElement \n");
     EDPDNNN_retirer(&lesCheminsPossibles,pileCourante);
+    printf("CP apres longueur plus petite pile \n");
     longueurCourante = PDNNN_longueur(pileCourante);
+    printf("CP apres retirer elt \n");
     if (longueurCourante < plusPetiteLongueur){
       plusPetitePile = pileCourante;
       plusPetiteLongueur = longueurCourante;
@@ -85,19 +101,6 @@ PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibl
 }
 
 
-
-
-
-/**
- * @brief Trouve le chemin le plus court dans le labyrinthe entre l'entrée et la sortie.
- * 
- * @param laby [E] Le labyrinthe à analyser.
- * 
- * @return Une pile représentant le chemin le plus court.
- * 
- * @pre
- * - Le labyrinthe `laby` doit être correctement initialisé.
- */
 PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby){
   unsigned int premiereCase = CD_obtenirCase(LAB_caseDEntree(laby));
   EDPDNNN_EnsembleDePileDeNNN cheminsPossibles = EDPDNNN_ensemble();;
@@ -105,9 +108,10 @@ PDNNN_PileDeNNN TC_trouverPlusCourtChemin(LAB_Labyrinthe laby){
 
   PDNNN_PileDeNNN cheminCourant = PDNNN_pile();
   PDNNN_empiler(&cheminCourant,premiereCase);
-
-  // attentio a bien definir ce qu'est un cheminLePlusCourt car on connait pas son type 
+  printf("TPCC 1\n");
   TC_trouverLesChemins(laby,&cheminCourant,&cheminsPossibles);
+  printf("TPCC 2\n");
   cheminLePlusCourt = TC_comparaisonChemins(cheminsPossibles);
+  printf("TPCC 3\n");
   return cheminLePlusCourt;
 }

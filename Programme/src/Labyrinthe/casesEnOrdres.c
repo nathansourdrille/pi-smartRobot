@@ -1,7 +1,5 @@
-#ifndef CASESENORDRES
-#define CASESENORDRES
-
 #include <errno.h>
+#include <stdio.h>
 #include <assert.h>
 #include <stdbool.h>
 #include "Types/Ordre.h"
@@ -120,11 +118,15 @@ LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnCasesEtDirections(LAB_Labyrinth
   Direction porteEntree, porteSortie;
 
   caseActuelle = PDNNN_obtenirElement(p);
+  printf("LDCD case actuelle : %d\n", PDNNN_obtenirElement(p));
   LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
+  printf("LDCD direction entree sortie\n");
   LDCD_inserer(&casesDirections, CD_caseEtDirection(caseActuelle, CEO_positionPorteEnDirection(porteSortie)), 1);
+  printf("LDCD apres inserer\n");
   PDNNN_depiler(&p);
   while (!PDNNN_estVide(p)) {
     casePrecedente = PDNNN_obtenirElement(p);
+    printf("LDCD apres obtenir element\n");
     if (casePrecedente < caseActuelle) {
       if (casePrecedente + 1 == caseActuelle) {
 	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, D), 1);
@@ -166,5 +168,3 @@ LDO_ListeDOrdre CEO_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirect
   }
   return ordres;
 }
-
-#endif

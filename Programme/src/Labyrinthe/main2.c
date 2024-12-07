@@ -11,8 +11,11 @@
 #include "Types/ListeDeCDC.h"
 #include "Types/labyrinthe.h"
 #include "Labyrinthe/trouverLesOrdres.h"
+#include "Labyrinthe/trouverChemin.h"
+#include "Types/PileDeNNN.h"
+#include "Labyrinthe/casesEnOrdres.h"
 
-/*
+
 void afficherLaby(LAB_Labyrinthe laby){
   printf("largeur %d\n", LAB_largeur(laby));
   
@@ -49,16 +52,56 @@ void afficherLaby(LAB_Labyrinthe laby){
   printf(" \n");
 }
 
-*/
+void afficherPile(PDNNN_PileDeNNN p){
+  printf("La pile est \n");
+  while (!(PDNNN_estVide(p))) {
+      printf("%d \n", PDNNN_obtenirElement(p));
+      PDNNN_depiler(&p);
+  }
+}
+
+void afficherListeOrdre(LDO_ListeDOrdre o){
+  printf("La liste est \n");
+  unsigned int i = 1;
+  while (i<= LDO_longueur(o)) {
+    switch (LDO_obtenirElement(o, i)) {
+    case AV : printf("AV\n");
+      break;
+    case TG : printf("TG\n");
+      break;
+    case TD : printf("TD\n");
+      break;
+    }
+    i++;
+  }
+}
+    
 int main(){
   char* nomFichier = "laby.txt";
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;
   LDCDC_ListeDeCDC listeLiaisons = LDCDC_liste();
   LAB_Labyrinthe laby;
+  PDNNN_PileDeNNN p = PDNNN_pile();
+  LDCD_ListeDeCaseEtDirection casesDirections;
+  LDO_ListeDOrdre ordres;
+  
   GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
-  /* afficherLaby(laby);
-   */
+  PDNNN_empiler(&p, 6);
+  PDNNN_empiler(&p, 11);
+  PDNNN_empiler(&p, 12);
+  PDNNN_empiler(&p, 17);
+  PDNNN_empiler(&p, 22);
+  PDNNN_empiler(&p, 23);
+  PDNNN_empiler(&p, 24);
+  PDNNN_empiler(&p, 25);
+  PDNNN_empiler(&p, 20);
+  afficherPile(p);
+
+  casesDirections = CEO_conversionCasesEnCasesEtDirections(laby, p);
+  ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);
+  afficherListeOrdre(ordres);
+  
   return 0;
 }

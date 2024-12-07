@@ -11,6 +11,8 @@
 #include "Types/ListeDeCDC.h"
 #include "Types/labyrinthe.h"
 #include "Labyrinthe/trouverLesOrdres.h"
+#include "Labyrinthe/trouverChemin.h"
+#include "Types/PileDeNNN.h"
 
 
 
@@ -50,6 +52,14 @@ void afficherLaby(LAB_Labyrinthe laby){
   }
   printf(" \n");
 }
+
+void afficherPile(PDNNN_PileDeNNN p){
+  printf("La pile est \n");
+  while (!(PDNNN_estVide(p))) {
+      printf("%d \n", PDNNN_obtenirElement(p));
+      PDNNN_depiler(&p);
+  }
+}
     
 int main(){
   char* nomFichier = "laby.txt";
@@ -57,15 +67,10 @@ int main(){
   Direction directionPorteEntree, directionPorteSortie;
   LDCDC_ListeDeCDC listeLiaisons = LDCDC_liste();
   LAB_Labyrinthe laby;
+  PDNNN_PileDeNNN p;
   GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
-  printf("%d\n", LDCDC_longueur(listeLiaisons));
-  printf("Avant\n");
-  printf("%d\n", LDCDC_longueur(listeLiaisons));
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
-  printf("%d\n", LDCDC_longueur(listeLiaisons));
-  printf("Pendant\n");
-  afficherLaby(laby);
-  printf("Apres\n");
-  
+  p = TC_trouverPlusCourtChemin(laby);
+  afficherPile(p);
   return 0;
 }

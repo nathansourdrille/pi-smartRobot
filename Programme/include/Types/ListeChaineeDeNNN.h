@@ -81,7 +81,8 @@ LCDNNN_ListeChaineeDeNNN LCDNNN_obtenirListeSuivante(LCDNNN_ListeChaineeDeNNN un
  * @param nelleSuite [E] La nouvelle liste à placer en tant que suivante.
  * @pre La liste ne doit pas être vide.
  */
-void LCDNNN_fixerListeSuivante(LCDNNN_ListeChaineeDeNNN *uneListe, LCDNNN_ListeChaineeDeNNN nelleSuite); /* assert : estVide(uneListe) */
+
+void LCDNNN_fixerListeSuivante(LCDNNN_ListeChaineeDeNNN *uneListe, LCDNNN_ListeChaineeDeNNN nelleSuite);  /* assert : estVide(uneListe) */
 
 /**
  * @brief Supprime le premier nœud de la liste chaînée.

@@ -61,7 +61,7 @@ $(LabyDIR)/main.o : $(LabyDIR)/main.c
 	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
 		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
 	done 
-	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3");do \
+	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3" | grep -v 2);do \
 		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
 	done 
 

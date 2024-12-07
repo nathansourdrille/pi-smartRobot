@@ -10,7 +10,6 @@
 #   compilerElec : génère les .o associés aux .c du dossier elec
 #   clean : supprime tous les fichiers crées 
 
-
 # Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
 SRCDIR = src
 TYPESDIR = src/Types

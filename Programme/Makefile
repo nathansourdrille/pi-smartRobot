@@ -4,10 +4,12 @@
 #	all : génère le main (les programmes), les tests unitaires, la documentation 
 #	tests : génère les tests unitaires 
 #   doc : génère la documentation du projet 
+#   mainAlgo : compile le main de l'algo situé dans le répertoire Labyrinthe/main.c
 #	compileTypes : génère les .o associés aux .c du dossier type
 #   compileLaby : génère les .o associés aux .c du dossier Labyrinthe 
 #   compilerElec : génère les .o associés aux .c du dossier elec
 #   clean : supprime tous les fichiers crées 
+
 
 # Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
 SRCDIR = src

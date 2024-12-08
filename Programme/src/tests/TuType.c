@@ -539,10 +539,10 @@ void test_EDD_Soustraction3(void){
     EDD_EnsembleDeDirection total;
     total = EDD_soustraction(EnsembleDeDirection2,EnsembleDeDirection1);
 
-    unsigned int cardinalite1 = EDD_cardinalite(EnsembleDeDirection1);
+    unsigned int cardinalite2 = EDD_cardinalite(EnsembleDeDirection2);
     unsigned int cardinaliteTotal = EDD_cardinalite(total);
 
-    CU_ASSERT_TRUE(cardinaliteTotal == cardinalite1);
+    CU_ASSERT_TRUE(cardinaliteTotal == cardinalite2);
     CU_ASSERT_FALSE(EDD_estPresent(total,G));
     CU_ASSERT_FALSE(EDD_estPresent(total,H));
     CU_ASSERT_FALSE(EDD_estPresent(total,D));
@@ -626,7 +626,7 @@ void test_EDNNN_Union1(void){
     unsigned int cardinaliteAttendu = 10;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
-    for(int i=1;i<15;i++){
+    for(int i=1;i<10;i++){
       CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
     }
 }
@@ -648,7 +648,7 @@ void test_EDNNN_Union2(void){
     unsigned int cardinaliteAttendu = 10;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
-    for(int i=1;i<15;i++){
+    for(int i=1;i<10;i++){
       CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
     }
 }
@@ -682,12 +682,33 @@ void test_EDNNN_Union4(void){
     EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
     for(int i=5;i<15;i++){
         EDNNN_ajouter(&EnsembleDeNNN2,i);
+        EDNNN_ajouter(&EnsembleDeNNN1,i);
     }
 
     EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
 
     unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendu = 10;
+    unsigned int cardinaliteAttendu = 15;
+
+    CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
+    for(int i=1;i<15;i++){
+      CU_ASSERT_TRUE(EDNNN_estPresent(unionResultat, i));
+    }
+}
+
+void test_EDNNN_Union5(void){
+
+    EDNNN_EnsembleDeNNN EnsembleDeNNN1 = EDNNN_ensemble();
+    
+    EDNNN_EnsembleDeNNN EnsembleDeNNN2 = EDNNN_ensemble();
+    for(int i=5;i<15;i++){
+        EDNNN_ajouter(&EnsembleDeNNN2,i);
+    }
+
+    EDNNN_EnsembleDeNNN unionResultat = EDNNN_unionEnsemble(EnsembleDeNNN1, EnsembleDeNNN2);
+
+    unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
+    unsigned int cardinaliteAttendu = 15;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
     for(int i=1;i<15;i++){
@@ -733,7 +754,7 @@ void test_EDNNN_Intersection2(void){
     EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
 
     unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendu = 0;
+    unsigned int cardinaliteAttendu = 3;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
     for(int i=4;i<7;i++){
@@ -756,7 +777,7 @@ void test_EDNNN_Intersection3(void){
     EDNNN_EnsembleDeNNN unionResultat = EDNNN_intersection(EnsembleDeNNN1, EnsembleDeNNN2);
     
     unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendu = 5;
+    unsigned int cardinaliteAttendu = 0;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
     for(int i=1;i<5;i++){
@@ -805,7 +826,7 @@ void test_EDNNN_Soustraction2(void){
     EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
     unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendu = 5;
+    unsigned int cardinaliteAttendu = 4;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
     for(int i=1;i<5;i++){
@@ -828,7 +849,7 @@ void test_EDNNN_Soustraction3(void){
     EDNNN_EnsembleDeNNN unionResultat = EDNNN_soustraction(EnsembleDeNNN1, EnsembleDeNNN2);
     
     unsigned int cardinaliteUnion = EDNNN_cardinalite(unionResultat);
-    unsigned int cardinaliteAttendu = 0;
+    unsigned int cardinaliteAttendu = 4;
 
     CU_ASSERT_TRUE(cardinaliteAttendu == cardinaliteUnion);
     for(int i=1;i<5;i++){
@@ -939,7 +960,7 @@ void test_EDPDNNN_Union2(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
@@ -974,7 +995,7 @@ void test_EDPDNNN_Intersection1(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
@@ -997,7 +1018,7 @@ void test_EDPDNNN_Intersection2(void) {
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
@@ -1018,7 +1039,7 @@ void test_EDPDNNN_Intersection3(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
@@ -1039,7 +1060,7 @@ void test_EDPDNNN_Soustraction1(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN2, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
@@ -1061,7 +1082,7 @@ void test_EDPDNNN_Soustraction2(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
     PDNNN_PileDeNNN pile3 = PDNNN_pile();
     PDNNN_empiler(&pile3, 3);
@@ -1082,7 +1103,7 @@ void test_EDPDNNN_Soustraction3(void) {
     PDNNN_empiler(&pile1, 1);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile1);
     PDNNN_PileDeNNN pile2 = PDNNN_pile();
-    PDNNN_empiler(&pile1, 2);
+    PDNNN_empiler(&pile2, 2);
     EDPDNNN_ajouter(&EnsembleDePileDeNNN1, pile2);
     EDPDNNN_EnsembleDePileDeNNN soustractionResultat = EDPDNNN_soustraction(EnsembleDePileDeNNN1, EnsembleDePileDeNNN2);
     CU_ASSERT_TRUE(EDPDNNN_estPresent(soustractionResultat, pile1));
@@ -1874,10 +1895,11 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union classique V2 ", test_EDNNN_Union2)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union avec test de presence des elements", test_EDNNN_Union3)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union avec 2 meme ensemble ", test_EDNNN_Union4)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN union avec un ensemble vide ", test_EDNNN_Union5)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection classique avec double intersection ", test_EDNNN_Intersection1)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection classique une seule borne ", test_EDNNN_Intersection2)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN intersection ensemble vide ", test_EDNNN_Intersection3)) 
-    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction resultat vide", test_EDNNN_Soustraction1)) 
+    || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction classique", test_EDNNN_Soustraction1)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction resultat vide avec 2 meme ensemble ", test_EDNNN_Soustraction2)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de NNN soustraction avec 2 ensemble disjoint", test_EDNNN_Soustraction3)) 
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur ensemble de pile de NNN ajout et/ou suppression d'éléments ", test_EDPDNNN_AjoutSuppression1)) 

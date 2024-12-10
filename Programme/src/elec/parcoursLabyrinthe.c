@@ -76,6 +76,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   while(i <= LDO_longueur(laListeDOrdres)){
     switch (unOrdre){
+
       case AV:
         while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
           if(obstacle == 0){
@@ -88,10 +89,24 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case TD:
         situation = 2;//droite
         CM_tourner(DROITE, vitesse, obstacle);
+        while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+          }
+          situation = 0;//intersection
+        }
         break;
       case TG:
         situation = 3;//gauche
         CM_tourner(GAUCHE, vitesse, obstacle);
+        while((CL_detectionIntersection() != 1) || !(CL_sortieLabyrinthe())){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+          }
+          situation = 0;//intersection
+        }
         break;
       default:
         break;   

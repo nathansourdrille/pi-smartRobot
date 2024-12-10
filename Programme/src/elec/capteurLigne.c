@@ -40,7 +40,7 @@ int CL_sortieLabyrinthe() {
  * 
  */
 int CL_seRedresser() {
-	if ((capteurAv == 0) && ((capteurG == 1) || (capteurD == 1))) {
+	if (((capteurAv == 0) && (capteurG == 1)) || ((capteurAv == 0) && (capteurD == 1))) {
 		return 1;
 	}
 	else {

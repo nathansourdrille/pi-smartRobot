@@ -79,6 +79,7 @@ $(TESTS)/*: $(TESTDIR)/*.o
 		$(CC) $(TESTDIR)/$${file%.o}.o $(LDFLAGS) $(TYPESDIR)/*.o $(LabyDIR)/*.o -o tests/$${file%.o};\
 	done 
 
+
 $(TESTDIR)/*.o : $(TESTDIR)/*.c
 	for file in $(shell ls $(TESTDIR)/*.c | cut -d '/' -f "3");do \
 		$(CC) -c $(TESTDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TESTDIR)/$${file%.c}.o;\
@@ -107,8 +108,9 @@ compileElec:
 
 
 clean:
-	rm -rf $(TESTDIR)/*.o
+	rm -f $(TESTDIR)/*.o
 	rm -rf $(DOCDIR)/*
+	rm -f bin/algo/*
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o
@@ -117,3 +119,4 @@ clean:
 	rm -f pointO/src/Labyrinthe/*.o
 	rm -f src/pointO/src/tests/*
 	rm -f src/Labyrinthe/*.o
+

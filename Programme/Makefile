@@ -23,6 +23,7 @@ PRG = bin/main
 DOC = docs
 TESTS = test
 algo = bin/algo
+elec = bin/elec
 
 # Compilateur gcc et options de debeugage et de warning obligatoires 
 CC = gcc
@@ -45,6 +46,15 @@ doc: $(DOC)/%.%
 $(DOC)/%.% : $(DOCDIR)
 	$(DOXYGEN)
 
+elec : 
+	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(ElecDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ElecDIR)/$${file%.c}.o;\
+	done 
+	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) $(ElecDIR)/$${file%.o}.o $(LDFLAGS) -o $(elec)/$${file%.o};\
+	done 
+
+
 
 
 # Compilation des tests unitaires
@@ -65,6 +75,7 @@ $(LabyDIR)/main.o : $(LabyDIR)/main.c
 		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
 	done 
 # grep -v 2 pour ne pas prendre en compte le fichier main2 sinon on a 2 fonctions main dans les fichier , le compilateur n'aime pas ça 
+
 
 
 $(TESTS)/*: $(TESTDIR)/*.o
@@ -110,7 +121,7 @@ compileElec:
 clean:
 	rm -f $(TESTDIR)/*.o
 	rm -rf $(DOCDIR)/*
-	rm -f bin/algo/*
+	rm -f bin/algo/main
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o

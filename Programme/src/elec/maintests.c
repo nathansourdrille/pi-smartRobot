@@ -10,7 +10,7 @@
 #include <softPwm.h>
 #include <sys/time.h> 
 
-#include "lcd.h"
+#include "ecran.h"
 #include "codeMoteur.h"
 #include "capteurObstacle.h"
 #include "capteurLigne.h"

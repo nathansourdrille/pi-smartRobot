@@ -132,3 +132,13 @@ clean:
 	rm -f src/pointO/src/tests/*
 	rm -f src/Labyrinthe/*.o
 
+SRCS = $(wildcard $(SRCDIR)/elec/*.c)
+OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/main.c,$(SRCS)))
+
+testRobot: $(BINDIRELEC)
+$(BINDIRELEC): $(OBJS) $(SRCDIR)/elec/maintests.c
+	$(CC) $(CFLAGS) $^ -o $@ -lwiringPi -lwiringPiDev
+
+
+$(BINDIRELEC)/%.o: $(SRCDIR)/elec/%.c
+	$(CC) $(CFLAGS) -c $< -o $@

@@ -30,7 +30,7 @@ PDNNN_PileDeNNN TC_copieCheminCourant(PDNNN_PileDeNNN pile) {
     PDNNN_empiler(&copie, PDNNN_obtenirElement(copieInversee));
     PDNNN_depiler(&copieInversee);
   }
-
+  printf("copie  %d\n", copie);
   return copie;
 }
 
@@ -39,10 +39,15 @@ PDNNN_PileDeNNN TC_copieCheminCourant(PDNNN_PileDeNNN pile) {
 void TC_trouverLesChemins(LAB_Labyrinthe laby, PDNNN_PileDeNNN *cheminCourant, EDPDNNN_EnsembleDePileDeNNN *cheminsPossibles){
   unsigned int uneCase;
   EDNNN_EnsembleDeNNN lesCasesAccessibles;
-  
+  PDNNN_PileDeNNN copie;
+  printf("cc  %d\n", *cheminCourant);
+
   if (!(PDNNN_estVide(*cheminCourant))){
     if (PDNNN_obtenirElement(*cheminCourant) == CD_obtenirCase(LAB_caseDeSortie(laby))){
-      EDPDNNN_ajouter(cheminsPossibles, TC_copieCheminCourant(*cheminCourant));
+      printf("Copie de la pile\n");
+      copie = TC_copieCheminCourant(*cheminCourant);
+      printf("copie cc %d %d\n", copie, *cheminCourant);
+      EDPDNNN_ajouter(cheminsPossibles, copie);
     }
     else{
       lesCasesAccessibles = LAB_casesAccessibles(laby,PDNNN_obtenirElement(*cheminCourant));

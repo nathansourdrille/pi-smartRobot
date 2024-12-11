@@ -115,7 +115,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   }
   situation = 4;//fin du parcours
-  SET_setupMoteur(0,0,1,1,0);
+  CM_setupMoteur(0,0,1,1,0);
 }
   
   

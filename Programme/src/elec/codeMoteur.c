@@ -30,9 +30,9 @@ void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 		vitesseMoteurD = -vitesse;
 	}
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
-		SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 0);
+		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 0);
 	}
-	setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
+	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 1);
 	if((obstacle == 0)){
 		etape = 2;
 	}
@@ -64,7 +64,7 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 		avanceMoteurD = 1;
 	}
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
-		SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
+		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
 	if((obstacle == 0)){
 		etape = 1;
@@ -115,7 +115,7 @@ void CM_avancer(int vitesse, int obstacle) {
     CM_rotation(sensRedressage, vitesse, obstacle);
   }
   else{
-	SET_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
+	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
   }
 }
 

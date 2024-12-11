@@ -31,7 +31,6 @@ void setup(int pourcentageG, int pourcentageD,int duree) {
   delay(duree);
   digitalWrite(moteurEN12,LOW);
   digitalWrite(moteurEN34,LOW);
-  
 }
 
 void main(void){

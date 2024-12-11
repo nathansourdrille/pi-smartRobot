@@ -14,7 +14,7 @@
 SRCDIR = src
 TYPESDIR = src/Types
 LabyDIR = src/Labyrinthe
-ElecDIR = src/elec
+ElecDIR = FonctionTestRobot
 TESTDIR = src/tests
 INCLUDEDIR = include
 DOCDIR = docs

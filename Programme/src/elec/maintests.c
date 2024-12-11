@@ -10,12 +10,12 @@
 #include <softPwm.h>
 #include <sys/time.h> 
 
-#include "elec/lcd.h"
-#include "elec/codeMoteur.h"
-#include "elec/capteurObstacle.h"
-#include "elec/capteurLigne.h"
-#include "elec/buzz.h"
-#include "elec/setup.h"
+#include "lcd.h"
+#include "codeMoteur.h"
+#include "capteurObstacle.h"
+#include "capteurLigne.h"
+#include "buzz.h"
+#include "setup.h"
 
 #include "Types/ListeDOrdre.h"
 
@@ -84,7 +84,7 @@ int main(){
     
     CM_rotation(GAUCHE,80,0);
     CM_virage(GAUCHE,80,0);
-    setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
+    CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
     */
 
     return 0;

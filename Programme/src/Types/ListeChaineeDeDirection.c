@@ -1,4 +1,5 @@
-#include <stdbool.h> 
+#include <stdbool.h>
+#include <stdio.h>
 #include <stddef.h>  
 #include <assert.h>
 #include <errno.h>
@@ -34,10 +35,14 @@ void LCDD_ajouter(LCDD_ListeChaineeDeDirection *uneListe, Direction element){
 }
 
 
-Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){ 
+Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){
+  Direction d;
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
-	return uneListe->element;
+	printf("LCDD test1 \n");
+	d = uneListe->element;
+	printf("LCDD test2 \n");
+	return d;
 }
 
 

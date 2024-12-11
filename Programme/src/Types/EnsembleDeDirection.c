@@ -1,4 +1,5 @@
-#include <stdbool.h> 
+#include <stdbool.h>
+#include <stdio.h>
 #include <stddef.h>  
 #include <assert.h>
 #include <errno.h>
@@ -17,6 +18,7 @@ EDD_EnsembleDeDirection EDD_ensemble(void){
 
 void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
   if (!EDD_estPresent(*unEnsemble,direction)){
+    printf("EDD entree if \n");
     LCDD_ajouter(&unEnsemble->lesElements,direction);
     unEnsemble->nbElements = unEnsemble->nbElements +1;
   }
@@ -48,14 +50,19 @@ void EDD_retirer(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
 
 bool EDD_estPresent(EDD_EnsembleDeDirection unEnsemble, Direction direction){
   LCDD_ListeChaineeDeDirection noeudCourant = unEnsemble.lesElements;
+  bool estPresent = false;
 
-  while (!LCDD_estVide(noeudCourant)) {
+  while (!LCDD_estVide(noeudCourant) && !estPresent) {
+    printf("EDD est present entree while\n");
     if (LCDD_obtenirElement(noeudCourant) == direction) {
-      return true;
+      printf("EDD est present entree if\n");
+      estPresent = true;
     }
+    printf("EDD est present sortie if\n");
     noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
   }
-  return false;
+  printf("EDD est present sortie  while : %d \n", estPresent);
+  return estPresent;
 }
 
 

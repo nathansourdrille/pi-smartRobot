@@ -23,7 +23,7 @@ PRG = bin/main
 DOC = docs
 TESTS = test
 algo = bin/algo
-elec = bin/elec
+BINDIRELEC = bin/elec
 
 # Compilateur gcc et options de debeugage et de warning obligatoires 
 CC = gcc
@@ -51,7 +51,7 @@ elec :
 		$(CC) -c $(ElecDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ElecDIR)/$${file%.c}.o;\
 	done 
 	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) $(ElecDIR)/$${file%.o}.o $(LDFLAGS) -o $(elec)/$${file%.o};\
+		$(CC) $(ElecDIR)/$${file%.o}.o $(LDFLAGS) -o $(BINDIRELEC)/$${file%.o};\
 	done 
 
 

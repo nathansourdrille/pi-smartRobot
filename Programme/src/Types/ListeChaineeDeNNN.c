@@ -71,3 +71,50 @@ void LCDNNN_supprimer(LCDNNN_ListeChaineeDeNNN *uneListe){
 		LCDNNN_supprimer(uneListe);
 	}
 }
+
+void LCDNNN_concatener(LCDNNN_ListeChaineeDeNNN *liste1, LCDNNN_ListeChaineeDeNNN liste2) {
+  LCDNNN_ListeChaineeDeNNN temp;
+
+  if (LCDNNN_estVide(*liste1)) {
+    *liste1 = liste2;
+  }
+  else {
+    if (!LCDNNN_estVide(liste2)) {
+      temp = LCDNNN_obtenirListeSuivante(*liste1);
+      LCDNNN_concatener(&temp, liste2);
+      if (LCDNNN_estVide(LCDNNN_obtenirListeSuivante(*liste1))) {
+	LCDNNN_fixerListeSuivante(liste1, temp);
+      }
+    }
+  }
+}
+
+
+
+void LCDNNN_inverser(LCDNNN_ListeChaineeDeNNN *uneliste){
+  LCDNNN_ListeChaineeDeNNN temp;
+
+  if (!LCDNNN_estVide(*uneliste)) {
+    temp = LCDNNN_obtenirListeSuivante(*uneliste);
+    LCDNNN_inverser(&temp);
+    LCDNNN_fixerListeSuivante(uneliste, LCDNNN_listeVide());
+    LCDNNN_concatener(&temp, *uneliste);
+    *uneliste = temp;
+  }
+}
+    
+
+
+
+LCDNNN_ListeChaineeDeNNN LCDNNN_copier(LCDNNN_ListeChaineeDeNNN uneliste){
+  LCDNNN_ListeChaineeDeNNN copie= LCDNNN_listeVide();
+  LCDNNN_ListeChaineeDeNNN temp = uneliste;
+  
+  while (!LCDNNN_estVide(temp)) {
+    LCDNNN_ajouter(&copie, LCDNNN_obtenirElement(temp));
+    temp = LCDNNN_obtenirListeSuivante(temp);
+  }
+  LCDNNN_inverser(&copie);
+
+  return copie;
+}

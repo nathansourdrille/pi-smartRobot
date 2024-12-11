@@ -116,34 +116,37 @@ LDCD_ListeDeCaseEtDirection CEO_conversionCasesEnCasesEtDirections(LAB_Labyrinth
   LDCD_ListeDeCaseEtDirection casesDirections = LDCD_liste();
   unsigned int caseActuelle, casePrecedente;
   Direction porteEntree, porteSortie;
+  PDNNN_PileDeNNN copiePile = PDNNN_copier(p);
 
-  caseActuelle = PDNNN_obtenirElement(p);
-  printf("LDCD case actuelle : %d\n", PDNNN_obtenirElement(p));
+  caseActuelle = PDNNN_obtenirElement(copiePile);
+  PDNNN_depiler(&copiePile);
+  printf("LDCD case actuelle : %d\n", caseActuelle);
   LAB_DirectionEntreeEtSortie(laby, &porteEntree, &porteSortie);
-  printf("LDCD direction entree sortie\n");
   LDCD_inserer(&casesDirections, CD_caseEtDirection(caseActuelle, CEO_positionPorteEnDirection(porteSortie)), 1);
-  printf("LDCD apres inserer\n");
-  PDNNN_depiler(&p);
-  while (!PDNNN_estVide(p)) {
-    casePrecedente = PDNNN_obtenirElement(p);
-    printf("LDCD apres obtenir element\n");
+  while ((!PDNNN_estVide(copiePile)) && (caseActuelle != CD_obtenirCase(LAB_caseDEntree(laby)))) {
+    casePrecedente = PDNNN_obtenirElement(copiePile);
+    printf("LDCD case precedente : %d \n", casePrecedente);
     if (casePrecedente < caseActuelle) {
       if (casePrecedente + 1 == caseActuelle) {
 	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, D), 1);
+	printf("LDCD direction case precedente : D \n");
       }
       else {
 	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, B), 1);
+	printf("LDCD direction case precedente : B \n");
       }
     }
     else {
       if (casePrecedente - 1 == caseActuelle) {
 	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, G), 1);
+	printf("LDCD direction case precedente : G \n");
       }
       else {
 	LDCD_inserer(&casesDirections, CD_caseEtDirection(casePrecedente, H), 1);
+	printf("LDCD direction case precedente : H \n");
       }
     }
-    PDNNN_depiler(&p);
+    PDNNN_depiler(&copiePile);
     caseActuelle = casePrecedente;
   }
   return casesDirections;

@@ -97,4 +97,30 @@ void LCDNNN_supprimerTete(LCDNNN_ListeChaineeDeNNN *uneListe); /* assert : estVi
  */
 void LCDNNN_supprimer(LCDNNN_ListeChaineeDeNNN *uneListe);
 
+/**
+ * @brief Concatène deux listes chaînées de piles.
+ * 
+ * @param liste1 [E] Pointeur vers la première liste chaînée.
+ * @param liste2 [E] La deuxième liste chaînée à concaténer.
+ * @return La nouvelle liste chaînée résultant de la concaténation. Renvoie `NULL` en cas d'erreur mémoire.
+ */
+void LCDNNN_concatener(LCDNNN_ListeChaineeDeNNN *liste1, LCDNNN_ListeChaineeDeNNN liste2);
+
+/**
+ * @brief Inverse l'ordre des nœuds dans une liste chaînée de piles.
+ * 
+ * @param uneliste [E/S] Pointeur vers la liste chaînée à inverser.
+ * @return La nouvelle tête de la liste inversée.
+ */
+void LCDNNN_inverser(LCDNNN_ListeChaineeDeNNN *uneliste);
+
+/**
+ * @brief Effectue une copie profonde d'une liste chaînée.
+ * 
+ * @param uneliste [E] La liste chaînée à copier.
+ * @return La nouvelle liste chaînée contenant les mêmes valeurs que la liste source. 
+ *         Renvoie `NULL` si une erreur mémoire survient pendant l'allocation.
+ */
+LCDNNN_ListeChaineeDeNNN LCDNNN_copier(LCDNNN_ListeChaineeDeNNN uneliste);
+
 #endif

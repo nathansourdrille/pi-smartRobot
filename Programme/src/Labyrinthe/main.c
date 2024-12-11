@@ -13,6 +13,7 @@
 #include "Labyrinthe/trouverLesOrdres.h"
 #include "Labyrinthe/trouverChemin.h"
 #include "Types/PileDeNNN.h"
+#include "Labyrinthe/casesEnOrdres.h"
 
 
 
@@ -60,18 +61,41 @@ void afficherPile(PDNNN_PileDeNNN p){
       PDNNN_depiler(&p);
   }
 }
-    
+
+
+void afficherListeOrdre(LDO_ListeDOrdre o){
+  printf("La liste est \n");
+  unsigned int i = 1;
+  while (i<= LDO_longueur(o)) {
+    switch (LDO_obtenirElement(o, i)) {
+    case AV : printf("AV\n");
+      break;
+    case TG : printf("TG\n");
+      break;
+    case TD : printf("TD\n");
+      break;
+    }
+    i++;
+  }
+}
+
+
 int main(int argv, char** argc){
-  char* nomFichier = "/home/dsanson/Documents/ITI3/Projet_Robot/PI-SmartRobot-24-25-DelaplaceYohann-LenobleLouis-PlanchotMael-SansonDylan-SourdrilleNathan/Programme/bin/algo/simple.txt";
+  char* nomFichier = "/home/dsanson/Documents/ITI3/Projet_Robot/PI-SmartRobot-24-25-DelaplaceYohann-LenobleLouis-PlanchotMael-SansonDylan-SourdrilleNathan/Programme/bin/algo/laby.txt";
   //char *nomFichier = argc[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;
   LDCDC_ListeDeCDC listeLiaisons = LDCDC_liste();
   LAB_Labyrinthe laby;
   PDNNN_PileDeNNN p;
+  LDCD_ListeDeCaseEtDirection casesDirections;
+  LDO_ListeDOrdre ordres;
+  
   GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
   p = TC_trouverPlusCourtChemin(laby);
-  afficherPile(p);
+  casesDirections = CEO_conversionCasesEnCasesEtDirections(laby, p);
+  ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);
+  afficherListeOrdre(ordres);
   return 0;
 }

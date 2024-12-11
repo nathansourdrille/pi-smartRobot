@@ -72,5 +72,21 @@ unsigned int PDNNN_longueur(PDNNN_PileDeNNN pile);
  */
 bool PDNNN_estPresent(PDNNN_PileDeNNN pile, unsigned int e);
 
+/**
+ * @brief Crée une copie indépendante d'une pile donnée.
+ * 
+ * @param p [E] La pile source à copier.
+ * @return Une nouvelle pile identique à la pile source. Renvoie `NULL` en cas d'erreur mémoire.
+ */
+PDNNN_PileDeNNN PDNNN_copier(PDNNN_PileDeNNN p);
+
+/**
+ * @brief Compare deux piles pour déterminer si elles sont égales.
+ * 
+ * @param p1 [E] La première pile à comparer.
+ * @param p2 [E] La deuxième pile à comparer.
+ * @return `true` si les deux piles sont égales, `false` sinon.
+ */
+bool PDNNN_egale(PDNNN_PileDeNNN p1, PDNNN_PileDeNNN p2);
 #endif
 

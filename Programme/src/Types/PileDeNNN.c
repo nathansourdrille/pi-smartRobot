@@ -51,3 +51,27 @@ bool PDNNN_estPresent(PDNNN_PileDeNNN pile, unsigned int e){
   }
   return presence;
 }
+
+
+PDNNN_PileDeNNN PDNNN_copier(PDNNN_PileDeNNN p) {
+  return LCDNNN_copier(p);
+}
+
+
+bool PDNNN_egale(PDNNN_PileDeNNN p1, PDNNN_PileDeNNN p2) {
+  PDNNN_PileDeNNN copie1 = PDNNN_copier(p1);
+  PDNNN_PileDeNNN copie2 = PDNNN_copier(p2);
+  bool sontEgales = true;
+
+  while (sontEgales && (!PDNNN_estVide(copie1) && (!PDNNN_estVide(copie2)))) {
+    if (PDNNN_obtenirElement(copie1) != PDNNN_obtenirElement(copie2)) {
+      sontEgales = false;
+    }
+    PDNNN_depiler(&copie1);
+    PDNNN_depiler(&copie2);
+    if ((!PDNNN_estVide(copie1) && (PDNNN_estVide(copie2))) || (PDNNN_estVide(copie1) && (!PDNNN_estVide(copie2)))) {
+      sontEgales = false;
+    }
+  }
+  return sontEgales;
+}

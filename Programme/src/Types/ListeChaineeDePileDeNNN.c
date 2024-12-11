@@ -74,3 +74,51 @@ void LCDPDNNN_supprimer(LCDPDNNN_ListeChaineeDePileDeNNN *uneListe){
 		LCDPDNNN_supprimer(uneListe);
 	}
 }
+
+
+void LCDPDNNN_concatener(LCDPDNNN_ListeChaineeDePileDeNNN *liste1, LCDPDNNN_ListeChaineeDePileDeNNN liste2) {
+  LCDPDNNN_ListeChaineeDePileDeNNN temp;
+
+  if (LCDPDNNN_estVide(*liste1)) {
+    *liste1 = liste2;
+  }
+  else {
+    if (!LCDPDNNN_estVide(liste2)) {
+      temp = LCDPDNNN_obtenirListeSuivante(*liste1);
+      LCDPDNNN_concatener(&temp, liste2);
+      if (LCDPDNNN_estVide(LCDPDNNN_obtenirListeSuivante(*liste1))) {
+	LCDPDNNN_fixerListeSuivante(liste1, temp);
+      }
+    }
+  }
+}
+
+
+
+void LCDPDNNN_inverser(LCDPDNNN_ListeChaineeDePileDeNNN *uneliste){
+  LCDPDNNN_ListeChaineeDePileDeNNN temp;
+
+  if (!LCDPDNNN_estVide(*uneliste)) {
+    temp = LCDPDNNN_obtenirListeSuivante(*uneliste);
+    LCDPDNNN_inverser(&temp);
+    LCDPDNNN_fixerListeSuivante(uneliste, LCDPDNNN_listeVide());
+    LCDPDNNN_concatener(&temp, *uneliste);
+    *uneliste = temp;
+  }
+}
+    
+
+
+
+LCDPDNNN_ListeChaineeDePileDeNNN LCDPDNNN_copier(LCDPDNNN_ListeChaineeDePileDeNNN uneliste){
+  LCDPDNNN_ListeChaineeDePileDeNNN copie= LCDPDNNN_listeVide();
+  LCDPDNNN_ListeChaineeDePileDeNNN temp = uneliste;
+  
+  while (!LCDPDNNN_estVide(temp)) {
+    LCDPDNNN_ajouter(&copie, LCDPDNNN_obtenirElement(temp));
+    temp = LCDPDNNN_obtenirListeSuivante(temp);
+  }
+  LCDPDNNN_inverser(&copie);
+
+  return copie;
+}

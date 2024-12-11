@@ -48,17 +48,18 @@ void EDPDNNN_retirer(EDPDNNN_EnsembleDePileDeNNN *unEnsemble, PDNNN_PileDeNNN el
 
 
 bool EDPDNNN_estPresent(EDPDNNN_EnsembleDePileDeNNN unEnsemble, PDNNN_PileDeNNN element){
-	LCDPDNNN_ListeChaineeDePileDeNNN noeudCourant = unEnsemble.lesElements;
-    	bool estPresent = false;
+  EDPDNNN_EnsembleDePileDeNNN copie = EDPDNNN_copier(unEnsemble);
+  bool estPresent = false;
+  PDNNN_PileDeNNN temp;
 
-   	while (!LCDPDNNN_estVide(noeudCourant) && !estPresent) {
-   		if (LCDPDNNN_obtenirElement(noeudCourant) == element){
-            		estPresent = true;
-        	}
-        	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
-    		}
-
-    		return estPresent;
+  while ((!estPresent) && (!(EDPDNNN_cardinalite(copie) == 0))) {
+    temp = EDPDNNN_obtenirPremierElement(copie);
+    EDPDNNN_retirer(&copie, temp);
+    if (PDNNN_egale(temp, element)) {
+      estPresent = true;
+    }
+  }
+  return estPresent;
 }
 
 
@@ -98,7 +99,7 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_intersection(EDPDNNN_EnsembleDePileDeNNN e1,
         	noeudCourant = LCDPDNNN_obtenirListeSuivante(noeudCourant);
     	}
 
-    	return intersectionEnsemble;
+	return intersectionEnsemble;
 }
 
 
@@ -122,4 +123,20 @@ PDNNN_PileDeNNN EDPDNNN_obtenirPremierElement(EDPDNNN_EnsembleDePileDeNNN unEnse
   PDNNN_PileDeNNN unePile;
   unePile = LCDPDNNN_obtenirElement(unEnsemble.lesElements);
   return unePile;
+}
+
+
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_copier(EDPDNNN_EnsembleDePileDeNNN unEnsemble) {
+  EDPDNNN_EnsembleDePileDeNNN copie = EDPDNNN_ensemble();
+  LCDPDNNN_ListeChaineeDePileDeNNN temp;
+  unsigned int i = 0;
+
+  copie.lesElements = LCDPDNNN_copier(unEnsemble.lesElements);
+  temp = copie.lesElements;
+  while (!LCDPDNNN_estVide(temp)) {
+    i++;
+    temp = LCDPDNNN_obtenirListeSuivante(temp);
+  }
+  copie.nbElements = i;
+  return copie;
 }

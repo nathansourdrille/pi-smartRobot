@@ -97,4 +97,12 @@ EDPDNNN_EnsembleDePileDeNNN EDPDNNN_soustraction(EDPDNNN_EnsembleDePileDeNNN e1,
  */
 PDNNN_PileDeNNN EDPDNNN_obtenirPremierElement(EDPDNNN_EnsembleDePileDeNNN unEnsemble);
 
+/**
+ * @brief Crée une copie profonde d'un ensemble de piles.
+ * 
+ * @param unEnsemble [E] L'ensemble de piles source à copier.
+ * @return Un nouvel ensemble contenant les mêmes piles que l'ensemble source. Renvoie `NULL`
+ *         en cas d'erreur mémoire ou si la copie ne peut pas être effectuée.
+ */
+EDPDNNN_EnsembleDePileDeNNN EDPDNNN_copier(EDPDNNN_EnsembleDePileDeNNN unEnsemble);
 #endif

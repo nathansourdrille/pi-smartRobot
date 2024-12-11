@@ -3,40 +3,70 @@
 La Raspberry est relié à différents composants utilisé sur le robot :    
 	\begin{itemize}
         \item $\bullet$ \textbf{capteur à ultrason} qui permet de détecter les potentiels obstacles devant
-        \item $\bullet$ \textbf{5 capteurs suiveurs de ligne} qui permet au robot de suivre la ligne en détectant la ligne noire 
+        \item $\bullet$ \textbf{4 capteurs suiveurs de ligne} qui permet au robot de suivre la ligne en détectant la ligne noire 
         \item $\bullet$ \textbf{2 moteurs} pour permettre au robot de se déplacer 
         \item $\bullet$ \textbf{une carte moteur  } pour controler les moteurs  
         \item $\bullet$ \textbf{un écran LCD} pour permettre l'affichage des commandes du robot en cours d'exécution 
         \item $\bullet$ \textbf{un buzzer} pour émettre un son lors des arrets d'urgences
         \item $\bullet$ \textbf{une batterie } pour alimenter en électricité la Raspberry
         \item $\bullet$ \textbf{2 piles } pour alimenter les moteurs en électricité 
-	\end{itemize} 
+        \item $\bullet$ \textbf{un bouton } pour ouvrir ou fermer le circuit électrique 
+	\item $\bullet$ \textbf{une LED } pour savoir si la batterie a encore des piles
+        \end{itemize} 
 \vspace{5mm}
   
 La batterie est reliée à la Raspberry pour l'alimenter en électricité, ce qui permet à celle-ci d'exécuter le programme permettant le déplacement du robot.
 De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin de recevoir ou d'émettre des signaux.
 \subsection{explication des différents GPIO utilisés}
 	\begin{itemize}
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour savoir si on active ou non le moteur 1.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour savoir si on active ou non le moteur 2.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{GRD} pour avoir une masse commune.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (+3.3V).
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 1.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 2.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SDA} pour la communiquation entre les 2 éléments (I2C).
-        \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SCL} pour la communiquation entre les 2 éléments (I2C).
-        \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{GND} pour avoir une masse commune.
-        \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{VCC} pour alimenter en électricité l'écran et la carte LCD.
-	\end{itemize}
-\vspace{5mm}
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour savoir si on active ou non le moteur 1.
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour savoir si on active ou non le moteur 2.
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{GRD} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (+3.3V).
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 1.
+                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 2.
+                
+                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SDA} pour la communiquation entre les 2 éléments (I2C).
+                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SCL} pour la communiquation entre les 2 éléments (I2C).
+                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{GND} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{VCC} pour alimenter en électricité l'écran et la carte LCD.
 
-Le numero de GPIO suivant est valide pour un seul capteur, pours les autres capteurs, ils sont branchés sur les GPIO ..., ont le même pin de masse pour avoir une masse commune, et le même pin d'alimentation.
-\vspace{5mm}
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} pour avoir une masse commune 
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{VCC} pour alimenter la carte en électricité (+3.3V)
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Trig/Tx} pour 
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Echo/Rx} pour
+
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} 
+
+        \end{itemize}
+        \vspace{5mm}
+
+        Le numero de GPIO suivant est valide pour un seul capteur, pours les autres capteurs, ils sont branchés sur les GPIO ..., ont le même pin de masse pour avoir une masse commune, et le même pin d'alimentation.
+        \vspace{5mm}
 
 	\begin{itemize}
-        \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin \textbf{GND} pour avoir une masse commune.
-        \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
-        \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin \textbf{GND} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
 	\end{itemize}
+
+        \vspace{5mm}
+\subsection{explication des autres composants branchés}
+
+        La \textbf{LED} est branchée au circuit en parallèle avec une résistance de $\Omega$. 
+        \textbf{Un bouton} (on/off) a été rajouté entre les piles et le moteur pour permettre la désactivation des moteurs et éviter le déchargement des piles lorsque le robot ne fonctionne pas.
+        \textbf{L'écran LCD} est relié à la carte LCD en faisant correspondre les pins, il en vas de même pour les moteurs et la carte moteur.
+
+\subsection{Réalisation du bilan énergétique au niveau de la Raspberry}
+
+        Selon la documentation de la Raspberry, nous savont que chaque pin peut délivrer jusqu'à \textbf{ mA} et \textbf{ V}. Au total on ne doit pas dépasser \textbf{ mA} et \textbf{ V} sur l'ensemble des pins de la Raspberry.
+        \vspace{5mm}
+        Détail de la consommation énergétique en prenant le pire des cas : chaque capteur est alimenté et transmet des données (carte moteur comprise même si les moteurs ne sont pas en fonctionnement).
+
+        \begin{itemize}
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin \textbf{GND} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
+                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
+        \end{itemize}
 
 

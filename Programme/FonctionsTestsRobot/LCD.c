@@ -93,8 +93,11 @@ void LCD_afficherFin(int lcdHandle){
 
 
 void main (){
+  if (wiringPiSetup()==-1){
+		printf("Problème d'initialization\n") ;
+    }//init wiringpi
+  int lcdHandle = initLcd();//init écran lcd
   //Faire les tests
-  int lcdHandle = LCD_initLcd();
   delay(1000);
   LCD_afficherAvancer(lcdHandle);
   delay(1000);

@@ -39,9 +39,7 @@ Direction LCDD_obtenirElement(LCDD_ListeChaineeDeDirection uneListe){
   Direction d;
 	assert(!LCDD_estVide(uneListe));
 	errno=0;
-	printf("LCDD test1 \n");
 	d = uneListe->element;
-	printf("LCDD test2 \n");
 	return d;
 }
 

@@ -18,7 +18,6 @@ EDD_EnsembleDeDirection EDD_ensemble(void){
 
 void EDD_ajouter(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
   if (!EDD_estPresent(*unEnsemble,direction)){
-    printf("EDD entree if \n");
     LCDD_ajouter(&unEnsemble->lesElements,direction);
     unEnsemble->nbElements = unEnsemble->nbElements +1;
   }
@@ -39,7 +38,7 @@ void EDD_retirer(EDD_EnsembleDeDirection *unEnsemble, Direction direction){
 	free(*noeudCourant);
 	*noeudCourant = NULL;
       }
-      unEnsemble->nbElements--;
+      unEnsemble->nbElements = unEnsemble->nbElements - 1;
       directionRetiree = true;
     } else {
       precedent = *noeudCourant;
@@ -53,15 +52,11 @@ bool EDD_estPresent(EDD_EnsembleDeDirection unEnsemble, Direction direction){
   bool estPresent = false;
 
   while (!LCDD_estVide(noeudCourant) && !estPresent) {
-    printf("EDD est present entree while\n");
     if (LCDD_obtenirElement(noeudCourant) == direction) {
-      printf("EDD est present entree if\n");
       estPresent = true;
     }
-    printf("EDD est present sortie if\n");
     noeudCourant = LCDD_obtenirListeSuivante(noeudCourant);
   }
-  printf("EDD est present sortie  while : %d \n", estPresent);
   return estPresent;
 }
 

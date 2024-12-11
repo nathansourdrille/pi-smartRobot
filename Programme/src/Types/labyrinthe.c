@@ -49,31 +49,21 @@ CD_CaseEtDirection LAB_caseDeSortie(LAB_Labyrinthe laby){
 
 EDD_EnsembleDeDirection LAB_directionsPossibles(LAB_Labyrinthe laby, unsigned int uneCase){
   LCDNNN_ListeChaineeDeNNN laListeDesLiaisons;
-  EDD_EnsembleDeDirection directionsPossibles;
+  EDD_EnsembleDeDirection directionsPossibles = EDD_ensemble();
   laListeDesLiaisons = MDA_obtenirLiens(laby.liaisonsCases,uneCase);
-  printf("LAB recuperation liste liaisons \n");
   while (!(laListeDesLiaisons==NULL)){
-    printf("LAB entree while \n");
     if (LCDNNN_obtenirElement(laListeDesLiaisons)==(uneCase+1)){
       EDD_ajouter(&directionsPossibles,D);
     }
-    printf("LAB apres premier if \n");
     if (LCDNNN_obtenirElement(laListeDesLiaisons)==(uneCase-1)){
       EDD_ajouter(&directionsPossibles,G);
     }
-    printf("LAB apres deuxieme if \n");
     if (LCDNNN_obtenirElement(laListeDesLiaisons)==((uneCase)-(laby.largeur))){
-      printf("LAB avant ajouter \n");
       EDD_ajouter(&directionsPossibles,H);
-      printf("LAB apres ajouter \n");
     }
-    printf("LAB apres troisieme if \n");
     if (LCDNNN_obtenirElement(laListeDesLiaisons)==((uneCase)+(laby.largeur))){
-      printf("LAB avant ajouter \n");
       EDD_ajouter(&directionsPossibles,B);
-      printf("LAB apres ajouter \n");
     }
-    printf("LAB avant obtenir liste suivante \n");
     laListeDesLiaisons = LCDNNN_obtenirListeSuivante(laListeDesLiaisons);
   }
   return directionsPossibles;

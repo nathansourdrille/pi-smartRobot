@@ -95,8 +95,9 @@ int main(int argv, char** argc){
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
   p = TC_trouverPlusCourtChemin(laby);
   casesDirections = CEO_conversionCasesEnCasesEtDirections(laby, p);
-  printf("Sortie LDCD \n");
   ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);
+  
   afficherListeOrdre(ordres);
+  
   return 0;
 }

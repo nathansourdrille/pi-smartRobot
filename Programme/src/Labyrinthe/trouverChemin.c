@@ -40,7 +40,6 @@ PDNNN_PileDeNNN TC_comparaisonChemins(EDPDNNN_EnsembleDePileDeNNN cheminsPossibl
   unsigned int longueurCourante;
   unsigned int plusPetiteLongueur;
   EDPDNNN_EnsembleDePileDeNNN lesCheminsPossibles = cheminsPossibles;
-  
   plusPetitePile = EDPDNNN_obtenirPremierElement(lesCheminsPossibles);
   EDPDNNN_retirer(&lesCheminsPossibles,plusPetitePile);
   plusPetiteLongueur = PDNNN_longueur(plusPetitePile);

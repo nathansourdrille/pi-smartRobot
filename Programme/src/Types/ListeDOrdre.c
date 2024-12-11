@@ -22,6 +22,7 @@ void LDO_inserer(LDO_ListeDOrdre *liste, Ordre element, unsigned int position) {
 
   if (position == 1) {
     LCDO_ajouter(&(liste->lesElements), element);
+    liste->nbElements++;
   }
   else {
     LCDO_ListeChaineeDOrdre courant = liste->lesElements;

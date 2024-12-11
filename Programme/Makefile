@@ -122,6 +122,7 @@ clean:
 	rm -f $(TESTDIR)/*.o
 	rm -rf $(DOCDIR)/*
 	rm -f bin/algo/main
+	rm -f bin/elec/*
 	rm -f src/*.o
 	rm -f src/tests/*.o
 	rm -f src/Types/*.o

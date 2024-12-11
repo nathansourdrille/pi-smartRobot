@@ -81,7 +81,7 @@ int main(){
         CM_avancer(80,0);
         i=i+1;
     }
-    
+
     CM_rotation(GAUCHE,80,0);
     CM_virage(GAUCHE,80,0);
     CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);

@@ -135,8 +135,8 @@ clean:
 SRCS = $(wildcard $(SRCDIR)/elec/*.c)
 OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/main.c,$(SRCS)))
 
-testRobot: $(BINDIRELEC)
-$(BINDIRELEC): $(OBJS) $(SRCDIR)/elec/maintests.c
+testRobot: $(BINDIRELEC)/*
+$(BINDIRELEC)/* : $(OBJS) $(SRCDIR)/elec/maintests.c
 	$(CC) $(CFLAGS) $^ -o $@ -lwiringPi -lwiringPiDev
 
 

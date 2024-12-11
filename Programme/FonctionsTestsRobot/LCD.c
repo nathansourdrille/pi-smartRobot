@@ -94,3 +94,18 @@ void LCD_afficherFin(int lcdHandle){
 
 void main (){
   //Faire les tests
+  int lcdHandle = LCD_initLcd();
+  delay(1000);
+  LCD_afficherAvancer(lcdHandle);
+  delay(1000);
+  LCD_afficherVirageDroite(lcdHandle);
+  delay(1000);
+  LCD_afficherVirageGauche(lcdHandle);
+  delay(1000);
+  LCD_afficherIntersection(lcdHandle);
+  delay(1000);
+  LCD_afficherArretUrgence(lcdHandle);
+  delay(1000);
+  LCD_afficherFin(lcdHandle);
+
+}

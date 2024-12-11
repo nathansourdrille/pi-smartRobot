@@ -10,8 +10,9 @@ int moteurEN34 = 32 ; //enable droite
 int valeur = 0;
 int sens = 1;
 
-void setup() {
-  int pourcentage;
+void setup(int pourcentageG, int pourcentageD,int duree) {
+  wiringPiSetupGpio();
+
   pinMode(moteurEN12,OUTPUT_PWM);
   pinMode(moteur1A,OUTPUT);
   pinMode(moteur2A,OUTPUT);
@@ -24,11 +25,26 @@ void setup() {
   digitalWrite(moteurA2,0);
   digitalWrite(moteurA4,0);
   digitalWrite(moteurA3,1);
-  scanf("%d", &pourcentage);
-  pwmWrite(moteurEN12,(1024*pourcentage)/100);
-  pwmWrite(moteurEN34,(1024*pourcentage)/100);
-  delay(10000);
+
+  pwmWrite(moteurEN12,(1024*pourcentageG)/100);
+  pwmWrite(moteurEN34,(1024*pourcentageD)/100);
+  delay(duree);
   digitalWrite(moteurEN12,LOW);
   digitalWrite(moteurEN34,LOW);
   
+}
+
+void main(void){
+  // tests vitesse moteur pour avancer droit :
+  int pourcentageG;
+  int pourcentageD;
+  int duree;
+  printf("pourcentage moteur gauche \n ");
+  scanf("%d", &pourcentageG);
+  printf("pourcentage moteur droit \n ");
+  scanf("%d", &pourcentageD);
+  printf("durée de l'opération ?  \n ");
+  scanf("%d", &duree);
+
+  setup(pourcentageG,pourcentageD,duree);
 }

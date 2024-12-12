@@ -1,10 +1,10 @@
-#include "elec/parcoursLabyrinthe.h"
-#include "elec/capteurLigne.h"
-#include "elec/capteurObstacle.h"
-#include "elec/buzz.h"
-#include "elec/codeMoteur.h"
-#include "elec/ecran.h"
-#include "elec/setup.h"
+#include "../../include/elec/parcoursLabyrinthe.h"
+#include "../../include/elec/capteurLigne.h"
+#include "../../include/elec/capteurObstacle.h"
+#include "../../include/elec/buzz.h"
+#include "../../include/elec/codeMoteur.h"
+#include "../../include/elec/ecran.h"
+#include "../../include/elec/setup.h"
 #include "Types/Ordre.h"
 
 int obstacle = 0;//obstacle devant?

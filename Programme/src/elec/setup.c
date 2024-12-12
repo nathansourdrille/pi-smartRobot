@@ -3,7 +3,7 @@
  * @brief Setup tout les composants utiliser
  */
 
-#include "elec/setup.h"
+#include "../../include/elec/setup.h"
 
 /**
  * @brief SET_setupBranchement permet de setup tout les port de la raspberry qu'on va utiliser pour : les moteurs, les capteurs de lignes, le buzzer, le capteur d'obstacle.

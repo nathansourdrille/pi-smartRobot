@@ -3,8 +3,8 @@
  * @brief Spécifie les fonctions du buzzer
  */
 
-#include "buzz.h"
-#include "setup.h"
+#include "../../include/elec/buzz.h"
+#include "../../include/elec/setup.h"
 
 /**
  * @brief BUZZ_buzz permet d'activer le buzzer  

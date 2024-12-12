@@ -9,13 +9,14 @@
 #include <wiringPi.h>
 #include <softPwm.h>
 #include <sys/time.h> 
+#include <lcd.h>
 
-#include "ecran.h"
-#include "codeMoteur.h"
-#include "capteurObstacle.h"
-#include "capteurLigne.h"
-#include "buzz.h"
-#include "setup.h"
+#include "../../include/elec/ecran.h"
+#include "../../include/elec/codeMoteur.h"
+#include "../../include/elec/capteurObstacle.h"
+#include "../../include/elec/capteurLigne.h"
+#include "../../include/elec/buzz.h"
+#include "../../include/elec/setup.h"
 
 #include "Types/ListeDOrdre.h"
 

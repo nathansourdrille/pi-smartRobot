@@ -2,25 +2,7 @@
  * @file lcd.c
  * @brief Spécifie les fonctions relatives à l'écran lcd
  */
-
-#include <wiringPi.h>  
-#include <stdio.h>  
-#include <sys/time.h> 
-
-#include <pcf8574.h>
-#include <stdlib.h> 
-#include <wiringPiI2C.h>
-#include <stdbool.h>
-
-#include <unistd.h>
-#include <softPwm.h>
-#include <math.h>
-#include <time.h>
-#include <string.h>
-#include <stdint.h>
-#include <lcd.h>
-
-#include "elec/ecran.h"
+#include "../../include/elec/ecran.h"
 
 //constante LCD
 

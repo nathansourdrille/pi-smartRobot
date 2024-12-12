@@ -3,9 +3,9 @@
  * @brief Spécifie les différentes fonctions permettant de faire bouger le robot.
  */
 
-#include "elec/setup.h"
-#include "elec/codeMoteur.h"
-#include "elec/capteurLigne.h"
+#include "../../include/elec/setup.h"
+#include "../../include/elec/codeMoteur.h"
+#include "../../include/elec/capteurLigne.h"
 
 
 int etape = 0;//variable globale pour l'étape dans un tournant

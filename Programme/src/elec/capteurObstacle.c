@@ -13,8 +13,8 @@
 #include <wiringPi.h>
 #include <softPwm.h>
 #include <sys/time.h> 
-#include "elec/capteurObstacle.h" 
-#include "elec/setup.h"
+#include "../../include/elec/capteurObstacle.h" 
+#include "../../include/elec/setup.h"
 
 /**
  * @brief CO_distanceMesure permet de mesurer la distance avec un potenciel obstacle face au robot.

@@ -9,6 +9,7 @@
 #include <wiringPi.h>
 #include <softPwm.h>
 #include <sys/time.h> 
+#include <lcd.h>
 
 #include "elec/lcd.h"
 #include "elec/codeMoteur.h"

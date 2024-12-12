@@ -3,8 +3,8 @@
  * @brief Spécifie les fonctions analysant les lignes sous le robot.
  */
 
-#include "elec/capteurLigne.h"
-#include "elec/setup.h"
+#include "../../include/elec/capteurLigne.h"
+#include "../../include/elec/setup.h"
 
 /**
  * @brief CL_detectionIntersection permet de savoir si on a détecté une intersection.

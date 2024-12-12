@@ -6,9 +6,6 @@
 #ifndef __SETUP__
 #define __SETUP__
 
-#include <stdio.h>
-#include <wiringPi.h>
-
 /**
  * @def BUZZ
  * Le port physique de la raspberry associer au buzzer

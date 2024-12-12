@@ -18,7 +18,7 @@
 #include "../../include/elec/buzz.h"
 #include "../../include/elec/setup.h"
 
-#include "Types/ListeDOrdre.h"
+#include "../../include/Types/ListeDOrdre.h"
 
 int main(){
     if (wiringPiSetup()==-1){

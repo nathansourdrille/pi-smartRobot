@@ -5,7 +5,8 @@
 #include "../../include/elec/codeMoteur.h"
 #include "../../include/elec/ecran.h"
 #include "../../include/elec/setup.h"
-#include "Types/Ordre.h"
+
+#include "../../include/Types/Ordre.h"
 
 int obstacle = 0;//obstacle devant?
 float distance = 0;//distance mesurer par les capteurs ultrason

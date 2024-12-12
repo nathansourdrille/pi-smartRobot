@@ -11,14 +11,14 @@
 #include <sys/time.h> 
 #include <lcd.h>
 
-#include "elec/lcd.h"
-#include "elec/codeMoteur.h"
-#include "elec/capteurObstacle.h"
-#include "elec/capteurLigne.h"
-#include "elec/buzz.h"
-#include "elec/setup.h"
+#include "include/elec/lcd.h"
+#include "include/elec/codeMoteur.h"
+#include "include/elec/capteurObstacle.h"
+#include "include/elec/capteurLigne.h"
+#include "include/elec/buzz.h"
+#include "include/elec/setup.h"
 
-#include "Types/ListeDOrdre.h"
+#include "include/Types/ListeDOrdre.h"
 
 void afficherListe(LCDO_ListeChaineeDOrdre uneListe){
   if (!(LCDO_estVide(uneListe))){

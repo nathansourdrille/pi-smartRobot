@@ -1,5 +1,5 @@
 /**
- * @file capteurLigne.c
+ * @file capteurLigne.h
  * @brief Décris les fonctions analysant les lignes sous le robot.
  */
 #ifndef __CAPTEURLIGNE__

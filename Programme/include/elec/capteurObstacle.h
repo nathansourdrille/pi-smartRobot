@@ -1,5 +1,5 @@
 /**
- * @file capteurObstacle.c
+ * @file capteurObstacle.h
  * @brief Décris les fonctions relative à la détection d'un mur devant le robot.
  */
 #ifndef __CAPTEUROBSTACLE__

@@ -1,5 +1,5 @@
 /**
- * @file ecran.c
+ * @file ecran.h
  * @brief Décris les fonctions relatives à l'écran lcd
  */
 

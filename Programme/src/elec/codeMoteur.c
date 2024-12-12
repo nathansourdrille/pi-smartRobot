@@ -7,6 +7,9 @@
 #include "elec/codeMoteur.h"
 #include "elec/capteurLigne.h"
 
+
+int etape = 0;//variable globale pour l'étape dans un tournant
+
 /**
  * @brief CM_rotation permet au robot d'effectuer une rotation sur lui-même
  * 
@@ -15,9 +18,6 @@
  * @param obstacle indique si il y a un obstacle sur le chemin via un thread associé
  * 
  */
-
-int etape = 0;//variable globale pour l'étape dans un tournant
-
 void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;

@@ -64,11 +64,11 @@ int main(){
     int lcdHandle = LCD_initLcd();//init écran lcd
     
     CM_setupMoteur(80,80,1,1,1);
-/*
-    CM_rotation(GAUCHE,80,0);
-    CM_virage(GAUCHE,80,0);
-    CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
+
+    /*
+    CM_tourner(Droite, 80, 0)
     */
+    
 
     //recup ordres
     /*
@@ -77,6 +77,24 @@ int main(){
     listeOrdres = recupererOrdres();
 
     PL_parcoursLabyrinthe(100, lcdHandle, listeOrdres);*/
+
+    /*
+    CM_rotation(GAUCHE,80,0);
+    CM_virage(GAUCHE,80,0);
+    CM_setupMoteur(80, 80, 1, 1, 1);
+
+        while(1){
+        if (capteurAr == 1) {
+		    printf("1");
+	    }
+	    else {
+		    printf("0");
+	    }
+    }
+      while(1){
+        printf("%f",CO_distanceMesure());
+    }
+    */
 
     return 0;
 }

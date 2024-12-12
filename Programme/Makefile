@@ -1,34 +1,33 @@
-SRCDIR = src
-TYPESDIR = src/Types
-INCLUDEDIR = include
-BINDIRELEC = bin/elec
-
-SRCS = $(wildcard $(SRCDIR)/elec/*.c)
-SRCS += $(TYPESDIR)/ListeDOrdre.c
-OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/main.c,$(SRCS)))
-OBJS += $(BINDIRELEC)/ListeDOrdre.o
-
+# Compiler and flags
 CC = gcc
-CFLAGS = -Wall -pedantic -g -I$(TYPESDIR)
+CFLAGS = -Wall -Wextra -pedantic -g -Isrc/elec -Isrc/Types
 LDFLAGS = -lwiringPi -lwiringPiDev
 
-# Create bin/elec if it doesn't exist
-$(BINDIRELEC):
-	mkdir -p $(BINDIRELEC)
+# Directories
+SRCDIR = src
+ELECDIR = $(SRCDIR)/elec
+TYPESDIR = $(SRCDIR)/Types
+BINDIR = bin
 
-# Target to build the testRobot executable
-testRobot: $(BINDIRELEC) $(BINDIRELEC)/testRobot
+# Files
+SRC_MAIN = main.c
+ELEC_SRCS = $(wildcard $(ELECDIR)/*.c)
+TYPES_SRCS = $(wildcard $(TYPESDIR)/*.c)
+OBJS = $(patsubst %.c, $(BINDIR)/%.o, $(SRC_MAIN) $(ELEC_SRCS) $(TYPES_SRCS))
+EXEC = $(BINDIR)/main
 
-$(BINDIRELEC)/testRobot: $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $@ $(LDFLAGS)
+# Rules
+all: $(EXEC)
 
-# Compile object files from src/elec
-$(BINDIRELEC)/%.o: $(SRCDIR)/elec/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(EXEC): $(OBJS)
+	@mkdir -p $(BINDIR)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
 
-# Compile object file from src/Types
-$(BINDIRELEC)/ListeDOrdre.o: $(TYPESDIR)/ListeDOrdre.c
+$(BINDIR)/%.o: %.c
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(BINDIRELEC)/*.o $(BINDIRELEC)/testRobot
+	rm -rf $(BINDIR)
+
+.PHONY: all clean

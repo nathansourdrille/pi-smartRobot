@@ -1,33 +1,32 @@
-# Compiler and flags
+# Chemins des répertoires
+SRC_DIR = src
+ELEC_DIR = $(SRC_DIR)/elec
+TYPES_DIR = $(SRC_DIR)/Types
+INCLUDE_TYPES_DIR = include/Types
+BIN_DIR = bin
+
+# Compilateur et options
 CC = gcc
-CFLAGS = -Wall -Wextra -pedantic -g -Isrc/elec -Isrc/Types
-LDFLAGS = -lwiringPi -lwiringPiDev
+CFLAGS = -Wall -Wextra -pedantic -g -I$(ELEC_DIR) -I$(TYPES_DIR) -I$(INCLUDE_TYPES_DIR)
 
-# Directories
-SRCDIR = src
-ELECDIR = $(SRCDIR)/elec
-TYPESDIR = $(SRCDIR)/Types
-BINDIR = bin
+# Liste des fichiers source et objets
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c $(ELEC_DIR)/*.c $(TYPES_DIR)/*.c)
+OBJ_FILES = $(patsubst $(SRC_DIR)/%.c,$(BIN_DIR)/%.o,$(SRC_FILES))
 
-# Files
-SRC_MAIN = $(SRCDIR)/main.c
-ELEC_SRCS = $(wildcard $(ELECDIR)/*.c)
-TYPES_SRCS = $(wildcard $(TYPESDIR)/*.c)
-OBJS = $(patsubst %.c, $(BINDIR)/%.o, $(SRC_MAIN) $(ELEC_SRCS) $(TYPES_SRCS))
-EXEC = $(BINDIR)/main
+# Cible finale
+TARGET = $(BIN_DIR)/robot
 
-# Rules
-all: $(EXEC)
+# Règles de compilation
+all: $(TARGET)
 
-$(EXEC): $(OBJS)
-	@mkdir -p $(BINDIR)
-	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+$(TARGET): $(OBJ_FILES)
+	$(CC) $(CFLAGS) -o $@ $^ -lwiringPi -lwiringPiDev
 
-$(BINDIR)/%.o: %.c
-	@mkdir -p $(dir $@)
+$(BIN_DIR)/%.o: $(SRC_DIR)/%.c
+	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(BINDIR)
+	rm -rf $(BIN_DIR)
 
 .PHONY: all clean

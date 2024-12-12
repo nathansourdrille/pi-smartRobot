@@ -5,7 +5,7 @@ BINDIRELEC = bin/elec
 
 SRCS = $(wildcard $(SRCDIR)/elec/*.c)
 SRCS += $(TYPESDIR)/ListeDOrdre.c
-OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(SRCS))
+OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/main.c,$(SRCS)))
 OBJS += $(BINDIRELEC)/ListeDOrdre.o
 
 CC = gcc

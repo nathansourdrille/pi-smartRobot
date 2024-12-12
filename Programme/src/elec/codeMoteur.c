@@ -2,7 +2,11 @@
  * @file codeMoteur.c
  * @brief Spécifie les différentes fonctions permettant de faire bouger le robot.
  */
-
+#include <lcd.h>
+#include <wiringPiI2C.h>
+#include <wiringPi.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "../../include/elec/setup.h"
 #include "../../include/elec/codeMoteur.h"
 #include "../../include/elec/capteurLigne.h"

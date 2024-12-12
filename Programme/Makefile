@@ -145,16 +145,21 @@ clean:
 	rm -f src/pointO/src/tests/*
 	rm -f src/Labyrinthe/*.o
 
+
 SRCS = $(wildcard $(SRCDIR)/elec/*.c)
+SRCS += $(SRCDIR)/Types/ListeDOrdre.c  # Ajoute ici le fichier contenant LDO_*
 OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/main.c,$(SRCS)))
 
-testRobot: $(BINDIRELEC)/*
-$(BINDIRELEC)/* : $(OBJS) $(SRCDIR)/elec/maintests.c
-	$(CC) $(LDFLAG) $^ -o $@ -lwiringPi -lwiringPiDev
-# $(BINDIR)/*.o
+testRobot: $(BINDIRELEC)/testRobot
+	$(CC) $(CFLAGS) $(OBJS) -o $@ -lwiringPi -lwiringPiDev
 
+# Compilation des fichiers objets à partir des fichiers .c dans src/elec
 $(BINDIRELEC)/%.o: $(SRCDIR)/elec/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(BINDIRELEC)/%.o : $(TYPESDIR)/%.c
+# Compilation des fichiers objets à partir des fichiers .c dans src/Types
+$(BINDIRELEC)/%.o: $(TYPESDIR)/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BINDIRELEC)/testRobot: $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $@ -lwiringPi -lwiringPiDev

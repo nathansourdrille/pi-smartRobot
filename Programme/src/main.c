@@ -11,54 +11,42 @@
 #include <sys/time.h> 
 #include <lcd.h>
 
-#include "include/elec/lcd.h"
-#include "include/elec/codeMoteur.h"
-#include "include/elec/capteurObstacle.h"
-#include "include/elec/capteurLigne.h"
-#include "include/elec/buzz.h"
-#include "include/elec/setup.h"
-
-#include "include/Types/ListeDOrdre.h"
-
-void afficherListe(LCDO_ListeChaineeDOrdre uneListe){
-  if (!(LCDO_estVide(uneListe))){
-    printf("%d\n",LCDO_obtenirElement(uneListe));
-    printf(" \n");
-    afficherListe(LCDO_obtenirListeSuivante(uneListe));
-  } 
-}
+#include "../include/elec/ecran.h"
+#include "../include/elec/codeMoteur.h"
+#include "../include/elec/capteurObstacle.h"
+#include "../include/elec/capteurLigne.h"
+#include "../include/elec/buzz.h"
+#include "../include/elec/setup.h"
+#include "../include/elec/parcoursLabyrinthe.h"
 
 
-LDO_ListeDordre recupererOrdres(){
+#include "../include/Types/ListeDOrdre.h"
+
+
+LDO_ListeDOrdre recupererOrdres(){
   char lOrdre='z' ;
-  LDO_ListeDOrdre laListeInversee;
+  int i= 1;
   LDO_ListeDOrdre laListe;
   
-  laListeInversee = LDO_liste();
   laListe = LDO_liste();
   while (!(lOrdre=='.')){
     printf("Donnez un ordre (A/G/D/.) : \n"); 
-    scanf(%c, &lOrdre);
+    scanf("%c", &lOrdre);
     switch (lOrdre){
     case ('A'):
-      LDO_inserer(*laListeInversee,AV);
+      LDO_inserer(&laListe,AV,i);
       break;
     case ('G'):
-      LDO_inserer(*laListeInversee,TG);
+      LDO_inserer(&laListe,TG,i);
       break;
     case ('D'):
-      LOD_inserer(*laListeInversee,TD);
+      LDO_inserer(&laListe,TD,i);
       break;
     default:
       break;
     }
+    i++;
   }
-  while (!(LDO_estVide(laListeInversee))){
-    LDO_inserer(*laListe,LDO_obtenirElement(laListeInversee,1));
-    LDO_supprimer(*laListeInversee,1);
-  }
-  printf("Votre liste d'ordre est : \n");
-  afficherListe(laListe.lesElements);
   return laListe;
 }
 
@@ -73,10 +61,10 @@ int main(){
     
     SET_setupBranchement();
 
-    int lcdHandle = initLcd();//init écran lcd
+    int lcdHandle = LCD_initLcd();//init écran lcd
     
     //recup ordres
-    LDO_listeDOrdre listeOrdres;
+    LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     listeOrdres = recupererOrdres();
 

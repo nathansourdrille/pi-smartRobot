@@ -2,7 +2,7 @@
  * @file setup.c
  * @brief Setup tout les composants utiliser
  */
-
+#include <wiringPi.h>
 #include "../../include/elec/setup.h"
 
 /**

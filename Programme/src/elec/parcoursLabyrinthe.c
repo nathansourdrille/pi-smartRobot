@@ -1,3 +1,5 @@
+#include <wiringPi.h>
+
 #include "../../include/elec/parcoursLabyrinthe.h"
 #include "../../include/elec/capteurLigne.h"
 #include "../../include/elec/capteurObstacle.h"
@@ -7,6 +9,7 @@
 #include "../../include/elec/setup.h"
 
 #include "../../include/Types/Ordre.h"
+#include "../../include/Types/ListeDOrdre.h"
 
 int obstacle = 0;//obstacle devant?
 float distance = 0;//distance mesurer par les capteurs ultrason
@@ -22,7 +25,7 @@ while(1){
           obstacle = 0;
       }
       else{
-          SET_setupMoteur(0,0,0,0,1);
+          CM_setupMoteur(0,0,0,0,1);
           BUZZ_buzz();
           obstacle = 1;
       }

@@ -2,7 +2,11 @@
  * @file buzz.c
  * @brief Spécifie les fonctions du buzzer
  */
-
+#include <lcd.h>
+#include <wiringPiI2C.h>
+#include <wiringPi.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "../../include/elec/buzz.h"
 #include "../../include/elec/setup.h"
 

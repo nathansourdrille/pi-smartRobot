@@ -1,7 +1,12 @@
 /**
- * @file lcd.c
+ * @file ecran.c
  * @brief Spécifie les fonctions relatives à l'écran lcd
  */
+#include <lcd.h>
+#include <wiringPiI2C.h>
+#include <wiringPi.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "../../include/elec/ecran.h"
 
 //constante LCD

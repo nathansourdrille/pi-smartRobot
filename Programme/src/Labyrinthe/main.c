@@ -81,7 +81,7 @@ void afficherListeOrdre(LDO_ListeDOrdre o){
 
 
 int main(int argv, char** argc){
-  char* nomFichier = "/home/dsanson/Documents/ITI3/Projet_Robot/PI-SmartRobot-24-25-DelaplaceYohann-LenobleLouis-PlanchotMael-SansonDylan-SourdrilleNathan/Programme/bin/algo/laby.txt";
+  char* nomFichier = "bin/algo/laby.txt";
   //char *nomFichier = argc[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;

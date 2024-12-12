@@ -1,3 +1,8 @@
+/**
+ * @file buzz.c
+ * @brief Décris les fonctions du buzzer
+ */
+
 #ifndef __BUZZ__
 #define __BUZZ__
 
@@ -12,7 +17,13 @@
 #include <softPwm.h>
 #include <sys/time.h> 
 
+/**
+ * @brief BUZZ_buzz permet d'activer le buzzer  
+ */
 void BUZZ_buzz();
+/**
+ * @brief BUZZ_debuzz permet de désactiver le buzzer  
+ */
 void BUZZ_debuzz();
 
 #endif

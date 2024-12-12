@@ -10,11 +10,11 @@ TYPESDIR = $(SRCDIR)/Types
 BINDIR = bin
 
 # Files
-SRC_MAIN = main.c
+SRC_MAIN = $(SRCDIR)/main.c
 ELEC_SRCS = $(wildcard $(ELECDIR)/*.c)
 TYPES_SRCS = $(wildcard $(TYPESDIR)/*.c)
 OBJS = $(patsubst %.c, $(BINDIR)/%.o, $(SRC_MAIN) $(ELEC_SRCS) $(TYPES_SRCS))
-EXEC = $(BINDIR)
+EXEC = $(BINDIR)/main
 
 # Rules
 all: $(EXEC)

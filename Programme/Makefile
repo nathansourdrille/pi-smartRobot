@@ -14,7 +14,7 @@ SRC_MAIN = main.c
 ELEC_SRCS = $(wildcard $(ELECDIR)/*.c)
 TYPES_SRCS = $(wildcard $(TYPESDIR)/*.c)
 OBJS = $(patsubst %.c, $(BINDIR)/%.o, $(SRC_MAIN) $(ELEC_SRCS) $(TYPES_SRCS))
-EXEC = $(BINDIR)/main
+EXEC = $(BINDIR)
 
 # Rules
 all: $(EXEC)

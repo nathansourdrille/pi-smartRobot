@@ -1,3 +1,8 @@
+/**
+ * @file setup.h
+ * @brief Setup tout les composants utiliser
+ */
+
 #ifndef __SETUP__
 #define __SETUP__
 
@@ -52,6 +57,9 @@
 #define capteurG 26
 #define capteurAr 6
 
+/**
+ * @brief SET_setupBranchement permet de setup tout les port de la raspberry qu'on va utiliser pour : les moteurs, les capteurs de lignes, le buzzer, le capteur d'obstacle.
+ */
 void SET_setupBranchement();
 
 #endif

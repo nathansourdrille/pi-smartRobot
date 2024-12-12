@@ -1,5 +1,5 @@
 /**
- * @file buzz.c
+ * @file buzz.h
  * @brief Décris les fonctions du buzzer
  */
 

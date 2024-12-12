@@ -18,6 +18,7 @@ ElecDIR = FonctionTestRobot
 TESTDIR = src/tests
 INCLUDEDIR = include
 DOCDIR = docs
+ELECDIRSRC = src/elec
 
 PRG = bin/main
 DOC = docs
@@ -38,6 +39,18 @@ all: $(PRG) $(DOC) $(TESTS)
 
 $(PRG): $(SRCDIR)/main.o
 	$(CC) -o $@ $^ $(LDFLAGS)
+
+$(SRCDIR)/main.o : $(SRCDIR)/main.c
+	$(CC) -c $@ $^ $(CFLAGS) 
+
+$(TYPESDIR)/%.o : $(TYPESDIR)/%.c 
+	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types 
+
+$(LabyDIR)/%.o : $(LabyDIR)/%.c 
+	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Labyrinthe 
+
+$(ELECDIRSRC)/%.o : $(ELECDIRSRC)/%.c 
+	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/elec
 
 prg: $(PRG)
 
@@ -137,8 +150,11 @@ OBJS = $(patsubst $(SRCDIR)/elec/%.c,$(BINDIRELEC)/%.o,$(filter-out $(SRCDIR)/ma
 
 testRobot: $(BINDIRELEC)/*
 $(BINDIRELEC)/* : $(OBJS) $(SRCDIR)/elec/maintests.c
-	$(CC) $(CFLAGS) $^ -o $@ -lwiringPi -lwiringPiDev
-
+	$(CC) $(LDFLAG) $^ -o $@ -lwiringPi -lwiringPiDev
+# $(BINDIR)/*.o
 
 $(BINDIRELEC)/%.o: $(SRCDIR)/elec/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BINDIRELEC)/%.o : $(TYPESDIR)/%.c
 	$(CC) $(CFLAGS) -c $< -o $@

@@ -38,19 +38,19 @@ DOXYGEN = doxygen
 all: $(PRG) $(DOC) $(TESTS)
 
 $(PRG): $(SRCDIR)/main.o
-	$(CC) -o $@ $^ $(LDFLAGS)
+	$(CC)  -o $(PRG) $(SRCDIR)/main.o $(TYPESDIR)/*.o $(LabyDIR)/*.o $(ELECDIRSRC)/*.o  $(LDFLAG)
 
 $(SRCDIR)/main.o : $(SRCDIR)/main.c
-	$(CC) -c $@ $^ $(CFLAGS) 
-
-$(TYPESDIR)/%.o : $(TYPESDIR)/%.c 
-	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types 
-
-$(LabyDIR)/%.o : $(LabyDIR)/%.c 
-	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Labyrinthe 
-
-$(ELECDIRSRC)/%.o : $(ELECDIRSRC)/%.c 
-	$(CC) -c $@ $^ $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/elec
+	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
+		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
+	done 
+	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3" | grep -v "main");do \
+		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
+	done 
+	for file in $(shell ls $(ELECDIRSRC)/*.c | cut -d '/' -f "3" | grep -v "main");do \
+		$(CC) -c $(ELECDIRSRC)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ELECDIRSRC)/$${file%.c}.o;\
+	done 
+	$(CC) -c $(SRCDIR)/main.c -o $(SRCDIR)/main.o -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec $(CFLAGS)
 
 prg: $(PRG)
 

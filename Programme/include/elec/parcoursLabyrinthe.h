@@ -1,5 +1,5 @@
 /**
- * @file parcoursLabyrinthe.c
+ * @file parcoursLabyrinthe.h
  * @brief Décris le parcours du labyrinthe
  */
 

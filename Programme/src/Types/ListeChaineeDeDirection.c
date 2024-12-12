@@ -4,8 +4,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/ListeChaineeDeDirection.h"
-#include "Types/Direction.h"
+#include "../../include/Types/ListeChaineeDeDirection.h"
+#include "../../include/Types/Direction.h"
 
 
 LCDD_ListeChaineeDeDirection LCDD_listeVide(){

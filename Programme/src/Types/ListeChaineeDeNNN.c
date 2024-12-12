@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/ListeChaineeDeNNN.h"
+#include "../../include/Types/ListeChaineeDeNNN.h"
 
  
 LCDNNN_ListeChaineeDeNNN LCDNNN_listeVide(){

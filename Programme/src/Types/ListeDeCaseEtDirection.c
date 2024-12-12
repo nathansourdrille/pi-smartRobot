@@ -3,9 +3,9 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/caseEtDirection.h"
-#include "Types/ListeChaineeDeCaseEtDirection.h"
-#include "Types/ListeDeCaseEtDirection.h" 
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/ListeChaineeDeCaseEtDirection.h"
+#include "../../include/Types/ListeDeCaseEtDirection.h" 
 
 
 LDCD_ListeDeCaseEtDirection LDCD_liste() {

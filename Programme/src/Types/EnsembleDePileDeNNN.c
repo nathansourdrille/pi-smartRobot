@@ -3,8 +3,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/EnsembleDePileDeNNN.h"
-#include "Types/ListeChaineeDePileDeNNN.h"
+#include "../../include/Types/EnsembleDePileDeNNN.h"
+#include "../../include/Types/ListeChaineeDePileDeNNN.h"
 
 
 EDPDNNN_EnsembleDePileDeNNN EDPDNNN_ensemble(){

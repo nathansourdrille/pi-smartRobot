@@ -3,8 +3,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/Ordre.h"
-#include "Types/ListeChaineeDOrdre.h"
+#include "../../include/Types/Ordre.h"
+#include "../../include/Types/ListeChaineeDOrdre.h"
 
 
 LCDO_ListeChaineeDOrdre LCDO_listeVide(){

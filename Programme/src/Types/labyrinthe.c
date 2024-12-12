@@ -1,13 +1,13 @@
 #include <errno.h>
 #include <assert.h>
 #include <stdio.h>
-#include "Types/Direction.h"
-#include "Types/EnsembleDeNNN.h"
-#include "Types/EnsembleDeDirection.h"
-#include "Types/MatriceDAdjacence.h"
-#include "Types/caseEtDirection.h"
-#include "Types/labyrinthe.h"
-#include "Types/ListeChaineeDeNNN.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/EnsembleDeNNN.h"
+#include "../../include/Types/EnsembleDeDirection.h"
+#include "../../include/Types/MatriceDAdjacence.h"
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/ListeChaineeDeNNN.h"
 
 
 LAB_Labyrinthe LAB_labyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionEntree, Direction directionSortie){

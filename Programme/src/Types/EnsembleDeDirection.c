@@ -4,9 +4,9 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/EnsembleDeDirection.h"
-#include "Types/Direction.h"
-#include "Types/ListeChaineeDeDirection.h"
+#include "../../include/Types/EnsembleDeDirection.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/ListeChaineeDeDirection.h"
 
 EDD_EnsembleDeDirection EDD_ensemble(void){
   EDD_EnsembleDeDirection ensemble;

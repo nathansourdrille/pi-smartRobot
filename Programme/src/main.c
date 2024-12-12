@@ -63,8 +63,7 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
-    CM_setupMoteur(80,80,1,1,0);
-    delay(1000);
+    CM_setupMoteur(80,80,1,1,1);
 /*
     CM_rotation(GAUCHE,80,0);
     CM_virage(GAUCHE,80,0);

@@ -63,12 +63,24 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
+    int i=0;
+    while(i<5000){
+        CM_avancer(80,0);
+        i=i+1;
+    }
+/*
+    CM_rotation(GAUCHE,80,0);
+    CM_virage(GAUCHE,80,0);
+    CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
+    */
+
     //recup ordres
+    /*
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     listeOrdres = recupererOrdres();
 
-    PL_parcoursLabyrinthe(100, lcdHandle, listeOrdres);
+    PL_parcoursLabyrinthe(100, lcdHandle, listeOrdres);*/
 
     return 0;
 }

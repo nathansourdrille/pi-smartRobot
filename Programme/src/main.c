@@ -61,7 +61,7 @@ int main(){
     int lcdHandle = LCD_initLcd();//init écran lcd
     
     while(1){
-        if (capteurAv == 1) {
+        if (digitalRead(capteurAv)==1) {
 		      printf("1");
           delay(10);
         }

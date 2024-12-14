@@ -86,8 +86,8 @@ int main(){
      CM_setupMoteur(80,80,1,1,1);
     
     piThreadCreate(arretDUrgence2);
-    while(obstacle1 == 0){
-
+    while(CO_distanceMesure()>15){
+        
     }
 /*
     while(obstacle1==0){

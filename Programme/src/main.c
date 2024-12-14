@@ -55,18 +55,21 @@ int obstacle1 = 0;
 float distance1 = 16;
 PI_THREAD(arretDUrgence2){
 while(1){
-      distance1 = CO_distanceMesure();
-      if(distance1 > 15){
-          BUZZ_debuzz();
-          obstacle1 = 0;
-      }
-      else{
-          CM_setupMoteur(0,0,0,0,1);
-          BUZZ_buzz();
-          delay(100);
-          BUZZ_debuzz();
-          obstacle1 = 1;
-      }
+    printf("1\n");
+    distance1 = CO_distanceMesure();
+    if(distance1 > 15){
+        BUZZ_debuzz();
+        obstacle1 = 0;
+        printf("2\n");
+    }
+    else{
+        CM_setupMoteur(0,0,0,0,1);
+        BUZZ_buzz();
+        delay(100);
+        BUZZ_debuzz();
+        obstacle1 = 1;
+    }
+    printf("3\n");
     }
     return 0;
 }
@@ -94,13 +97,10 @@ int main(){
         delay(10);
     }*/
 
-    while (1) {
-        printf("dist : %f \n", distance1);  // Afficher la distance
-        if (obstacle1 == 1) {
-            printf("Obstacle détecté !\n");
-            break;  // Quitter la boucle principale si un obstacle est détecté
-        }
-        delay(100);  // Délai pour laisser du temps au thread secondaire
+    while(obstacle1==0){
+      //CM_avancer(80,obstacle1);
+      printf("dist : %f \n",distance1);
+      delay(10);
     }
     CM_setupMoteur(80,80,1,1,1);
 

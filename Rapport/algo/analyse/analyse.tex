@@ -23,32 +23,32 @@ On considère, sans plus de démonstration, les types fondamentaux suivants:
 \input{algo/analyse/TadLabyrinthe.tex} 
 \input{algo/analyse/TadCaseEtDirection.tex} 
 
-\section{Analyse descendante}
+\section{Analyses descendantes}
 L'analyse descendante consiste à diviser un problème complexe en\\ sous-problèmes plus simples, et ainsi de suite, jusqu'à obtenir des éléments\\ suffisamment simples pour être résolus directement.
 Pour ce projet, nous avons mis en place deux analyses descendantes, une pour la partie algorithmique du projet, l'autre pour la partie électronique. 
 \vspace{0.10cm}
 
-% insertion de l'analyse descendante
+% insertion de l'analyse descendante partie algorithmique
 \begin{itemize}
     \item \textbf{Analyse descendante de la partie algorithmique}
 \end{itemize}
-\includepdf[pages=-, pagecommand={%
-    \thispagestyle{fancy} % Appliquer le style fancy
-    \fancyhf{} % Réinitialiser les styles par défaut
-    \fancyfoot[R]{\includegraphics[width=1.5cm]{logoInsaRouen.jpg}} % Logo en bas à droite
-    \fancyfoot[C]{\thepage} % Numéro de page centré
-    \setlength{\footskip}{20pt} % Ajuster l'espace en bas
-}]{algo/analyse/analyseDescendante_Algo.pdf}
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.2\textwidth]{algo/analyse/analyseDescendante_Algo.pdf} 
+    \caption{Analyse descendante de la partie algorithmique}
+    \label{fig:analyse}
+\end{figure}
+
+% insertion de l'analyse descendante partie électronique
 \begin{itemize}
     \item \textbf{Analyse descendante de la partie électronique}
 \end{itemize}
-\includepdf[pages=-, pagecommand={%
-    \thispagestyle{fancy} % Appliquer le style fancy
-    \fancyhf{} % Réinitialiser les styles par défaut
-    \fancyfoot[R]{\includegraphics[width=1.5cm]{logoInsaRouen.jpg}} % Logo en bas à droite
-    \fancyfoot[C]{\thepage} % Numéro de page centré
-    \setlength{\footskip}{20pt} % Ajuster l'espace en bas
-}]{elec/analyseDescendante_Elec.pdf}
 
-
+% Insérer la légende au-dessus du PDF en utilisant \caption avant \includegraphics
+\begin{figure}[htbp]
+    \centering
+    \caption{Analyse descendante de la partie électronique}  % Légende au-dessus de l'image
+    \includegraphics[width=1.2\textwidth]{elec/analyseDescendante_Elec.pdf}  % Augmenter la taille du PDF
+    \label{fig:analyse}
+\end{figure}

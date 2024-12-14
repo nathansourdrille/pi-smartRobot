@@ -3,6 +3,7 @@
 \usepackage{changepage}
 \usepackage{etoolbox}
 \usepackage{fancyhdr}
+\usepackage{fancyvrb}
 \usepackage[french]{babel}
 \usepackage{graphicx}
 \usepackage{listings}
@@ -10,6 +11,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{url}
+\usepackage{verbatim}
+\usepackage{xcolor}
 
 \begin{document}
 
@@ -67,12 +70,13 @@
 % intdrodution
 \input{introduction/introduction.tex} 
 
-% Partie algorithmique
+% Partie életronique
 \input{elec/schema.tex}               
 \input{elec/explication_cablage.tex}   
-\input{elec/explication_composant.tex} 
+\input{elec/explication_composant.tex}
+\input{elec/fonctionnement_robot.tex}
 
-% Partie életronique
+% Partie algorithmique
 \include{algo/analyse/analyse}
 \input{algo/conceptionPreliminaire/conceptionPreliminaire.tex}
 \include{algo/conceptionDetaillee/conceptionDetaillee.tex}  
@@ -80,6 +84,9 @@
 
 % Conclusion
 \input{conclusion/conclusion.tex} 
+
+% Annexe
+\input{Annexe/annexe.tex}
 
 \end{document}
 

@@ -86,10 +86,10 @@ int main(){
      CM_setupMoteur(80,80,1,1,1);
     
     //piThreadCreate(arretDUrgence2);
-    /*while(CO_distanceMesure()>15){
+    while(CO_distanceMesure()>15){
         printf("dist : %f \n",CO_distanceMesure());
         delay(10);
-    }*/
+    }
 /*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);

@@ -83,13 +83,16 @@ int main(){
     
 
     
-     
+     CM_setupMoteur(80,80,1,1,1);
     
     piThreadCreate(arretDUrgence2);
+    while(obstacle1 == 0){
 
+    }
+/*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);
-    }
+    }*/
     CM_setupMoteur(80,80,1,1,1);
 
 /*

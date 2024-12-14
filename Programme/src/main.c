@@ -96,7 +96,7 @@ int main(){
 
     while(obstacle1==0){
       //CM_avancer(80,obstacle1);
-      printf("distance grande\n");
+      printf("dist : %f \n",distance1);
       delay(10);
     }
     CM_setupMoteur(80,80,1,1,1);

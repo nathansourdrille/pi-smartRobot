@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/PileDeNNN.h"
+#include "../../include/Types/PileDeNNN.h"
 #include "../../include/Types/ListeChaineeDePileDeNNN.h"
 
 

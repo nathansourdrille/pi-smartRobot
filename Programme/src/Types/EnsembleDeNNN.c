@@ -3,8 +3,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "ListeChaineeDeNNN.h"
-#include "Types/EnsembleDeNNN.h"
+#include "../../include/Types/ListeChaineeDeNNN.h"
+#include "../../include/Types/EnsembleDeNNN.h"
 
 EDNNN_EnsembleDeNNN EDNNN_ensemble(){
 	EDNNN_EnsembleDeNNN ensemble;

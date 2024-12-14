@@ -3,8 +3,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/ListeChaineeDOrdre.h"
-#include "Types/ListeDOrdre.h" 
+#include "../../include/Types/ListeChaineeDOrdre.h"
+#include "../../include/Types/ListeDOrdre.h" 
 
 LDO_ListeDOrdre LDO_liste() {
   LDO_ListeDOrdre liste;

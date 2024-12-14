@@ -3,8 +3,8 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdlib.h>
-#include "Types/ListeChaineeDeNNN.h"
-#include "Types/ListeDeNNN.h" 
+#include "../../include/Types/ListeChaineeDeNNN.h"
+#include "../../include/Types/ListeDeNNN.h" 
 
 LDNNN_ListeDeNNN LDNNN_liste(){
 	LDNNN_ListeDeNNN liste;

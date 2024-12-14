@@ -4,7 +4,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Types/ListeChaineeDeCDC.h"
+#include "../../include/Types/ListeChaineeDeCDC.h"
 
 LCDCDC_ListeChaineeDeCDC LCDCDC_listeVide(){
 	errno=0;

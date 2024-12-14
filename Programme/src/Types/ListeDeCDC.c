@@ -4,8 +4,8 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Types/ListeDeCDC.h"
-#include "Types/ListeChaineeDeCDC.h" 
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/ListeChaineeDeCDC.h" 
 
 
 LDCDC_ListeDeCDC LDCDC_liste(){

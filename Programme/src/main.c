@@ -53,7 +53,7 @@ LDO_ListeDOrdre recupererOrdres(){
 //a enlever
 int distance = 0;
 int obstacle = 0;
-  PI_THREAD(arretDUrgence){
+  PI_THREAD(arretDUrgence2){
 while(1){
       distance = CO_distanceMesure();
       if(distance > 15){

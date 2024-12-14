@@ -21,12 +21,13 @@
  * @return renvoie la distance entre le potenciel obstacle devant le robot et celui-ci.
  * 
  */
+struct timeval tv1;  
+struct timeval tv2;  
+long start, stop;  
+float dis;  
+
 float CO_distanceMesure()  
 {  
-	struct timeval tv1;  
-	struct timeval tv2;  
-	long start, stop;  
-	float dis;  
 
 	digitalWrite(Trig, LOW);  
 	delayMicroseconds(2);

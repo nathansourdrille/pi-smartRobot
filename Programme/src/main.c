@@ -61,7 +61,7 @@ int main(){
     int lcdHandle = LCD_initLcd();//init écran lcd
     CM_setupMoteur(80,80,1,1,1);
     while(1){
-        printf("%f",CO_distanceMesure());
+        printf("dist : %f \n",CO_distanceMesure());
         delay(10);
     }
 

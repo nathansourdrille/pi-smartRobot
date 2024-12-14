@@ -39,49 +39,44 @@ void* arretDUrgence(void* arg) {
     }
     return NULL;
 }
-/*
-PI_THREAD(arretDUrgence){
-while(1){
-      distance = CO_distanceMesure();
-      if(distance > 15){
-          BUZZ_debuzz();
-          obstacle = 0;
-      }
-      else{
-          CM_setupMoteur(0,0,0,0,1);
-          BUZZ_buzz();
-          obstacle = 1;
-      }
+
+void* gestionLCD(void* arg) {
+    int lcdHandle = *(int*)arg;
+
+    while (1) {
+        pthread_mutex_lock(&mutex); // Protéger l'accès aux variables partagées
+        int localSituation = situation;
+        int localObstacle = obstacle;
+        float localDistance = distance;
+        pthread_mutex_unlock(&mutex);
+
+        if (localObstacle == 1) {
+            LCD_afficherArretUrgence(lcdHandle);
+        } else {
+            switch (localSituation) {
+                case 4:
+                    LCD_afficherFin(lcdHandle);
+                    break;
+                case 3:
+                    LCD_afficherVirageGauche(lcdHandle);
+                    break;
+                case 2:
+                    LCD_afficherVirageDroite(lcdHandle);
+                    break;
+                case 1:
+                    LCD_afficherAvancer(lcdHandle);
+                    break;
+                case 0:
+                default:
+                    LCD_afficherIntersection(lcdHandle);
+                    break;
+            }
+        }
+        usleep(500000); // 500 ms
     }
-    return 0;
+    return NULL;
 }
 
-PI_THREAD(lcd){
-    while(1){
-      if(obstacle == 1){
-        distance = CO_distanceMesure();
-        LCD_afficherArretUrgence(lcdHandle);
-      }
-      else if(situation == 4){
-        LCD_afficherFin(lcdHandle);
-      }
-      else if(situation == 3){
-        LCD_afficherVirageGauche(lcdHandle);
-      }
-      else if(situation == 2){
-        LCD_afficherVirageDroite(lcdHandle);
-      }
-      else if(situation == 1){
-        LCD_afficherAvancer(lcdHandle);
-      }
-      else if(situation == 0){
-        LCD_afficherIntersection(lcdHandle);
-      }
-      delay(500);
-    }
-    return 0;
-}
-*/
 /**
  * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation.
  * 
@@ -95,14 +90,21 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;
 
-  pthread_t threadUrgence;// Identifiant du thread
+  pthread_t threadUrgence;
+  pthread_t threadLCD; 
+
   pthread_mutex_init(&mutex, NULL); // Initialisation du mutex
   if (pthread_create(&threadUrgence, NULL, arretDUrgence, NULL) != 0) {
         printf("Erreur lors de la création du thread arretUrgence \n");
         return -1;
     }
   printf("Thread arretUrgence créé avec succès\n");
-  //piThreadCreate(lcd);
+
+  if (pthread_create(&threadLCD, NULL, gestionLCD, &lcdHandle) != 0) {
+        printf("Erreur lors de la création du thread LCD\n");
+        return -1;
+    }
+    printf("Thread LCD créé avec succès\n");
 
   Ordre unOrdre;
   unsigned int i = 1;

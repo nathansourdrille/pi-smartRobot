@@ -101,19 +101,19 @@ int main(){
         printf("dist : %f \n",distance1);
         delay(10);
     }*/
-
+/*
     while (1) {
-        printf("Main: distance = %f, obstacle1 = %d\n", distance1, obstacle1);
+        printf("Main: distance1 = %f, obstacle1 = %d\n", distance1, obstacle1);
         delay(100); // 100 ms de pause pour éviter une boucle rapide
     }
     CM_setupMoteur(80,80,1,1,1);
+*/
 
-/*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);
     }
     CM_setupMoteur(80,80,1,1,1);
-*/
+
     /*
     CM_tourner(Droite, 80, 0)
     */

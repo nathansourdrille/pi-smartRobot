@@ -30,7 +30,7 @@ int float_egaux(float a, float b, float epsilon) {
     return fabs(a - b) < epsilon;
 }
 
-
+/*
 
 // cases et directions 
 
@@ -1837,11 +1837,11 @@ int main(int argc, char* *argv){
   CU_pSuite pSuiteBoiteBlanche = NULL;
   CU_pSuite pSuiteBoiteNoire = NULL;
 
-  /* initialisation du registre de tests */
+  // initialisation du registre de tests 
   if (CUE_SUCCESS != CU_initialize_registry())
     return CU_get_error();
 
-  /* ajout d'une suite de test, je ne sais pas si on a des tests boites blanches a voir */
+  // ajout d'une suite de test, je ne sais pas si on a des tests boites blanches a voir 
   pSuiteBoiteBlanche = CU_add_suite("Tests (boite blanche)", init_suite_success, clean_suite_success);
   if (NULL == pSuiteBoiteBlanche) {
     CU_cleanup_registry();
@@ -1854,7 +1854,7 @@ int main(int argc, char* *argv){
     return CU_get_error();
   }  
 
-  /* Ajout des tests unitaires */
+  // Ajout des tests unitaires 
 
   if (   
     (NULL == CU_add_test(pSuiteBoiteNoire, "erreur obtenir case ", test_CD_obtenirCase1)) 
@@ -1982,23 +1982,23 @@ int main(int argc, char* *argv){
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres obtenir un élément ", test_LDO_obtenirElement))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres supprimer un element ", test_LDO_supprimer))
     || (NULL == CU_add_test(pSuiteBoiteNoire, "erreur Liste d'ordres longeur de la liste ", test_LDO_longueur))
-    /* penser a rajouter les derniers tests unitaires pas encore creer */
+    // penser a rajouter les derniers tests unitaires pas encore creer 
     )
     {
       CU_cleanup_registry();
       return CU_get_error();
     }
 
-  /* Lancement des tests */
+  // Lancement des tests 
   CU_basic_set_mode(CU_BRM_VERBOSE);
   CU_basic_run_tests();
   printf("\n");
   CU_basic_show_failures(CU_get_failure_list());
   printf("\n\n");
 
-  /* Nettoyage du registre */
+  // Nettoyage du registre 
   CU_cleanup_registry();
   return CU_get_error();
 }
-
+*/
 

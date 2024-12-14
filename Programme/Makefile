@@ -36,11 +36,14 @@ LDFLAG = -lm -lc -lwiringPi -lwiringPiDev
 DOXYGEN = doxygen
 INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Labyrinthe
 
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c $(ELEC_DIR)/*.c $(TYPES_DIR)/*.c)
+OBJ_FILES = $(patsubst $(SRC_DIR)/%.c,$(SRC_DIR)/%.o,$(SRC_FILES))
+
 # liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
 all: $(PRG) $(DOC) $(TESTS)
 
 # sed pour remplacer le .c par .o 
-$(PRG): $(SRCDIR)/main.o $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v main | sed -e "s/\.c/.o/g" )
+$(PRG): $(OBJ_FILES)
 	$(CC) $(CFLAGS) $(LDFLAG) $^ -o $@
 
 $(SRCDIR)/main.o : $(SRCDIR)/main.c

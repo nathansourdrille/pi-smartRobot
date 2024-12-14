@@ -9,15 +9,15 @@
 #include <stdbool.h>
 
 
-#include "Labyrinthe/casesEnOrdres.h"
-#include "Labyrinthe/initialisationLabyrinthe.h"
-#include "Labyrinthe/traitementLabyrinthe.h"
-#include "Labyrinthe/trouverChemin.h"
+#include "../../include/Labyrinthe/casesEnOrdres.h"
+#include "../../include/Labyrinthe/initialisationLabyrinthe.h"
+#include "../../include/Labyrinthe/traitementLabyrinthe.h"
+#include "../../include/Labyrinthe/trouverChemin.h"
 
-#include "Types/Ordre.h"
-#include "Types/Direction.h"
-#include "Types/ListeDeCDC.h"
-#include "Types/labyrinthe.h"
+#include "../../include/Types/Ordre.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/labyrinthe.h"
 
 // penser a faire des fonction pour egalites de listes 
 

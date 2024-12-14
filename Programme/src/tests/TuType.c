@@ -11,19 +11,19 @@
 #include <string.h>
 #include <stdbool.h>
 
-#include "Types/caseEtDirection.h"
-#include "Types/EnsembleDeDirection.h"
-#include "Types/EnsembleDeNNN.h"
-#include "Types/EnsembleDePileDeNNN.h"
-#include "Types/PileDeNNN.h"
-#include "Types/ListeChaineeDeCDC.h"
-#include "Types/ListeChaineeDeDirection.h"
-#include "Types/ListeChaineeDeNNN.h"
-#include "Types/ListeChaineeDOrdre.h"
-#include "Types/ListeChaineeDePileDeNNN.h"
-#include "Types/ListeDeCDC.h"
-#include "Types/ListeDeNNN.h"
-#include "Types/ListeDOrdre.h"
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/EnsembleDeDirection.h"
+#include "../../include/Types/EnsembleDeNNN.h"
+#include "../../include/Types/EnsembleDePileDeNNN.h"
+#include "../../include/Types/PileDeNNN.h"
+#include "../../include/Types/ListeChaineeDeCDC.h"
+#include "../../include/Types/ListeChaineeDeDirection.h"
+#include "../../include/Types/ListeChaineeDeNNN.h"
+#include "../../include/Types/ListeChaineeDOrdre.h"
+#include "../../include/Types/ListeChaineeDePileDeNNN.h"
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/ListeDeNNN.h"
+#include "../../include/Types/ListeDOrdre.h"
 
 // si utilisé dans le futur (a modifier)
 int float_egaux(float a, float b, float epsilon) {

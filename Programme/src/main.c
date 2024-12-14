@@ -50,6 +50,26 @@ LDO_ListeDOrdre recupererOrdres(){
   return laListe;
 }
 
+//test
+int obstacle1 = 0;
+int distance1 = 0;
+PI_THREAD(arretDUrgence2){
+while(1){
+      distance1 = CO_distanceMesure();
+      if(distance1 > 15){
+          BUZZ_debuzz();
+          obstacle1 = 0;
+      }
+      else{
+          CM_setupMoteur(0,0,0,0,1);
+          BUZZ_buzz();
+          obstacle1 = 1;
+      }
+    }
+    return 0;
+}
+
+
 int main(){
 
     if (wiringPiSetup()==-1){
@@ -59,11 +79,15 @@ int main(){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
-    CM_setupMoteur(80,80,1,1,1);
-    while(1){
-        printf("dist : %f \n",CO_distanceMesure());
-        delay(10);
+
+    piThreadCreate(arretDUrgence2);
+
+    while(obstacle1==0){
+      CM_avancer(80,obstacle1);
     }
+
+    CM_setupMoteur(80,80,1,1,1);
+    
 
 /*
     while(obstacle1==0){
@@ -89,7 +113,7 @@ int main(){
     CM_virage(GAUCHE,80,0);
     CM_setupMoteur(80, 80, 1, 1, 1);
 
-        
+        // capt ligne
     while(1){
         if (digitalRead(capteurAv)==1) {
 		      printf("1");
@@ -99,9 +123,11 @@ int main(){
           printf("0");
           delay(10);
         }
-	  }
+	  }   
+    //capt dist
       while(1){
-        printf("%f",CO_distanceMesure());
+        printf("dist : %f \n",CO_distanceMesure());
+        delay(10);
     }
     */
 

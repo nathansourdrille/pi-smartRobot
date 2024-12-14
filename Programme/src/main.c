@@ -60,7 +60,13 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
-    CM_setupMoteur(80,80,1,1,1);
+    while(1){
+        if (capteurAr == 1) {
+		      printf("1");
+        else{
+          printf("0");
+        }
+	  }
 /*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);

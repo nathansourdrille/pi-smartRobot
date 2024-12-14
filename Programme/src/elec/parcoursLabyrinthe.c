@@ -72,8 +72,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;
 
-  piThreadCreate(arretDUrgence);
-  piThreadCreate(lcd);
+  //piThreadCreate(arretDUrgence);
+  //piThreadCreate(lcd);
 
   Ordre unOrdre;
   unsigned int i = 1;

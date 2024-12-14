@@ -59,7 +59,7 @@ int main(){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
-    
+    /*
     while(1){
         if (digitalRead(capteurAv)==1) {
 		      printf("1");
@@ -69,7 +69,7 @@ int main(){
           printf("0");
           delay(10);
         }
-	  }
+	  }*/
     
 /*
     while(obstacle1==0){

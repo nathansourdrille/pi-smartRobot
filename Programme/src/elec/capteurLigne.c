@@ -12,7 +12,7 @@
  * 
  */
 int CL_detectionIntersection() {
-	if ((capteurAv == 1) && ((capteurG == 1) || (capteurD == 1))) {
+	if ((digitalRead(capteurAv) == 1) && ((digitalRead(capteurG) == 1) || (digitalRead(capteurD) == 1))) {
 		return 1;
 	}
 	else {
@@ -26,7 +26,7 @@ int CL_detectionIntersection() {
  * 
  */
 int CL_sortieLabyrinthe() {
-	if ((capteurAr == 0) && (capteurAv == 0) && (capteurG == 0) && (capteurD == 0)) {
+	if ((digitalRead(capteurAr) == 0) && (digitalRead(capteurAv) == 0) && (digitalRead(capteurG) == 0) && (digitalRead(capteurD) == 0)) {
 		return 1;
 	}
 	else {
@@ -40,7 +40,7 @@ int CL_sortieLabyrinthe() {
  * 
  */
 int CL_seRedresser() {
-	if (((capteurAv == 1) && (capteurG == 1)) || ((capteurAv == 1) && (capteurD == 1)) && !((capteurG == 1) && (capteurD == 1))) {
+	if (((digitalRead(capteurAv) == 1) && (digitalRead(capteurG) == 1)) || ((digitalRead(capteurAv) == 1) && (digitalRead(capteurD) == 1)) && !((digitalRead(capteurG) == 1) && (digitalRead(capteurD) == 1))) {
 		return 1;
 	}
 	else {

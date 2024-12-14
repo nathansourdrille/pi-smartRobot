@@ -88,7 +88,7 @@ int main(){
     //piThreadCreate(arretDUrgence2);
     while(distance1>15){
         distance1 = CO_distanceMesure();
-        printf("dist : %f \n",distance1));
+        printf("dist : %f \n",distance1);
         delay(10);
     }
 /*

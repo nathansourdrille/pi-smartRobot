@@ -67,6 +67,7 @@ int main(){
           printf("0");
         }
 	  }
+    }
 /*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);

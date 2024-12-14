@@ -63,6 +63,8 @@ while(1){
       else{
           CM_setupMoteur(0,0,0,0,1);
           BUZZ_buzz();
+          delay(100);
+          BUZZ_debuzz();
           obstacle1 = 1;
       }
     }
@@ -85,16 +87,17 @@ int main(){
     
      CM_setupMoteur(80,80,1,1,1);
     
-    //piThreadCreate(arretDUrgence2);
+    piThreadCreate(arretDUrgence2);
+    /*
     while(distance1>15){
         distance1 = CO_distanceMesure();
         printf("dist : %f \n",distance1);
         delay(10);
-    }
-/*
-    while(obstacle1==0){
-      CM_avancer(80,obstacle1);
     }*/
+
+    while(obstacle1==0){
+      //CM_avancer(80,obstacle1);
+    }
     CM_setupMoteur(80,80,1,1,1);
 
 /*

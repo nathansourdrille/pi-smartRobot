@@ -71,7 +71,6 @@ while(1){
     return 0;
 }
 
-
 int main(){
 
     if (wiringPiSetup()==-1){
@@ -97,6 +96,8 @@ int main(){
 
     while(obstacle1==0){
       //CM_avancer(80,obstacle1);
+      printf("distance grande\n");
+      delay(10);
     }
     CM_setupMoteur(80,80,1,1,1);
 

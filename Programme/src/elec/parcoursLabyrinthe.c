@@ -16,7 +16,7 @@ float distance = 0;//distance mesurer par les capteurs ultrason
 int situation = 0;// situation actuelle (on avance, on tourne a droite ou a gauche, fin du parcours)
 int lcdHandle = 0;//lcd variable
 int vitesse = 0;//vitesse du robot
-
+/*
 PI_THREAD(arretDUrgence){
 while(1){
       distance = CO_distanceMesure();
@@ -58,7 +58,7 @@ PI_THREAD(lcd){
     }
     return 0;
 }
-
+*/
 /**
  * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation.
  * 

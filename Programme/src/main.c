@@ -84,7 +84,7 @@ int main(){
 
     CM_setupMoteur(80,80,1,1,1);
     while(1){
-        if (digitalRead(capteurG)==1) {
+        if (digitalRead(capteurAr)==1) {
 		      printf("1");
           delay(10);
         }

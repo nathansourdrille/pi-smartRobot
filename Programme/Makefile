@@ -4,6 +4,7 @@
 #	all : génère le main (les programmes), les tests unitaires, la documentation 
 #	tests : génère les tests unitaires 
 #   doc : génère la documentation du projet 
+#   prg : crée l'exécutable du fichier principal 
 #   mainAlgo : compile le main de l'algo situé dans le répertoire Labyrinthe/main.c
 #	compileTypes : génère les .o associés aux .c du dossier type
 #   compileLaby : génère les .o associés aux .c du dossier Labyrinthe 
@@ -38,6 +39,7 @@ INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Lab
 # liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
 all: $(PRG) $(DOC) $(TESTS)
 
+# sed pour remplacer le .c par .o 
 $(PRG): $(SRCDIR)/main.o $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v main | sed -e "s/\.c/.o/g" )
 	$(CC) $(CFLAGS) $(LDFLAG) $^ -o $@
 

@@ -1,37 +1,85 @@
 \documentclass[a4paper, 11pt]{report}
-\usepackage[utf8]{inputenc}
-\usepackage[french]{babel}
-\usepackage[T1]{fontenc}
-\usepackage{url}
 \usepackage{algorithmeUTF8}
+\usepackage{changepage}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage[french]{babel}
+\usepackage{graphicx}
 \usepackage{listings}
 \usepackage{pdfpages}
-%\usepackage{graphicx}
-%\usepackage{amsmath, amssymb}
-
-\title{Projet Smart Robot}
-\author{Delaplace Yohann \\ Lenoble Louis \\ Planchot Maël \\ Sanson Dylan \\ Sourdrille Nathan}
-\date{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{url}
 
 \begin{document}
 
-\maketitle
+% configuration du pied de page
+\pagestyle{fancy}
+\fancyhf{} % efface le style par défaut
+
+\fancyhead{} 
+\renewcommand{\headrulewidth}{0pt} 
+
+% ajout du logo insa (en bas à droite)
+\fancyfoot[R]{\includegraphics[width=1.5cm]{logoInsaRouen.jpg}} 
+% ajout du numéro de page (en bas au centre)
+\fancyfoot[C]{\thepage}
+
+\setlength{\footskip}{20pt}
+
+% correction du style de page des chapitres pour appliquer correctement le pied de page à chacun
+\makeatletter
+\patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}
+\makeatother
+
+% page de garde
+\begin{titlepage}
+
+    \centering
+    \includegraphics[scale=0.3]{logoInsaRouen.jpg}~\\[0.1cm]
+    \textsc{\LARGE Institut National Des Sciences Appliquées}\\[0.1cm]
+    \textsc{\LARGE ROUEN NORMANDIE}\\[0.5cm]
+    \textsc{\Large Rapport de projet}\\[0.5cm]
+    
+    {\huge\bfseries Projet Integratif Smart Robot \par}
+    \vspace{0.5cm}
+   
+    Étudiants:\\
+    Yohann \textsc{Delaplace}\\
+    Louis \textsc{Lenoble}\\
+    Maël \textsc{Planchot}\\
+    Dylan \textsc{Sanson}\\
+    Nathan \textsc{Sourdrille}\\
+    \vspace{0.5cm}
+    
+    Professeurs référents:\\
+    Mr. \textsc{Delestre}\\
+    Mme. \textsc{Laghmara}
+    \vspace{2cm}
+   
+    \includegraphics[width=0.5\textwidth]{photoRobot.jpeg}\par
+
+\end{titlepage}
+
 \tableofcontents
+\pagestyle{fancy}
 
-% Inclusion des sections du rapport
-\input{introduction/introduction.tex}  % Introduction : PAS D'ERREUR
-\input{elec/schema.tex}               % Schémas électroniques : PAS D'ERREUR (VIDE)
-\input{elec/explication_cablage.tex}   % Explication du câblage : PAS D'ERREUR (VIDE)
-\input{elec/explication_composant.tex} % Explication des composants : PAS D'ERREUR (VIDE)
+% intdrodution
+\input{introduction/introduction.tex} 
 
-% Algorithmes et analyses
-\include{algo/analyse/analyse}            % Analyse PAS D'ERREUR TAD LABY OK TAD CASE OK
-\input{algo/conceptionPreliminaire/conceptionPreliminaire.tex} % Conception préliminaire PAS D'ERREUR 
-\include{algo/conceptionDetaillee/conceptionDetaillee.tex}  % Conception détaillée ERREUR 8/10 fonctions KO 
-\input{algo/cycle_V.tex}                 % Cycle V de développement : PAS D'ERREUR (VIDE)
+% Partie algorithmique
+\input{elec/schema.tex}               
+\input{elec/explication_cablage.tex}   
+\input{elec/explication_composant.tex} 
+
+% Partie életronique
+\include{algo/analyse/analyse}
+\input{algo/conceptionPreliminaire/conceptionPreliminaire.tex}
+\include{algo/conceptionDetaillee/conceptionDetaillee.tex}  
+\input{algo/codeC.tex}                
 
 % Conclusion
-\input{conclusion/conclusion.tex}  % Conclusion : PAS D'ERREUR (VIDE)
+\input{conclusion/conclusion.tex} 
 
 \end{document}
 

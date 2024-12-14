@@ -11,9 +11,9 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include "Types/ListeDeCDC.h"
-#include "Types/labyrinthe.h"
-#include "Types/Direction.h"
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/Direction.h"
 
 
 /**

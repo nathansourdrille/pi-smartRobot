@@ -11,8 +11,8 @@
 #include <errno.h>
 #include <stdbool.h>
 #include <string.h>
-#include "Types/ListeDeCDC.h"
-#include "Types/Direction.h"
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/Direction.h"
 
 
 /**

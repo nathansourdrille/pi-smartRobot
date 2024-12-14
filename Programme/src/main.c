@@ -50,9 +50,6 @@ LDO_ListeDOrdre recupererOrdres(){
   return laListe;
 }
 
-  
-
-
 int main(){
 
     if (wiringPiSetup()==-1){
@@ -63,8 +60,23 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
+    while(1){
+        if (capteurAr == 1) {
+		      printf("1");
+          delay(10);
+        }
+        else{
+          printf("0");
+          delay(10);
+        }
+	  }
+    
+/*
+    while(obstacle1==0){
+      CM_avancer(80,obstacle1);
+    }
     CM_setupMoteur(80,80,1,1,1);
-
+*/
     /*
     CM_tourner(Droite, 80, 0)
     */

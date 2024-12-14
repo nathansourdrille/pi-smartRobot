@@ -8,20 +8,99 @@
 Dans le cadre du Projet Intégratif Smart Robot, notre objectif était de concevoir un robot capable de sortir le plus rapidement possible d’un Labyrinthe en forme de carré, en suivant une ligne pour se guider.
 
 \section{Différentes compétences}
-Ce projet se compose notamment deux de grandes parties, celles-ci faisaient appel à des compétences en algorithmique et en électronique.
+Ce projet se compose notamment de deux grandes parties, celles-ci nécessitant des compétences en algorithmique et en électronique.
+Nous nous sommes appuyés sur les outils suivants pour réaliser ce projet:
+\begin{itemize}
+    \item \texttt{Doxygen} pour la génération de la documentation du code.
+    \item \texttt{Fritzing} pour la conception du circuit électronique.
+    \item \texttt{GitLab} pour le partage du code source et la création de tickets.
+    \item \texttt{Make} pour la compilation du code source.
+    \item \texttt{pdfLaTeX} pour la génération du rapport au format PDF.
+\end{itemize}
 \subsection{Algorithmique}
 Tout d'abord, la partie algorithmique consiste en l'implémentation d'un algorithme permettant de trouver le chemin le plus court pour sortir du labyrinthe. Cette implémentation est le résultat de différentes étapes du cycle en V, celles-ci sont détaillés dans la suite du rapport.
 \subsection{Électronique}
-Dès lors, la partie électronique a pour but de concevoir le robot qui va utiliser l'algorithme conçu pour sortir du labyrinthe. Ainsi, cette partie nous a poussé à la réflexion quant au placement des capteurs, des moteurs, de la batterie sur le robot ... Aussi, cette conception a fait appel à différentes compétences, notamment en ce qui concerne le câblage électronique, le codage via une carte Raspberry, la soudure, la peinture (pour le design du robot) ... 
-\section{Outils}
-Nous nous sommes appuyés sur les outils suivants pour réaliser ce projet:
+Dès lors, la partie électronique a pour but de concevoir le robot qui va utiliser l'algorithme conçu pour sortir du labyrinthe. Ainsi, cette partie nous a poussé à la réflexion quant au placement des capteurs, des moteurs, de la batterie sur le robot ... Aussi, cette conception a fait appel à différentes compétences, notamment en ce qui concerne la création d'un schéma électronique et son câblage, notamment l'intégration et la gestion des différentes composants et pins, le codage via une carte Raspberry, la soudure ...
+\vspace{5mm}
+
+\section{Organisation du travail}
+
+L'outil GitLab permet la création de tickets. Ainsi, nous avons créé les tickets suivants afin d'effectuer toutes les tâches requises par le projet.
+\vspace{2mm}
+
 \begin{itemize}
-    \item \texttt{GitLab} pour le partage du code source.
-    \item \texttt{Make} pour la compilation du code source.
-    \item \texttt{Doxygen} pour la génération de la documentation.
-    \item \texttt{pdfLaTeX} pour la génération du rapport au format PDF.
+    \item \#2: ce qui concerne latex.
+    \item \#3: ce qui concerne les TADs.
+    \item \#4: ce qui concerne l'analyse descendante (partie algorithmique et électronique).
+    \item \#5: ce qui concerne le schéma électrique et le fritzing.
+    \item \#6: ce qui concerne la conception préliminaire et la conception détaillée.
+    \item \#7: ce qui concerne la fonction creerLabyrinthe.c.
+    \item \#8: ce qui concerne la fonction analyseFichier.c.
+    \item \#9: ce qui concerne la fonction resolutionLabyrinthe.c.
+    \item \#10: ce qui concerne le code du robot.
+    \item \#11: ce qui concerne tous les types.c.
+    \item \#12: ce qui concerne les tests unitaires.
+    \item \#13: ce qui concerne les makefiles.
+    \item \#14: ce qui concerne l'espace de nommage.
+    \item \#16: ce qui concerne la documentation de la partie électronique.
+    \item \#17: ce qui concerne les tests sur le robot.
+    \item \#18: ce qui concerne le script bash.
 \end{itemize}
 \vspace{5mm}
 
-L'affectation des tâches s'est faite par l’intermédiaire de la création de tickets sur GitLab. La répartition des tâches s'est faite de manière à ce que chacun puisse travailler sur tous les aspects du projet.
+Dès lors, les tickets étaient à disposition de chaque membre du groupe. Cependant, pour assurer le bon déroulement du projet, la répartition du travail était indiqué par le chef de projet. Ainsi, chaque membre du groupe s'est vu attribué différentes tâches, tout au long du projet. En cela, chaque membre du groupe a pu travailler sur différents aspects du projet.
+
+Enfin, chaque membre du groupe s'est axé plus principalement sur quelques aspects du projet, tel que:
+\begin{itemize}
+    \item \textbf{Delaplace Yohann}\\
+    développement du makefile/ bash, des tests unitaires,
+    rédaction du rapport latex.
+    \item \textbf{Lenoble Louis (chef de projet)}\\
+    montage du robot,
+    développement de la partie algorithmique.
+    \item \textbf{Planchot Maël}\\
+    développement de la partie électronique, doxygen
+    \item \textbf{Sanson Dylan}\\
+    développement de la partie algorithimique et électronique.
+    \item \textbf{Sourdrille Nathan}\\
+    rédaction du rapport latex, 
+    bilan de chaque séance,
+    développement de la partie algorithmique.
+\end{itemize} 
+\vspace{2cm}
+
+\textbf{Matrice des tâches réalisées}
+
+\begin{table}[ht]
+\begin{adjustwidth}{-3.5cm}{-1.5cm} % Réduit les marges de 2 cm à gauche et à droite
+\centering
+\begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+\hline
+\textbf{Tâches} & \textbf{Delaplace Yohann} & \textbf{Lenoble Louis} & \textbf{Planchot Maël} & \textbf{Sanson Dylan} & \textbf{Sourdrille Nathan} \\
+\hline
+tâche &  &  &  &  &  \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+tâche & X & X & X & X & X \\
+\hline
+% pour louis : tu peux ajouter des lignes en copiant collant 
+% en dessous à chaque fois, X pour tâche et vide si pas de tâche (comme dans la ligne 1 au-dessus)
+\end{tabular}
+\end{adjustwidth}
+\end{table}
 

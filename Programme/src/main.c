@@ -80,13 +80,13 @@ int main(){
     int lcdHandle = LCD_initLcd();//init écran lcd
     
     piThreadCreate(arretDUrgence2);
-
-
+    CM_setupMoteur(80,80,1,1,1);
+/*
     while(obstacle1==0){
       CM_avancer(80,obstacle1);
     }
     CM_setupMoteur(80,80,1,1,1);
-
+*/
     /*
     CM_tourner(Droite, 80, 0)
     */

@@ -10,14 +10,14 @@
 #include <errno.h>
 #include <assert.h>
 #include <stdbool.h>
-#include "Types/Ordre.h"
-#include "Types/Direction.h"
-#include "Types/caseEtDirection.h"
-#include "Types/labyrinthe.h"
-#include "Types/PileDeNNN.h"
-#include "Types/ListeDOrdre.h"
-#include "Types/ListeDeCaseEtDirection.h"
-#include "Types/EnsembleDeDirection.h"
+#include "../../include/Types/Ordre.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/PileDeNNN.h"
+#include "../../include/Types/ListeDOrdre.h"
+#include "../../include/Types/ListeDeCaseEtDirection.h"
+#include "../../include/Types/EnsembleDeDirection.h"
 
 
 /**

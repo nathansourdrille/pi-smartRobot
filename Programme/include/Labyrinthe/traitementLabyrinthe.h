@@ -9,10 +9,10 @@
 #include <errno.h>
 #include <assert.h>
 
-#include "Types/labyrinthe.h"
-#include "Types/ListeDOrdre.h"
-#include "Labyrinthe/trouverChemin.h"
-#include "Labyrinthe/casesEnOrdres.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/ListeDOrdre.h"
+#include "../../include/Labyrinthe/trouverChemin.h"
+#include "../../include/Labyrinthe/casesEnOrdres.h"
 
 /**
  * @brief Résout le labyrinthe donné et retourne la liste des ordres nécessaires pour le parcourir.

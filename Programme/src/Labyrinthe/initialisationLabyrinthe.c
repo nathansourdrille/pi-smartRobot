@@ -4,10 +4,10 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-#include "initialisationLabyrinthe.h"
-#include "Types/Direction.h"
-#include "Types/ListeDeCDC.h"
-#include "labyrinthe.h"
+#include "../../include/Labyrinthe/initialisationLabyrinthe.h"
+#include "../../include/Types/Direction.h"
+#include "../../include/Types/ListeDeCDC.h"
+#include "../../include/Types/labyrinthe.h"
 
 
 LAB_Labyrinthe IL_creerLabyrinthe(unsigned int largeurLabyrinthe, unsigned int entree, unsigned int sortie, Direction directionPorteEntree, Direction directionPorteSortie, LDCDC_ListeDeCDC liaisonsCases){

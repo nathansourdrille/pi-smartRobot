@@ -9,11 +9,11 @@
 #include <errno.h>
 #include <assert.h>
 #include <stdbool.h>
-#include "Types/labyrinthe.h"
-#include "Types/PileDeNNN.h"
-#include "Types/EnsembleDePileDeNNN.h"
-#include "Types/caseEtDirection.h"
-#include "Types/EnsembleDeNNN.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/PileDeNNN.h"
+#include "../../include/Types/EnsembleDePileDeNNN.h"
+#include "../../include/Types/caseEtDirection.h"
+#include "../../include/Types/EnsembleDeNNN.h"
 
 /**
  * @brief Trouve tous les chemins possibles dans le labyrinthe.

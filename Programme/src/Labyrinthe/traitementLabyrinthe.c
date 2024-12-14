@@ -1,13 +1,13 @@
 #include <errno.h>
 #include <assert.h>
 
-#include "Labyrinthe/traitementLabyrinthe.h"
-#include "Types/labyrinthe.h"
-#include "Types/PileDeNNN.h"
-#include "Types/ListeDeCaseEtDirection.h"
-#include "Types/ListeDOrdre.h"
-#include "Labyrinthe/trouverChemin.h"
-#include "Labyrinthe/casesEnOrdres.h"
+#include "../../include/Labyrinthe/traitementLabyrinthe.h"
+#include "../../include/Types/labyrinthe.h"
+#include "../../include/Types/PileDeNNN.h"
+#include "../../include/Types/ListeDeCaseEtDirection.h"
+#include "../../include/Types/ListeDOrdre.h"
+#include "../../include/Labyrinthe/trouverChemin.h"
+#include "../../include/Labyrinthe/casesEnOrdres.h"
 
 LDO_ListeDOrdre resolution(LAB_Labyrinthe laby){
   PDNNN_PileDeNNN p = TC_trouverPlusCourtChemin(laby);

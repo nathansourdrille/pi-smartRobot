@@ -30,7 +30,7 @@ int float_egaux(float a, float b, float epsilon) {
     return fabs(a - b) < epsilon;
 }
 
-/*
+
 
 // cases et directions 
 
@@ -2000,5 +2000,5 @@ int main(int argc, char* *argv){
   CU_cleanup_registry();
   return CU_get_error();
 }
-*/
+
 

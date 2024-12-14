@@ -27,7 +27,7 @@ int float_egaux(float a, float b, float epsilon) {
 }
 
 
-/*
+
 // partie TU ConversionCases en ordres 
 void test_ConversionCaseOrdreAvancer(void){
     unsigned int case1 = 6;
@@ -270,4 +270,3 @@ int main(int argc, char* *argv){
   CU_cleanup_registry();
   return CU_get_error();
 }
-*/

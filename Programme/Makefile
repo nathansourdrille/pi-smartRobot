@@ -1,147 +1,31 @@
-# pour les utilisateur du make file 
-# commandes disponibles: 
-#
-#	all : génère le main (les programmes), les tests unitaires, la documentation 
-#	tests : génère les tests unitaires 
-#   doc : génère la documentation du projet 
-#   prg : crée l'exécutable du fichier principal 
-#   mainAlgo : compile le main de l'algo situé dans le répertoire Labyrinthe/main.c
-#	compileTypes : génère les .o associés aux .c du dossier type
-#   compileLaby : génère les .o associés aux .c du dossier Labyrinthe 
-#   compilerElec : génère les .o associés aux .c du dossier elec
-#   clean : supprime tous les fichiers crées 
-
-# Répertoires sources du projet (ceux que l'on a defini dans larchtecture du programme)
-SRCDIR = src
-TYPESDIR = src/Types
-LabyDIR = src/Labyrinthe
-ElecDIR = FonctionTestRobot
-TESTDIR = src/tests
-INCLUDEDIR = include
-DOCDIR = docs
-ELECDIRSRC = src/elec
-
-PRG = bin/main
-DOC = docs
-TESTS = test
-algo = bin/algo
-BINDIRELEC = bin/elec
-
-# Compilateur gcc et options de debeugage et de warning obligatoires 
+# Compilateur et options
 CC = gcc
-AR = ar
-CFLAGS = -Wall -pedantic -g
-LDFLAGS = -lcunit -lm -lc -lwiringPi -lwiringPiDev
-LDFLAG = -lm -lc -lwiringPi -lwiringPiDev
-DOXYGEN = doxygen
-INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Labyrinthe
+CFLAGS = -Wall -Wextra -pedantic -g -Isrc/elec -Isrc/Types -Iinclude/Types
 
-SRC_FILES = $(wildcard $(SRCDIR)/**/*.c $(ELECDIRSRC)/**/*.c)  # Utilisation de ** pour prendre en compte les sous-répertoires
-OBJ_FILES = $(SRC_FILES:$(SRCDIR)/%.c=$(SRCDIR)/%.o)  # Génération des objets avec les bons chemins relatifs
+# Répertoires
+SRC_DIR = src
+BUILD_DIR = bin
+ELEC_DIR = $(SRC_DIR)/elec
+TYPES_DIR = $(SRC_DIR)/Types
 
-# liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
-all: $(PRG) $(DOC) $(TESTS)
+# Fichiers sources et objets
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c $(ELEC_DIR)/*.c $(TYPES_DIR)/*.c)
+OBJ_FILES = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRC_FILES))
 
-# sed pour remplacer le .c par .o 
-$(PRG): $(OBJ_FILES)
-	$(CC) $(CFLAGS) $(LDFLAG) $(OBJ_FILES) -o $@
+# Cible finale
+TARGET = $(BUILD_DIR)/main
 
-$(SRCDIR)/main.o : $(SRCDIR)/main.c
-	$(CC) $(CFLAGS) $(INCLUDEALL) $(LDFLAG) -c $< -o $@
+# Règles
+all: $(TARGET)
 
+$(TARGET): $(OBJ_FILES)
+	$(CC) $(CFLAGS) $^ -o $@ -lwiringPi -lwiringPiDev
 
-prg: $(PRG)
-
-# généralisation de règle .C --> .o 
-$(SRCDIR)/%.o: $(SRCDIR)/%.c
-	$(CC) $(CFLAGS) $(INCLUDEALL) -c $< -o $@
-
-doc: $(DOC)/%.%
-
-
-$(DOC)/%.% : $(DOCDIR)
-	$(DOXYGEN)
-
-elec : 
-	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(ElecDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ElecDIR)/$${file%.c}.o;\
-	done 
-	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) $(ElecDIR)/$${file%.o}.o $(LDFLAGS) -o $(BINDIRELEC)/$${file%.o};\
-	done 
-
-
-
-
-# Compilation des tests unitaires
-tests: $(TESTS)/*
-
-
-mainAlgo : $(algo)/*
-
-$(algo)/* : $(LabyDIR)/main.o
-	
-	$(CC)  -o $(algo)/main  $(TYPESDIR)/*.o $(LabyDIR)/*.o $(LDFLAG)
-
-$(LabyDIR)/main.o : $(LabyDIR)/main.c
-	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
-	done 
-	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3" | grep -v 2);do \
-		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
-	done 
-# grep -v 2 pour ne pas prendre en compte le fichier main2 sinon on a 2 fonctions main dans les fichier , le compilateur n'aime pas ça 
-
-
-
-$(TESTS)/*: $(TESTDIR)/*.o
-# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c dans le repertoire des tests 
-	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
-	done 	
-	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3" | grep -v main);do \
-		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
-	done 
-	for file in $(shell ls $(TESTDIR)/*.o | cut -d '/' -f "3");do \
-		$(CC) $(TESTDIR)/$${file%.o}.o $(LDFLAGS) $(TYPESDIR)/*.o $(LabyDIR)/*.o -o tests/$${file%.o};\
-	done 
-
-
-$(TESTDIR)/*.o : $(TESTDIR)/*.c
-	for file in $(shell ls $(TESTDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TESTDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TESTDIR)/$${file%.c}.o;\
-	done 
-
-
-compileTypes: 
-# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
-	done 
-
-compileLaby: 
-# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
-	done 
-# compilation generalisee cf derniere page de cours 
-
-compileElec: 
-# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c  
-	for file in $(shell ls $(ElecDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(ElecDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -I$(INCLUDEDIR)/elec -o $(ElecDIR)/$${file%.c}.o;\
-	done 
-# compilation generalisee cf derniere page de cours 
-
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(TESTDIR)/*.o
-	rm -rf $(DOCDIR)/*
-	rm -f bin/algo/main
-	rm -f bin/elec/*
-	rm -f bin/main
-	rm -f src/*.o
-	rm -f src/tests/*.o
-	rm -f src/Types/*.o
-	rm -f src/Labyrinthe/*.o
-	rm -f src/elec/*.o
+	rm -rf $(BUILD_DIR)
+
+.PHONY: all clean#pas de pb si clean.c

@@ -53,7 +53,7 @@ $(SRCDIR)/main.o : $(SRCDIR)/main.c
 prg: $(PRG)
 
 # généralisation de règle .C --> .o 
-%.o : %.c 
+$(SRCDIR)/%.o: $(SRCDIR)/%.c
 	$(CC) $(CFLAGS) $(INCLUDEALL) -c $< -o $@
 
 doc: $(DOC)/%.%

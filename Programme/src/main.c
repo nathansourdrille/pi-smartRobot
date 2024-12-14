@@ -86,7 +86,7 @@ int main(){
      CM_setupMoteur(80,80,1,1,1);
     
     //piThreadCreate(arretDUrgence2);
-    while(CO_distanceMesure()>15.0){
+    while(1){
         printf("dist : %f \n",CO_distanceMesure());
         delay(10);
     }

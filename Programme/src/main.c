@@ -79,7 +79,7 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
-    piThreadCreate(arretDUrgence);
+    piThreadCreate(arretDUrgence2);
 
 
     while(obstacle==0){

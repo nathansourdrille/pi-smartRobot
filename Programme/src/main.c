@@ -82,7 +82,7 @@ int main(){
     
 
     while(obstacle==0){
-      CM_avancer(80,obstacle)
+      CM_avancer(80,obstacle);
     }
     CM_setupMoteur(80,80,1,1,1);
 

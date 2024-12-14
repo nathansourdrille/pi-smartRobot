@@ -36,8 +36,8 @@ LDFLAG = -lm -lc -lwiringPi -lwiringPiDev
 DOXYGEN = doxygen
 INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Labyrinthe
 
-SRC_FILES = $(wildcard $(SRCDIR)/*.c $(ELECDIRSRC)/*.c $(TYPESDIR)/*.c)
-OBJ_FILES = $(patsubst $(SRCDIR)/%.c,$(SRCDIR)/%.o,$(SRC_FILES))
+SRC_FILES = $(wildcard $(SRCDIR)/**/*.c $(ELECDIRSRC)/**/*.c)  # Utilisation de ** pour prendre en compte les sous-répertoires
+OBJ_FILES = $(SRC_FILES:$(SRCDIR)/%.c=$(SRCDIR)/%.o)  # Génération des objets avec les bons chemins relatifs
 
 # liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
 all: $(PRG) $(DOC) $(TESTS)

@@ -49,9 +49,25 @@ LDO_ListeDOrdre recupererOrdres(){
   }
   return laListe;
 }
-
   
-
+//a enlever
+int distance = 0;
+int obstable = 0;
+  PI_THREAD(arretDUrgence){
+while(1){
+      distance = CO_distanceMesure();
+      if(distance > 15){
+          BUZZ_debuzz();
+          obstacle = 0;
+      }
+      else{
+          CM_setupMoteur(0,0,0,0,1);
+          BUZZ_buzz();
+          obstacle = 1;
+      }
+    }
+    return 0;
+}
 
 int main(){
 
@@ -63,6 +79,11 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
+    
+
+    while(obstacle==0){
+      CM_avancer(80,obstacle)
+    }
     CM_setupMoteur(80,80,1,1,1);
 
     /*

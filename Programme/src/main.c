@@ -11,6 +11,8 @@
 #include <sys/time.h> 
 #include <lcd.h>
 
+#include <pthread.h>
+
 #include "../include/elec/ecran.h"
 #include "../include/elec/codeMoteur.h"
 #include "../include/elec/capteurObstacle.h"
@@ -53,26 +55,27 @@ LDO_ListeDOrdre recupererOrdres(){
 //test
 int obstacle1 = 0;
 float distance1 = 16;
-PI_THREAD(arretDUrgence2){
-while(1){
-    printf("1\n");
-    distance1 = CO_distanceMesure();
-    printf("Thread: distance = %f\n", distance1);
-    if(distance1 > 15){
-        BUZZ_debuzz();
-        obstacle1 = 0;
-        printf("2\n");
+pthread_mutex_t mutex;
+void* arretDUrgence2(void* arg) {
+    while (1) {
+        pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance1` et `obstacle1`
+        distance1 = CO_distanceMesure();
+        printf("Thread: distance = %f\n", distance1);
+
+        if (distance1 > 15) {
+            BUZZ_debuzz();
+            obstacle1 = 0; // Pas d'obstacle
+        } else {
+            CM_setupMoteur(0, 0, 0, 0, 1); // Arrêter les moteurs
+            BUZZ_buzz();
+            usleep(100000); // 100 ms
+            BUZZ_debuzz();
+            obstacle1 = 1; // Obstacle détecté
+        }
+        pthread_mutex_unlock(&mutex);  // Libérer le mutex
+        usleep(50000); // Pause de 50 ms pour libérer le CPU
     }
-    else{
-        CM_setupMoteur(0,0,0,0,1);
-        BUZZ_buzz();
-        delay(100);
-        BUZZ_debuzz();
-        obstacle1 = 1;
-    }
-    printf("3\n");
-    }
-    return 0;
+    return NULL;
 }
 
 int main(){
@@ -85,19 +88,15 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
 
-    
-
-    
      CM_setupMoteur(80,80,1,1,1);
     
-    int threadResult = piThreadCreate(arretDUrgence2);
-
-    if (threadResult != 0) {
+    pthread_t threadUrgence;        // Identifiant du thread
+    pthread_mutex_init(&mutex, NULL); // Initialisation du mutex
+    if (pthread_create(&threadUrgence, NULL, arretDUrgence2, NULL) != 0) {
         printf("Erreur lors de la création du thread\n");
         return -1;
-    } else {
-        printf("Thread créé avec succès\n");
     }
+    printf("Thread créé avec succès\n");
     /*
     while(distance1>15){
         distance1 = CO_distanceMesure();
@@ -105,10 +104,17 @@ int main(){
         delay(10);
     }*/
 
-    while(obstacle1==0){
-      //CM_avancer(80,obstacle1);
-      //printf("dist : %f \n",distance1);
-      delay(100);
+    while (1) {
+        pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance1` et `obstacle1`
+        printf("Main: distance = %f, obstacle1 = %d\n", distance1, obstacle1);
+        if (obstacle1 == 1) {
+            printf("Obstacle détecté dans le main !\n");
+            CM_setupMoteur(0, 0, 0, 0, 1); // Arrêter les moteurs
+            pthread_mutex_unlock(&mutex);
+            break; // Quitter la boucle si un obstacle est détecté
+        }
+        pthread_mutex_unlock(&mutex);  // Libérer le mutex
+        usleep(100000); // 100 ms de pause pour éviter une boucle rapide
     }
     CM_setupMoteur(80,80,1,1,1);
 

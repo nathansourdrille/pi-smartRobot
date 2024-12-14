@@ -2,7 +2,11 @@
  * @file capteurLigne.c
  * @brief Spécifie les fonctions analysant les lignes sous le robot.
  */
-
+#include <lcd.h>
+#include <wiringPiI2C.h>
+#include <wiringPi.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "../../include/elec/capteurLigne.h"
 #include "../../include/elec/setup.h"
 

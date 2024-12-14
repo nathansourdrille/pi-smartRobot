@@ -89,7 +89,14 @@ int main(){
     
      CM_setupMoteur(80,80,1,1,1);
     
-    piThreadCreate(arretDUrgence2);
+    int threadResult = piThreadCreate(arretDUrgence2);
+
+    if (threadResult != 0) {
+        printf("Erreur lors de la création du thread\n");
+        return -1;
+    } else {
+        printf("Thread créé avec succès\n");
+    }
     /*
     while(distance1>15){
         distance1 = CO_distanceMesure();
@@ -97,13 +104,10 @@ int main(){
         delay(10);
     }*/
 
-    while (1) {
-        printf("dist : %f \n", distance1);  // Afficher la distance
-        if (obstacle1 == 1) {
-            printf("Obstacle détecté !\n");
-            break;  // Quitter la boucle principale si un obstacle est détecté
-        }
-        delay(100);  // Délai pour laisser du temps au thread secondaire
+    while(obstacle1==0){
+      //CM_avancer(80,obstacle1);
+      printf("dist : %f \n",distance1);
+      delay(100);
     }
     CM_setupMoteur(80,80,1,1,1);
 

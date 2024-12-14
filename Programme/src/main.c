@@ -55,10 +55,10 @@ LDO_ListeDOrdre recupererOrdres(){
 //test
 int obstacle1 = 0;
 float distance1 = 16;
-pthread_mutex_t mutex;
+pthread_mutex_t mutex1;
 void* arretDUrgence2(void* arg) {
     while (1) {
-        pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance1` et `obstacle1`
+        pthread_mutex_lock(&mutex1);  // Protéger l'accès à `distance1` et `obstacle1`
         distance1 = CO_distanceMesure();
         if (distance1 > 15) {
             BUZZ_debuzz();
@@ -70,7 +70,7 @@ void* arretDUrgence2(void* arg) {
             BUZZ_debuzz();
             obstacle1 = 1; // Obstacle détecté
         }
-        pthread_mutex_unlock(&mutex);  // Libérer le mutex
+        pthread_mutex_unlock(&mutex1);  // Libérer le mutex
         usleep(50000); // Pause de 50 ms pour libérer le CPU
     }
     return NULL;
@@ -89,7 +89,7 @@ int main(){
      CM_setupMoteur(80,80,1,1,1);
     
     pthread_t threadUrgence;        // Identifiant du thread
-    pthread_mutex_init(&mutex, NULL); // Initialisation du mutex
+    pthread_mutex_init(&mutex1, NULL); // Initialisation du mutex
     if (pthread_create(&threadUrgence, NULL, arretDUrgence2, NULL) != 0) {
         printf("Erreur lors de la création du thread\n");
         return -1;

@@ -51,7 +51,7 @@ prg: $(PRG)
 
 # généralisation de règle .C --> .o 
 %.o : %.c 
-	$(CC) $(CFLAGS) $(INCLUDEALL) $(LDFLAG) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDEALL) -c $< -o $@
 
 doc: $(DOC)/%.%
 

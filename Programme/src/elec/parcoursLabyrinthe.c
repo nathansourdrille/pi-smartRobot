@@ -60,7 +60,7 @@ PI_THREAD(lcd){
 }
 
 /**
- * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation. obstacle permet grâce à un thread externe de detecter un obstacle face au robot. situation est actualisé pendant la progression du robot afin de mettre à jour l'écran lcd via un thread externe.
+ * @brief PL_parcoursLabyrinthe va parcourir le labyrinthe selon une liste d'ordres en utilisant obstacle et situation.
  * 
  * @param vitesseInput vitesse souhaité lors du parcours
  * @param lcdHandleInput variable relative à l'écran lcd afin de l'actualisé au cours du parcours

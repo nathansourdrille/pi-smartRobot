@@ -94,10 +94,13 @@ int main(){
         delay(10);
     }*/
 
-    while(obstacle1==0){
-      //CM_avancer(80,obstacle1);
-      printf("dist : %f \n",distance1);
-      delay(10);
+    while (1) {
+        printf("dist : %f \n", distance1);  // Afficher la distance
+        if (obstacle1 == 1) {
+            printf("Obstacle détecté !\n");
+            break;  // Quitter la boucle principale si un obstacle est détecté
+        }
+        delay(100);  // Délai pour laisser du temps au thread secondaire
     }
     CM_setupMoteur(80,80,1,1,1);
 

@@ -82,24 +82,15 @@ int main(){
 
     
 
-    CM_setupMoteur(80,80,1,1,1);
-    while(1){
-        if (digitalRead(capteurAr)==1) {
-		      printf("1");
-          delay(10);
-        }
-        else{
-          printf("0");
-          delay(10);
-        }
-	  }   
-    /*
+    
+     
+    
     piThreadCreate(arretDUrgence2);
 
     while(obstacle1==0){
       CM_avancer(80,obstacle1);
-    }*/
-    
+    }
+    CM_setupMoteur(80,80,1,1,1);
 
 /*
     while(obstacle1==0){

@@ -9,7 +9,7 @@ ELEC_DIR = $(SRC_DIR)/elec
 TYPES_DIR = $(SRC_DIR)/Types
 
 # Fichiers sources et objets
-SRC_FILES = $(wildcard $(SRC_DIR)/*.c $(ELEC_DIR)/*.c $(TYPES_DIR)/*.c) $(ELEC_DIR)/setup.c
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c $(ELEC_DIR)/*.c $(TYPES_DIR)/*.c)
 OBJ_FILES = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRC_FILES))
 
 # Cible finale

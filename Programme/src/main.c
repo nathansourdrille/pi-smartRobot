@@ -55,15 +55,15 @@ int obstacle1 = 0;
 int distance1 = 0;
 PI_THREAD(arretDUrgence2){
 while(1){
-      distance = CO_distanceMesure();
-      if(distance > 15){
+      distance1 = CO_distanceMesure();
+      if(distance1 > 15){
           BUZZ_debuzz();
-          obstacle = 0;
+          obstacle1 = 0;
       }
       else{
           CM_setupMoteur(0,0,0,0,1);
           BUZZ_buzz();
-          obstacle = 1;
+          obstacle1 = 1;
       }
     }
     return 0;

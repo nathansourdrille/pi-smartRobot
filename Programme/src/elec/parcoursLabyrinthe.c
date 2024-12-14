@@ -1,5 +1,8 @@
 #include <wiringPi.h>
 
+#include <pthread.h>
+#include <stdio.h>
+
 #include "../../include/elec/parcoursLabyrinthe.h"
 #include "../../include/elec/capteurLigne.h"
 #include "../../include/elec/capteurObstacle.h"

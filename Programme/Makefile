@@ -44,14 +44,14 @@ $(PRG): $(SRCDIR)/main.o $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(
 	$(CC) $(CFLAGS) $(LDFLAG) $^ -o $@
 
 $(SRCDIR)/main.o : $(SRCDIR)/main.c
-	$(CC) $(CFLAGS) $(INCLUDEALL) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDEALL) $(LDFLAG) -c $< -o $@
 
 
 prg: $(PRG)
 
 # généralisation de règle .C --> .o 
 %.o : %.c 
-	$(CC) $(CFLAGS) $(INCLUDEALL) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDEALL) $(LDFLAG) -c $< -o $@
 
 doc: $(DOC)/%.%
 

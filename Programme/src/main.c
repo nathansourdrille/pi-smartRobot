@@ -57,6 +57,7 @@ PI_THREAD(arretDUrgence2){
 while(1){
     printf("1\n");
     distance1 = CO_distanceMesure();
+    printf("Thread: distance = %f\n", distance1);
     if(distance1 > 15){
         BUZZ_debuzz();
         obstacle1 = 0;

@@ -79,7 +79,8 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
     
-    
+    piThreadCreate(arretDUrgence);
+
 
     while(obstacle==0){
       CM_avancer(80,obstacle);

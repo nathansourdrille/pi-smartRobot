@@ -9,6 +9,7 @@
  */
 void SET_setupBranchement() {
 	wiringPiSetupGpio();
+    wiringPiSetup()
 	pinMode(moteurEnG,PWM_OUTPUT);//moteurs
 	pinMode(moteurEnD,PWM_OUTPUT);
 	pinMode(moteurGb1,OUTPUT);

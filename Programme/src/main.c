@@ -63,9 +63,11 @@ int main(){
     while(1){
         if (capteurAr == 1) {
 		      printf("1");
+          delay(100);
         }
         else{
           printf("0");
+          delay(100);
         }
 	  }
     

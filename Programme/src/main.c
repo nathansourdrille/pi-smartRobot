@@ -49,7 +49,7 @@ LDO_ListeDOrdre recupererOrdres(){
   }
   return laListe;
 }
-/*
+
 //test
 int obstacle1 = 0;
 float distance1 = 0;
@@ -67,7 +67,7 @@ while(1){
       }
     }
     return 0;
-}*/
+}
 
 
 int main(){
@@ -86,8 +86,9 @@ int main(){
      CM_setupMoteur(80,80,1,1,1);
     
     //piThreadCreate(arretDUrgence2);
-    while(1){
-        printf("dist : %f \n",CO_distanceMesure());
+    while(distance1>15){
+        distance1 = CO_distanceMesure();
+        printf("dist : %f \n",distance1));
         delay(10);
     }
 /*

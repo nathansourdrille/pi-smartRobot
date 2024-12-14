@@ -104,7 +104,7 @@ int main(){
 
     while (1) {
         printf("Main: distance = %f, obstacle1 = %d\n", distance1, obstacle1);
-        usleep(100000); // 100 ms de pause pour éviter une boucle rapide
+        delay(100); // 100 ms de pause pour éviter une boucle rapide
     }
     CM_setupMoteur(80,80,1,1,1);
 

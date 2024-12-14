@@ -27,7 +27,7 @@ sudo ls > /dev/null 2>&1
 
 ### Partie initialisation du temps 
 SECONDS=0                                   # temps en secondes incrementé de base par le script bash
-TEMPS_DEBUT=$(date +%s%N | cut -b1-13)      # temps en nanosecondes
+TEMPS_DEBUT=$(date +%s%N | cut -b1-13)      # temps en milisecondes
 
 
 
@@ -44,4 +44,4 @@ TEMPS_FIN=$(date +%s%N | cut -b1-13)
 TEMPS_TOT=$(($TEMPS_FIN - $TEMPS_DEBUT))
 
 echo "Le programme a mis :" $SECONDS "secondes a s'exécuter ! "
-echo "avec précision, le programme a mis " $TEMPS_TOT "nanosecondes à s'exécuter"
+echo "avec précision, le programme a mis " $TEMPS_TOT "milisecondes à s'exécuter"

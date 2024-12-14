@@ -16,6 +16,26 @@ float distance = 0;//distance mesurer par les capteurs ultrason
 int situation = 0;// situation actuelle (on avance, on tourne a droite ou a gauche, fin du parcours)
 int lcdHandle = 0;//lcd variable
 int vitesse = 0;//vitesse du robot
+
+pthread_mutex_t mutex;
+
+void* arretDUrgence(void* arg) {
+    while (1) {
+        pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance` et `obstacle`
+        distance = CO_distanceMesure();
+        if (distance > 15) {
+            BUZZ_debuzz();
+            obstacle = 0; // Pas d'obstacle
+        } else {
+            CM_setupMoteur(0, 0, 0, 0, 1);
+            BUZZ_buzz();
+            obstacle = 1; // Obstacle détecté
+        }
+        pthread_mutex_unlock(&mutex);  // Libérer le mutex
+        usleep(50000); // Pause de 50 ms pour libérer le CPU
+    }
+    return NULL;
+}
 /*
 PI_THREAD(arretDUrgence){
 while(1){
@@ -72,7 +92,13 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   lcdHandle = lcdHandleInput;
   vitesse = vitesseInput;
 
-  //piThreadCreate(arretDUrgence);
+  pthread_t threadUrgence;// Identifiant du thread
+  pthread_mutex_init(&mutex, NULL); // Initialisation du mutex
+  if (pthread_create(&threadUrgence, NULL, arretDUrgence, NULL) != 0) {
+        printf("Erreur lors de la création du thread arretUrgence \n");
+        return -1;
+    }
+  printf("Thread arretUrgence créé avec succès\n");
   //piThreadCreate(lcd);
 
   Ordre unOrdre;

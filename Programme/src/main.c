@@ -60,15 +60,13 @@ void* arretDUrgence2(void* arg) {
     while (1) {
         pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance1` et `obstacle1`
         distance1 = CO_distanceMesure();
-        printf("Thread: distance = %f\n", distance1);
-
         if (distance1 > 15) {
             BUZZ_debuzz();
             obstacle1 = 0; // Pas d'obstacle
         } else {
-            CM_setupMoteur(0, 0, 0, 0, 1); // Arrêter les moteurs
+            CM_setupMoteur(0, 0, 0, 0, 1);
             BUZZ_buzz();
-            usleep(100000); // 100 ms
+            delay(100);
             BUZZ_debuzz();
             obstacle1 = 1; // Obstacle détecté
         }
@@ -105,15 +103,7 @@ int main(){
     }*/
 
     while (1) {
-        pthread_mutex_lock(&mutex);  // Protéger l'accès à `distance1` et `obstacle1`
         printf("Main: distance = %f, obstacle1 = %d\n", distance1, obstacle1);
-        if (obstacle1 == 1) {
-            printf("Obstacle détecté dans le main !\n");
-            CM_setupMoteur(0, 0, 0, 0, 1); // Arrêter les moteurs
-            pthread_mutex_unlock(&mutex);
-            break; // Quitter la boucle si un obstacle est détecté
-        }
-        pthread_mutex_unlock(&mutex);  // Libérer le mutex
         usleep(100000); // 100 ms de pause pour éviter une boucle rapide
     }
     CM_setupMoteur(80,80,1,1,1);

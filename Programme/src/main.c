@@ -51,7 +51,7 @@ LDO_ListeDOrdre recupererOrdres(){
   }
   return laListe;
 }
-
+/*
 //test
 int obstacle1 = 0;
 float distance1 = 16;
@@ -74,7 +74,7 @@ void* arretDUrgence2(void* arg) {
         usleep(50000); // Pause de 50 ms pour libérer le CPU
     }
     return NULL;
-}
+}*/
 
 int main(){
 
@@ -86,15 +86,15 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
 
-     CM_setupMoteur(80,80,1,1,1);
-    
+     //CM_setupMoteur(80,80,1,1,1);
+    /*
     pthread_t threadUrgence;        // Identifiant du thread
     pthread_mutex_init(&mutex1, NULL); // Initialisation du mutex
     if (pthread_create(&threadUrgence, NULL, arretDUrgence2, NULL) != 0) {
         printf("Erreur lors de la création du thread\n");
         return -1;
     }
-    printf("Thread créé avec succès\n");
+    printf("Thread créé avec succès\n");*/
     /*
     while(distance1>15){
         distance1 = CO_distanceMesure();
@@ -108,9 +108,9 @@ int main(){
     }
     CM_setupMoteur(80,80,1,1,1);
 */
-
+/*
     while(obstacle1==0){
-      /*
+      
       if(CL_seRedresser()==1){
         printf("redresser\n");
         delay(10);
@@ -118,24 +118,24 @@ int main(){
       else{
         printf("droit\n");
         delay(10);
-      }*/
+      }
       CM_avancer(40,obstacle1);
       //CM_setupMoteur(40,40,1,1,0);
     }
     CM_setupMoteur(80,80,1,1,1);
-
+*/
     /*
     CM_tourner(Droite, 80, 0)
     */
     
 
     //recup ordres
-    /*
+    
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     listeOrdres = recupererOrdres();
 
-    PL_parcoursLabyrinthe(100, lcdHandle, listeOrdres);*/
+    PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 
     /*
     CM_rotation(GAUCHE,80,0);

@@ -15,9 +15,19 @@
     captionpos=b
 }
 
+Cette partie répertorie la conception détaillée des algorithmes principaux \\nécessaires à la résolution du problème du labyrinthe.
+\vspace{0.5mm}
 
+\section{Principes de développement}
+\subsection{Structure de l'algorithme}
+Notre volonté consiste à implanter l'algorithme de manière simple. Pour cela, nous avons décidé d'utiliser de nombreux types : listes, listes chaînées, ensembles ... afin d'avoir peu de fonctions à implémenter ensuite pour résoudre le problème du labyrinthe. De plus, l'ensemble de ces types permet une implémentation plus structurée, plus claire et plus évidente de par l'utilisation de fonctions et donc la création d'algorithmes plutôt courts, car de nombreuses opérations sont définies dans les types utilisées.
 
-\section{conceptions détaillées des fonctions principales}
+\subsection{Les espaces de nommage}
+Les espaces de nommages sont primordiales lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Alors, nous avons définis les conventions suivantes : 
+
+\section{Conception détaillée des fonctions principales}
+Ci-dessous sont répertoriés les principales signatures des algorithmes permettant de résoudre le labyrinthe.
+\vspace{0.2mm}
 
 \input{algo/conceptionDetaillee/analyseFichier.tex} 
 \input{algo/conceptionDetaillee/CasesEstPresenteDansPile.tex} 
@@ -30,8 +40,6 @@
 \input{algo/conceptionDetaillee/Longueur.tex} 
 \input{algo/conceptionDetaillee/plusCourtChemin.tex} 
 \vspace{2mm}
-
-\section{Principes de développement}
 
 \section{Implémentation en langace C}
 

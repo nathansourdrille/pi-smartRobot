@@ -111,8 +111,9 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   while(i <= LDO_longueur(laListeDOrdres)){
     switch (unOrdre){
-
+      printf("ordre");
       case AV:
+        printf("avant");
         while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe())){
           if(obstacle == 0){
             situation = 1;//avancer

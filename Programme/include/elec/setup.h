@@ -35,8 +35,8 @@
 */
 #define moteurEnG 19
 #define moteurEnD 12
-#define moteurGb1 4 //avancer
-#define moteurGb2 17
+#define moteurGb1 17 //avancer
+#define moteurGb2 4
 #define moteurDb1 27 //avancer
 #define moteurDb2 9
 /**

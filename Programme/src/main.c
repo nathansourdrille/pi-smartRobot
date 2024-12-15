@@ -112,7 +112,7 @@ int main(){
     while(obstacle1==0){
       if(CL_seRedresser()==1){
         printf("redresser\n");
-        delay(100);
+        delay(10);
       }
       //CM_avancer(80,obstacle1);
     }

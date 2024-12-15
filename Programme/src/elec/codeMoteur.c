@@ -110,7 +110,7 @@ void CM_avancer(int vitesse, int obstacle) {
   int stop = 0;
   Sens sensRedressage;
   if (CL_seRedresser() == 1) {
-    if (capteurG == 1) {
+    if (digitalRead(capteurG) == 1) {
       sensRedressage = GAUCHE;
     }
     else {

@@ -108,7 +108,9 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
 
   Ordre unOrdre;
   unsigned int i = 1;
+  printf("1");
   unOrdre = LDO_obtenirElement(laListeDOrdres,i);
+  printf("2");
   while(i <= LDO_longueur(laListeDOrdres)){
     printf("while");
     switch (unOrdre){

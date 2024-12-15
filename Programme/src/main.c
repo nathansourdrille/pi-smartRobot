@@ -86,7 +86,7 @@ int main(){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
 
-     //CM_setupMoteur(80,80,1,1,1);
+     CM_setupMoteur(80,80,1,1,1);
     /*
     pthread_t threadUrgence;        // Identifiant du thread
     pthread_mutex_init(&mutex1, NULL); // Initialisation du mutex
@@ -130,7 +130,7 @@ int main(){
     
 
     //recup ordres
-    
+    /*
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     LDO_inserer(&listeOrdres,AV,1);
@@ -138,7 +138,7 @@ int main(){
     //listeOrdres = recupererOrdres();
 
     PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
-
+*/
     /*
     CM_rotation(GAUCHE,80,0);
     CM_virage(GAUCHE,80,0);

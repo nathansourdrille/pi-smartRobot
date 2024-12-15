@@ -25,18 +25,20 @@ int etape = 0;//variable globale pour l'étape dans un tournant
 void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;
+	int avanceMoteurG;
+	int avanceMoteurD;
 	if (sensRotation == GAUCHE) {
-		vitesseMoteurG = vitesse;
-		vitesseMoteurD = -vitesse;
+		avanceMoteurG = 0;
+		avanceMoteurD = 1;
 	}
 	else {
-		vitesseMoteurG = vitesse ;
-		vitesseMoteurD = -vitesse;
+		avanceMoteurG = 1;
+		avanceMoteurD = 0;
 	}
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
-		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 0);
+		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
-	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 1);
+	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
 	if((obstacle == 0)){
 		etape = 2;
 	}
@@ -116,8 +118,8 @@ void CM_avancer(int vitesse, int obstacle) {
     else {
       sensRedressage = DROITE;
     }
-	printf("rota");
-    //CM_rotation(sensRedressage, vitesse, obstacle);
+	//printf("rota");
+    CM_rotation(sensRedressage, vitesse, obstacle);
   }
   else{
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);

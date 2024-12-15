@@ -133,7 +133,9 @@ int main(){
     
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
-    listeOrdres = recupererOrdres();
+    LDO_inserer(&listeOrdres,AV,1);
+    LDO_inserer(&listeOrdres,TD,2);
+    //listeOrdres = recupererOrdres();
 
     PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 

@@ -114,6 +114,10 @@ int main(){
         printf("redresser\n");
         delay(10);
       }
+      else{
+        printf("droit\n");
+        delay(10);
+      }
       //CM_avancer(80,obstacle1);
     }
     CM_setupMoteur(80,80,1,1,1);

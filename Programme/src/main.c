@@ -85,7 +85,7 @@ int main(){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
-
+/*
     while(1){
       if(CL_detectionIntersection()==1){
         printf("inter\n");
@@ -95,7 +95,7 @@ int main(){
         printf("autre\n");
         delay(10);
       }
-    }
+    }*/
 
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();

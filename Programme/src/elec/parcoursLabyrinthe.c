@@ -104,7 +104,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         printf("Erreur lors de la création du thread LCD\n");
         return -1;
     }
-    printf("Thread LCD créé avec succès\n");
+  printf("Thread LCD créé avec succès\n");
   printf("0");
   Ordre unOrdre;
   unsigned int i = 1;

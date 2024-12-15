@@ -91,9 +91,9 @@ int main(){
     LDO_inserer(&listeOrdres,AV,1);
     LDO_inserer(&listeOrdres,TD,2);
     //listeOrdres = recupererOrdres();
-*/
-    PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 
+    PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
+*/
     CM_setupMoteur(80,80,1,1,1);
     /*
     pthread_t threadUrgence;        // Identifiant du thread

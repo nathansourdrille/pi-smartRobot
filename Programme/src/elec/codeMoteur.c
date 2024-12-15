@@ -135,10 +135,10 @@ void CM_avancer(int vitesse, int obstacle) {
  *
  */
 void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop) {
-	digitalWrite(moteurGb1, !avanceMoteurG && !stop);
-    digitalWrite(moteurGb2, avanceMoteurG && !stop);
-    digitalWrite(moteurDb1, !avanceMoteurD && !stop);
-    digitalWrite(moteurDb2, avanceMoteurD && !stop);
+	digitalWrite(moteurGb1, avanceMoteurG && !stop);
+    digitalWrite(moteurGb2, !avanceMoteurG && !stop);
+    digitalWrite(moteurDb1, avanceMoteurD && !stop);
+    digitalWrite(moteurDb2, !avanceMoteurD && !stop);
     pwmWrite(moteurEnG,(1024*vitesseMoteurG)/100);
     pwmWrite(moteurEnD,(1024*vitesseMoteurD)/100);
 }

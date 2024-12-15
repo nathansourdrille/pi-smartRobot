@@ -7,7 +7,7 @@ int moteur2A = 9 ;//arriere droit
 int moteur3A = 17 ;//avancer gauche
 int moteur4A = 4 ;//reculer gauche
 
-int moteurEN34 = 12 ; //enable droite
+int moteurEN34 = 12 ; //enable droit
 int valeur = 0;
 int sens = 1;
 

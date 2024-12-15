@@ -117,7 +117,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       printf("ordre");
       case AV:
         printf("avant");
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe())){
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
             CM_avancer(vitesse, obstacle);
@@ -131,7 +131,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case TD:
         situation = 2;//droite
         CM_tourner(DROITE, vitesse, obstacle);
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe())){
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
             CM_avancer(vitesse, obstacle);
@@ -142,7 +142,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case TG:
         situation = 3;//gauche
         CM_tourner(GAUCHE, vitesse, obstacle);
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe())){
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
             CM_avancer(vitesse, obstacle);

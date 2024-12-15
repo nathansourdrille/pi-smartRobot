@@ -35,7 +35,7 @@ void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 		avanceMoteurG = 1;
 		avanceMoteurD = 0;
 	}
-	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
+	while (digitalRead(capteurAv) != 1 && CL_seRedresser() == 1 && (obstacle == 0) ) {
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);

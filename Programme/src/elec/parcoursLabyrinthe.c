@@ -118,7 +118,9 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
             situation = 1;//avancer
             CM_avancer(vitesse, obstacle);
           }
-          situation = 0;//intersection
+          else{
+            situation = 0;//intersection
+          }
         }
         break;
       case TD:
@@ -146,6 +148,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       default:
         break;   
       }
+    printf("%i",i);
     i=i+1;
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   }

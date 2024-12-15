@@ -85,6 +85,17 @@ int main(){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
+
+    while(1){
+      if(CL_detectionIntersection()==1){
+        printf("inter\n");
+        delay(10);
+      }
+      else{
+        printf("autre\n");
+        delay(10);
+      }
+    }
 /*
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
@@ -119,12 +130,12 @@ int main(){
 /*
     while(obstacle1==0){
       
-      if(CL_seRedresser()==1){
-        printf("redresser\n");
+      if(CL_detectionIntersection()==1){
+        printf("inter\n");
         delay(10);
       }
       else{
-        printf("droit\n");
+        printf("autre\n");
         delay(10);
       }
       CM_avancer(40,obstacle1);

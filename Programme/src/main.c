@@ -119,8 +119,8 @@ int main(){
         printf("droit\n");
         delay(10);
       }*/
-      //CM_avancer(40,obstacle1);
-      CM_setupMoteur(40,40,1,1,0);
+      CM_avancer(40,obstacle1);
+      //CM_setupMoteur(40,40,1,1,0);
     }
     CM_setupMoteur(80,80,1,1,1);
 

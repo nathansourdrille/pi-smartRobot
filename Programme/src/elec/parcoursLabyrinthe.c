@@ -118,13 +118,16 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case AV:
         printf("avant");
         while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe())){
+          pthread_mutex_lock(&mutex);
           if(obstacle == 0){
             situation = 1;//avancer
+            pthread_mutex_unlock(&mutex);
             CM_avancer(vitesse, obstacle);
             //printf("avancer");
-          }
+          }pthread_mutex_lock(&mutex);
           else{
             situation = 0;//intersection
+            pthread_mutex_unlock(&mutex);
           }
         }
         break;

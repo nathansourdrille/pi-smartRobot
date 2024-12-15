@@ -43,8 +43,8 @@ int CL_sortieLabyrinthe() {
  * @return renvoie 1 si le robot doit se redresser 0 sinon.
  * 
  */
-int CL_seRedresser() {
-	if (((digitalRead(capteurAv) == 1) && (digitalRead(capteurG) == 1)) || ((digitalRead(capteurAv) == 1) && (digitalRead(capteurD) == 1)) && !((digitalRead(capteurG) == 1) && (digitalRead(capteurD) == 1))) {
+int CL_seRedresser() {//a ou exclusif b
+	if ((((digitalRead(capteurAv) == 1) && (digitalRead(capteurG) == 1)) && !(((digitalRead(capteurAv) == 1) && (digitalRead(capteurD) == 1)))) || (!((digitalRead(capteurAv) == 1) && (digitalRead(capteurG) == 1)) && (((digitalRead(capteurAv) == 1) && (digitalRead(capteurD) == 1))))) {
 		return 1;
 	}
 	else {

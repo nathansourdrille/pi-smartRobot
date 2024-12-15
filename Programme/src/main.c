@@ -110,7 +110,11 @@ int main(){
 */
 
     while(obstacle1==0){
-      CM_avancer(80,obstacle1);
+      if(CL_seRedresser()==1){
+        printf("redresser\n");
+        delay(100);
+      }
+      //CM_avancer(80,obstacle1);
     }
     CM_setupMoteur(80,80,1,1,1);
 

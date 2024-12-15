@@ -26,12 +26,12 @@ void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;
 	if (sensRotation == GAUCHE) {
-		vitesseMoteurG = vitesse-(vitesse/2);
-		vitesseMoteurD = vitesse+(vitesse/2);
+		vitesseMoteurG = vitesse;
+		vitesseMoteurD = -vitesse;
 	}
 	else {
-		vitesseMoteurG = vitesse+(vitesse/2) ;
-		vitesseMoteurD = vitesse-(vitesse/2);
+		vitesseMoteurG = vitesse ;
+		vitesseMoteurD = -vitesse;
 	}
 	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, 1, 1, 0);
@@ -116,7 +116,8 @@ void CM_avancer(int vitesse, int obstacle) {
     else {
       sensRedressage = DROITE;
     }
-    CM_rotation(sensRedressage, vitesse, obstacle);
+	printf("rota");
+    //CM_rotation(sensRedressage, vitesse, obstacle);
   }
   else{
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);

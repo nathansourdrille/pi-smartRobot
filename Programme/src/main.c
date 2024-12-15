@@ -96,7 +96,7 @@ int main(){
         delay(10);
       }
     }
-/*
+
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     LDO_inserer(&listeOrdres,AV,1);
@@ -104,7 +104,7 @@ int main(){
     //listeOrdres = recupererOrdres();
 
     PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
-*/
+
     CM_setupMoteur(80,80,1,1,1);
     /*
     pthread_t threadUrgence;        // Identifiant du thread

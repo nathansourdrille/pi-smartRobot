@@ -40,6 +40,7 @@ LAB_Labyrinthe IL_creerLabyrinthe(unsigned int largeurLabyrinthe, unsigned int e
  * 
  * @param laby [E/S] Un pointeur vers le labyrinthe où les passages seront ajoutés.
  * @param liaisonsCases [E] Les liaisons définissant les passages entre les cases.
+ *
  */
 void IL_creerPassage(LAB_Labyrinthe* laby, LDCDC_ListeDeCDC liaisonsCases);
 

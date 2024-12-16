@@ -76,12 +76,11 @@ int main(){
   Ordre unOrdre;
   unsigned int i = 1;
   printf("1");
-  unOrdre = LDO_obtenirElement(&listeOrdres,i);
+  unOrdre = LDO_obtenirElement(listeOrdres,i);
   printf("2");
-  while(i <= LDO_longueur(ListeDOrdres)){
+  while(i <= LDO_longueur(listeOrdres)){
     printf("while");
     switch (unOrdre){
-      printf("ordre");
       case AV:
         printf("avant");
         while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
@@ -122,7 +121,7 @@ int main(){
       }
     printf("%i",i);
     i=i+1;
-    unOrdre = LDO_obtenirElement(listeDOrdres,i);
+    unOrdre = LDO_obtenirElement(listeOrdres,i);
   }
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,0);

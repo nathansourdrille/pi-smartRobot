@@ -96,6 +96,7 @@ void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 	}
 	if(CL_detectionIntersection()==1 || CL_sortieLabyrinthe()==1){
 		etape=0;
+		printf("etape0");
 	}
 }
 

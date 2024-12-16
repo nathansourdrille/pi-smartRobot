@@ -94,10 +94,6 @@ void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 	if(etape == 1){
 		CM_avancer(vitesse, obstacle);
 	}
-	if(CL_detectionIntersection()==1 || CL_sortieLabyrinthe()==1){
-		etape=0;
-		printf("etape0");
-	}
 }
 
 /**
@@ -149,4 +145,8 @@ void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, in
     digitalWrite(moteurDb2, !avanceMoteurD && !stop);
     pwmWrite(moteurEnG,(1024*vitesseMoteurG)/100);
     pwmWrite(moteurEnD,(1024*vitesseMoteurD)/100);
+}
+
+void CM_resetEtape(){
+	etape = 0;
 }

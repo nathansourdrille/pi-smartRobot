@@ -104,6 +104,7 @@ int main(){
             situation = 0;//intersection
           }
         }
+        CM_resetEtape();
         break;
       case TD:
         while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
@@ -116,6 +117,7 @@ int main(){
           }
           situation = 0;//intersection
         }
+        CM_resetEtape();
         break;
       case TG:
         while((CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
@@ -128,6 +130,7 @@ int main(){
           }
           situation = 0;//intersection
         }
+        CM_resetEtape();
         break;
       default:
         break;   

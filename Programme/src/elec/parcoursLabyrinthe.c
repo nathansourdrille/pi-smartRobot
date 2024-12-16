@@ -107,9 +107,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   printf("Thread LCD créé avec succès\n");
   printf("0");
   Ordre unOrdre;
-  unsigned int i = 1;
+  unsigned int i = 2;
   unOrdre = LDO_obtenirElement(laListeDOrdres,i);
-  if(unOrdre == AV){//on avance jusqu'a l'intersection pour le premier ordre si c'est AV
         while(CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
@@ -120,8 +119,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
             situation = 0;//intersection
           }
         }
-  }
   while(i <= LDO_longueur(laListeDOrdres)){
+    unOrdre = LDO_obtenirElement(laListeDOrdres,i);
     printf("while");
     switch (unOrdre){
       case AV://on a deja avancer jusqu'a trouver un tournant 
@@ -157,7 +156,6 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       }
     printf("%i",i);
     i=i+1;
-    unOrdre = LDO_obtenirElement(laListeDOrdres,i);
   }
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,0);

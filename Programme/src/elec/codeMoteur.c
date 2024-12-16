@@ -87,18 +87,16 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
  * 
  */
 void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
-	while(etape != 2){
-		if(etape == 0){
-			CM_virage(sensTournant, vitesse, obstacle);
-			printf("virage\n");
-			
+	if(etape == 0){
+		CM_virage(sensTournant, vitesse, obstacle);
+		printf("virage\n");
 		}
-		if(etape == 1){
-			CM_avancer(vitesse, obstacle);
-			printf("avancer\n");
-		}
+	if(etape == 1){
+		CM_avancer(vitesse, obstacle);
 	}
-	etape=0;
+	if(CL_detectionIntersection()==1 || CL_sortieLabyrinthe()==1){
+		etape=0;
+	}
 }
 
 /**

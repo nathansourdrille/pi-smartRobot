@@ -65,11 +65,11 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 	}
 	else {
 		vitesseMoteurG = vitesse; //roue exterieur
-		vitesseMoteurD = vitesse-40;//roue interieur
+		vitesseMoteurD = vitesse-(vitesse/2);//roue interieur
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
-	while (digitalRead(capteurAr) != 1 && (obstacle == 0) ) {
+	while (!(digitalRead(capteurD)==1 || digitalRead(capteurG)==1) && (digitalRead(capteurAv)==1) && (obstacle == 0) ) {
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
 	if((obstacle == 0)){
@@ -92,7 +92,7 @@ void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 			CM_virage(sensTournant, vitesse, obstacle);
 		}
 		if(etape == 1){
-			CM_rotation(sensTournant, vitesse, obstacle);
+			CM_avancer(vitesse, obstacle);
 		}
 	}
 }

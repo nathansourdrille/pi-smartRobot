@@ -113,7 +113,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   printf("2");
   while(i <= LDO_longueur(laListeDOrdres)){
     printf("while");
-    switch (unOrdre){
+    switch (unOrdre){//MODIF EN FCTION DU MAIN !!!!
       printf("ordre");
       case AV:
         printf("avant");

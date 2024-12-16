@@ -68,6 +68,9 @@ int main(){
     LDO_inserer(&listeOrdres,TD,2);
     //listeOrdres = recupererOrdres();
   
+  while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
+      CM_setupMoteur(vitesse,vitesse,1,1,0);
+  }
   while (CL_detectionIntersection()==0){
     CM_tourner(DROITE,40,0);
   }
@@ -87,7 +90,10 @@ int main(){
     switch (unOrdre){
       case AV:
         printf("avant");
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
+        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse,vitesse,1,1,0);
+        }
+        while(CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
             CM_avancer(vitesse, obstacle);
@@ -99,23 +105,25 @@ int main(){
         }
         break;
       case TD:
+        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse,vitesse,1,1,0);
+        }
         situation = 2;//droite
-        CM_tourner(DROITE, vitesse, obstacle);
         while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
-            situation = 1;//avancer
-            CM_avancer(vitesse, obstacle);
+            CM_tourner(DROITE, vitesse, obstacle);
           }
           situation = 0;//intersection
         }
         break;
       case TG:
+        while((CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse,vitesse,1,1,0);
+        }
         situation = 3;//gauche
-        CM_tourner(GAUCHE, vitesse, obstacle);
         while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
-            situation = 1;//avancer
-            CM_avancer(vitesse, obstacle);
+            CM_tourner(GAUCHE, vitesse, obstacle);
           }
           situation = 0;//intersection
         }

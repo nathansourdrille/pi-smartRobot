@@ -69,7 +69,7 @@ int main(){
     //listeOrdres = recupererOrdres();
   
   while (CL_detectionIntersection()==0){
-    CM_avancer(40,0);
+    CM_tourner(DROITE,40,0);
   }
   /*
   int vitesse = 40;

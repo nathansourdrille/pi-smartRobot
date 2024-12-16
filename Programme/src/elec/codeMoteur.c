@@ -22,7 +22,7 @@ int etape = 0;//variable globale pour l'étape dans un tournant
  * @param obstacle indique si il y a un obstacle sur le chemin via un thread associé
  * 
  */
-void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {
+void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {//plus utiliser
 	unsigned int vitesseMoteurG = vitesse; 
 	unsigned int vitesseMoteurD = vitesse;
 	int avanceMoteurG;
@@ -69,7 +69,7 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
-	while (!(digitalRead(capteurD)==1 || digitalRead(capteurG)==1) && (digitalRead(capteurAv)==1) && (obstacle == 0) ) {
+	while (!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0 && (digitalRead(capteurAv)==1)) && (obstacle == 0) ) {
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
 	if((obstacle == 0)){

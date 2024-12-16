@@ -68,7 +68,9 @@ int main(){
     LDO_inserer(&listeOrdres,TD,2);
     //listeOrdres = recupererOrdres();
   
-  printf("1==%i",digitalRead(capteurAv));
+  while (CL_detectionIntersection()==0){
+    CM_avancer(40,0);
+  }
   /*
   int vitesse = 40;
   int situation = 1;

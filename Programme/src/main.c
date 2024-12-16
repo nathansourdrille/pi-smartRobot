@@ -70,8 +70,10 @@ int main(){
   
   while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
       CM_setupMoteur(40,40,1,1,0);
+      printf("ajuste position");
   }
   while (CL_detectionIntersection()==0){
+    printf("tourne");
     CM_tourner(DROITE,40,0);
   }
   /*

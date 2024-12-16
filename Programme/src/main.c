@@ -68,6 +68,8 @@ int main(){
     LDO_inserer(&listeOrdres,TD,2);
     //listeOrdres = recupererOrdres();
   
+  printf("1==%i",digitalRead(capteurAv));
+  /*
   int vitesse = 40;
   int situation = 1;
   int obstacle = 0;
@@ -125,7 +127,7 @@ int main(){
   }
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,0);
-
+*/
 
     //PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 

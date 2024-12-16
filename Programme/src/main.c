@@ -73,7 +73,7 @@ int main(){
       printf("ajuste position");
   }
   while (CL_detectionIntersection()==0){
-    printf("tourne");
+    //printf("tourne");
     CM_tourner(DROITE,40,0);
   }
   /*

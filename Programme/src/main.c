@@ -73,7 +73,7 @@ int main(){
   }
   while (CL_detectionIntersection()==0 && CL_sortieLabyrinthe()==0){
     //printf("tourne");
-    CM_tourner(DROITE,40,0);
+    CM_tourner(DROITE,40,0);//a cause de l'espacement il peut y avoir une sortie du labyrinthe en plein milieu
   }
   /*
   int vitesse = 40;

@@ -90,12 +90,12 @@ void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 	while(etape != 2){
 		if(etape == 0){
 			CM_virage(sensTournant, vitesse, obstacle);
-			printf("virage\n")
+			printf("virage\n");
 			
 		}
 		if(etape == 1){
 			CM_avancer(vitesse, obstacle);
-			printf("avancer\n")
+			printf("avancer\n");
 		}
 	}
 	etape=0;

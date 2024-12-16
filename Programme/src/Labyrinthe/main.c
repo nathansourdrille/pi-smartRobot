@@ -14,53 +14,8 @@
 #include "Labyrinthe/trouverChemin.h"
 #include "Types/PileDeNNN.h"
 #include "Labyrinthe/casesEnOrdres.h"
+#include "Labyrinthe/traitementLabyrinthe.h"
 
-
-
-
-void afficherLaby(LAB_Labyrinthe laby){
-  printf("largeur %d\n", LAB_largeur(laby));
-  
-  printf("case Dentree %d\n",CD_obtenirCase(LAB_caseDEntree(laby)));
-  switch (CD_obtenirDirection(LAB_caseDEntree(laby))) {
-  case H : printf("direction entree : H\n");
-    break;
-  case B : printf("direction entree : B\n");
-    break;
-  case G : printf("direction entree : G\n");
-    break;
-  case D : printf("direction entree : D\n");
-    break;
-  }
-  
-  printf("case sortie %d\n",CD_obtenirCase(LAB_caseDeSortie(laby)));
-  switch (CD_obtenirDirection(LAB_caseDeSortie(laby))) {
-  case H : printf("direction sortie : H\n");
-    break;
-  case B : printf("direction sortie : B\n");
-    break;
-  case G : printf("direction sortie : G\n");
-    break;
-  case D : printf("direction sortie : D\n");
-    break;
-  }
-
-  for(int i = 1; i <= laby.liaisonsCases.nbElements; i++){
-    for (int j=1; j<= laby.liaisonsCases.nbElements; j++){
-      printf ("%d_",laby.liaisonsCases.tableau[i-1][j-1]);
-    }
-    printf(" \n");
-  }
-  printf(" \n");
-}
-
-void afficherPile(PDNNN_PileDeNNN p){
-  printf("La pile est \n");
-  while (!(PDNNN_estVide(p))) {
-      printf("%d \n", PDNNN_obtenirElement(p));
-      PDNNN_depiler(&p);
-  }
-}
 
 
 void afficherListeOrdre(LDO_ListeDOrdre o){
@@ -81,23 +36,19 @@ void afficherListeOrdre(LDO_ListeDOrdre o){
 
 
 int main(int argv, char** argc){
-  char* nomFichier = "bin/algo/laby.txt";
-  //char *nomFichier = argc[1];
+  char *nomFichier = argc[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;
   LDCDC_ListeDeCDC listeLiaisons = LDCDC_liste();
   LAB_Labyrinthe laby;
-  PDNNN_PileDeNNN p;
-  LDCD_ListeDeCaseEtDirection casesDirections;
   LDO_ListeDOrdre ordres;
   
-  GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
+  GF_gestionDuFichier(*nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
-  p = TC_trouverPlusCourtChemin(laby);
-  casesDirections = CEO_conversionCasesEnCasesEtDirections(laby, p);
-  ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);
-  
+  ordres = TL_resolution(laby);
   afficherListeOrdre(ordres);
+
+  /* Partie Robot */
   
   return 0;
 }

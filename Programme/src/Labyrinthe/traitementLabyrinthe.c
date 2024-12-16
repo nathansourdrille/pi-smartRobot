@@ -9,7 +9,7 @@
 #include "../../include/Labyrinthe/trouverChemin.h"
 #include "../../include/Labyrinthe/casesEnOrdres.h"
 
-LDO_ListeDOrdre resolution(LAB_Labyrinthe laby){
+LDO_ListeDOrdre TL_resolution(LAB_Labyrinthe laby){
   PDNNN_PileDeNNN p = TC_trouverPlusCourtChemin(laby);
   LDCD_ListeDeCaseEtDirection casesDirections = CEO_conversionCasesEnCasesEtDirections(laby, p);
   LDO_ListeDOrdre ordres = CEO_conversionCasesEtDirectionsEnOrdres(casesDirections, laby);

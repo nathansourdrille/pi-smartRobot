@@ -25,6 +25,6 @@
  * - Le labyrinthe `laby` doit être correctement initialisé.
  * - Les cases d'entrée et de sortie du labyrinthe doivent être valides.
  */
-LDO_ListeDOrdre resolution(LAB_Labyrinthe laby);
+LDO_ListeDOrdre TL_resolution(LAB_Labyrinthe laby);
 
 #endif

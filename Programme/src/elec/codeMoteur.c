@@ -126,6 +126,7 @@ void CM_avancer(int vitesse, int obstacle) {
     CM_rotation(sensRedressage, vitesse, obstacle);
   }
   else{
+	printf("avancer");
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
   }
 }

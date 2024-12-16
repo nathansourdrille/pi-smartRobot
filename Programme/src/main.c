@@ -70,7 +70,6 @@ int main(){
   
   while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
       CM_setupMoteur(40,40,1,1,0);
-      printf("ajuste position");
   }
   while (CL_detectionIntersection()==0 && CL_sortieLabyrinthe()==0){
     //printf("tourne");

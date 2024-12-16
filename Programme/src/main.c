@@ -80,20 +80,10 @@ int main(){
   int situation = 1;
   int obstacle = 0;
 
-  printf("0");
   Ordre unOrdre;
   unsigned int i = 1;
-  printf("1");
   unOrdre = LDO_obtenirElement(listeOrdres,i);
-  printf("2");
-  while(i <= LDO_longueur(listeOrdres)){
-    printf("while");
-    switch (unOrdre){
-      case AV:
-        printf("avant");
-        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-          CM_setupMoteur(vitesse,vitesse,1,1,0);
-        }
+  if(unOrdre == AV){//on avance jusqu'a l'intersection pour le premier ordre si c'est AV
         while(CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
           if(obstacle == 0){
             situation = 1;//avancer
@@ -104,7 +94,11 @@ int main(){
             situation = 0;//intersection
           }
         }
-        CM_resetEtape();
+  }
+  while(i <= LDO_longueur(listeOrdres)){
+    printf("while");
+    switch (unOrdre){
+      case AV://on a deja avancer jusqu'a trouver un tournant 
         break;
       case TD:
         while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection

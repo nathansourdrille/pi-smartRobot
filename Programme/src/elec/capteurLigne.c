@@ -32,6 +32,7 @@ int CL_detectionIntersection() {
 int CL_sortieLabyrinthe() {
 	if ((digitalRead(capteurAr) == 0) && (digitalRead(capteurAv) == 0) && (digitalRead(capteurG) == 0) && (digitalRead(capteurD) == 0)) {
 		return 1;
+		printf("sortie");
 	}
 	else {
 		return 0;

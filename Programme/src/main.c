@@ -72,7 +72,7 @@ int main(){
       CM_setupMoteur(40,40,1,1,0);
       printf("ajuste position");
   }
-  while (CL_detectionIntersection()==0){
+  while (CL_detectionIntersection()==0 && CL_sortieLabyrinthe()==0){
     //printf("tourne");
     CM_tourner(DROITE,40,0);
   }

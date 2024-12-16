@@ -51,30 +51,6 @@ LDO_ListeDOrdre recupererOrdres(){
   }
   return laListe;
 }
-/*
-//test
-int obstacle1 = 0;
-float distance1 = 16;
-pthread_mutex_t mutex1;
-void* arretDUrgence2(void* arg) {
-    while (1) {
-        pthread_mutex_lock(&mutex1);  // Protéger l'accès à `distance1` et `obstacle1`
-        distance1 = CO_distanceMesure();
-        if (distance1 > 15) {
-            BUZZ_debuzz();
-            obstacle1 = 0; // Pas d'obstacle
-        } else {
-            CM_setupMoteur(0, 0, 0, 0, 1);
-            BUZZ_buzz();
-            delay(100);
-            BUZZ_debuzz();
-            obstacle1 = 1; // Obstacle détecté
-        }
-        pthread_mutex_unlock(&mutex1);  // Libérer le mutex
-        usleep(50000); // Pause de 50 ms pour libérer le CPU
-    }
-    return NULL;
-}*/
 
 int main(){
 
@@ -85,92 +61,77 @@ int main(){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
-/*
-    while(1){
-      if(CL_detectionIntersection()==1){
-        printf("inter\n");
-        delay(10);
-      }
-      else{
-        printf("autre\n");
-        delay(10);
-      }
-    }*/
 
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     LDO_inserer(&listeOrdres,AV,1);
     LDO_inserer(&listeOrdres,TD,2);
     //listeOrdres = recupererOrdres();
+  
+  int vitesse = 40;
+  int situation = 1;
+  int obstacle = 0;
 
-    PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
+  printf("0");
+  Ordre unOrdre;
+  unsigned int i = 1;
+  printf("1");
+  unOrdre = LDO_obtenirElement(&listeOrdres,i);
+  printf("2");
+  while(i <= LDO_longueur(ListeDOrdres)){
+    printf("while");
+    switch (unOrdre){
+      printf("ordre");
+      case AV:
+        printf("avant");
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+            //printf("avancer");
+          }
+          else{
+            situation = 0;//intersection
+          }
+        }
+        break;
+      case TD:
+        situation = 2;//droite
+        CM_tourner(DROITE, vitesse, obstacle);
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+          }
+          situation = 0;//intersection
+        }
+        break;
+      case TG:
+        situation = 3;//gauche
+        CM_tourner(GAUCHE, vitesse, obstacle);
+        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
+          if(obstacle == 0){
+            situation = 1;//avancer
+            CM_avancer(vitesse, obstacle);
+          }
+          situation = 0;//intersection
+        }
+        break;
+      default:
+        break;   
+      }
+    printf("%i",i);
+    i=i+1;
+    unOrdre = LDO_obtenirElement(listeDOrdres,i);
+  }
+  situation = 4;//fin du parcours
+  CM_setupMoteur(0,0,1,1,0);
+
+
+    //PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 
     CM_setupMoteur(80,80,1,1,1);
-    /*
-    pthread_t threadUrgence;        // Identifiant du thread
-    pthread_mutex_init(&mutex1, NULL); // Initialisation du mutex
-    if (pthread_create(&threadUrgence, NULL, arretDUrgence2, NULL) != 0) {
-        printf("Erreur lors de la création du thread\n");
-        return -1;
-    }
-    printf("Thread créé avec succès\n");*/
-    /*
-    while(distance1>15){
-        distance1 = CO_distanceMesure();
-        printf("dist : %f \n",distance1);
-        delay(10);
-    }*/
-/*
-    while (1) {
-        printf("Main: distance1 = %f, obstacle1 = %d\n", distance1, obstacle1);
-        delay(100); // 100 ms de pause pour éviter une boucle rapide
-    }
-    CM_setupMoteur(80,80,1,1,1);
-*/
-/*
-    while(obstacle1==0){
-      
-      if(CL_detectionIntersection()==1){
-        printf("inter\n");
-        delay(10);
-      }
-      else{
-        printf("autre\n");
-        delay(10);
-      }
-      CM_avancer(40,obstacle1);
-      //CM_setupMoteur(40,40,1,1,0);
-    }
-    CM_setupMoteur(80,80,1,1,1);
-*/
-    /*
-    CM_tourner(Droite, 80, 0)
-    */
     
-
-    //recup ordres
-    /*
-    CM_rotation(GAUCHE,80,0);
-    CM_virage(GAUCHE,80,0);
-    CM_setupMoteur(80, 80, 1, 1, 1);
-
-        // capt ligne
-    while(1){
-        if (digitalRead(capteurAv)==1) {
-		      printf("1");
-          delay(10);
-        }
-        else{
-          printf("0");
-          delay(10);
-        }
-	  }   
-    //capt dist
-      while(1){
-        printf("dist : %f \n",CO_distanceMesure());
-        delay(10);
-    }
-    */
 
     return 0;
 }

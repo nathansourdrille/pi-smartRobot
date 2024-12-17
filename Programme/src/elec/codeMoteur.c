@@ -39,9 +39,6 @@ void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {//plus utiliser
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 1);
-	if((obstacle == 0)){
-		etape = 2;
-	}
 }
 
 /**

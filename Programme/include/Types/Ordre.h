@@ -18,7 +18,6 @@ typedef enum {
     TD, 
     TG, 
     AV,
-    .
 } Ordre;
 
 #endif

@@ -33,23 +33,24 @@ void afficherListeOrdre(LDO_ListeDOrdre o){
     }
     i++;
   }
+  printf(".\n");
 }
 
 
-LDO_ListeDOrdre main(int argv, char** argc){
-  char *nomFichier = argc[1];
+int main(int argc, char** argv){
+  char *nomFichier = argv[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;
   LDCDC_ListeDeCDC listeLiaisons = LDCDC_liste();
   LAB_Labyrinthe laby;
   LDO_ListeDOrdre ordres;
   
-  GF_gestionDuFichier(*nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
+  GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
   ordres = TL_resolution(laby);
   afficherListeOrdre(ordres);
 
   /* Partie Robot */
   
-  return ordres;
+  return 0;
 }

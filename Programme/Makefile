@@ -24,7 +24,7 @@ ELECDIRSRC = src/elec
 PRG = bin/main
 BINDIR = bin
 DOC = docs
-TESTS = test
+TESTS = tests
 algo = bin/algo
 BINDIRELEC = bin/elec
 
@@ -38,7 +38,7 @@ DOXYGEN = doxygen
 INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Labyrinthe
 
 # liste des commandes make : all (compilation totale du sys), tu (pour creer lestes unitaires), clean (pour supprimer les fichiers crees lors des autres étapes)
-all: $(PRG) $(DOC) $(TESTS)
+all: $(PRG) $(DOC)/%.% $(TESTS)/TuType
 
 # sed pour remplacer le .c par .o 
 $(PRG): $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v main | sed -e "s/\.c/.o/g" ) $(SRCDIR)/main.o $(LabyDIR)/solution.o
@@ -69,7 +69,16 @@ elec :
 
 
 # Compilation des tests unitaires
-tests: $(TESTS)/*
+tests: $(TESTS)/TuType
+
+$(TESTS)/TuType: $(TESTDIR)/TuType.o $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" )
+	$(CC) $(TESTDIR)/TuType.o $(LDFLAGS) $(TYPESDIR)/*.o -o $(TESTS)/TuType
+
+
+$(TESTDIR)/TuType.o : $(TESTDIR)/TuType.c
+	$(CC) -c $(TESTDIR)/TuType.c $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -o $(TESTDIR)/TuType.o
+
+
 
 
 mainAlgo : $(algo)/*
@@ -86,26 +95,6 @@ $(LabyDIR)/main.o : $(LabyDIR)/main.c
 		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
 	done 
 # grep -v 2 pour ne pas prendre en compte le fichier main2 sinon on a 2 fonctions main dans les fichier , le compilateur n'aime pas ça 
-
-
-
-$(TESTS)/*: $(TESTDIR)/*.o
-# obligé de faire une boucle dnas le language shell pour recuperer tous les fichiers de Types.c dans le repertoire des tests 
-	for file in $(shell ls $(TYPESDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TYPESDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TYPESDIR)/$${file%.c}.o;\
-	done 	
-	for file in $(shell ls $(LabyDIR)/*.c | cut -d '/' -f "3" | grep -v main);do \
-		$(CC) -c $(LabyDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(LabyDIR)/$${file%.c}.o;\
-	done 
-	for file in $(shell ls $(TESTDIR)/*.o | cut -d '/' -f "3");do \
-		$(CC) $(TESTDIR)/$${file%.o}.o $(LDFLAGS) $(TYPESDIR)/*.o $(LabyDIR)/*.o -o tests/$${file%.o};\
-	done 
-
-
-$(TESTDIR)/*.o : $(TESTDIR)/*.c
-	for file in $(shell ls $(TESTDIR)/*.c | cut -d '/' -f "3");do \
-		$(CC) -c $(TESTDIR)/$$file $(CFLAGS) -I$(INCLUDEDIR) -I$(INCLUDEDIR)/Types -I$(INCLUDEDIR)/Labyrinthe -o $(TESTDIR)/$${file%.c}.o;\
-	done 
 
 
 compileTypes: 
@@ -134,6 +123,7 @@ clean:
 	rm -rf $(DOCDIR)/*
 	rm -f bin/algo/main
 	rm -f bin/elec/*
+	rm -f tests/TuType
 	rm -f bin/main
 	rm -f src/*.o
 	rm -f src/tests/*.o

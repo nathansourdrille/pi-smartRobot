@@ -165,5 +165,6 @@ LDO_ListeDOrdre CEO_conversionCasesEtDirectionsEnOrdres(LDCD_ListeDeCaseEtDirect
     CEO_choixOrdre(laby, directionCasePrecedente, directionCaseActuelle, caseActuelle, &ordres);
     directionCasePrecedente = directionCaseActuelle;
   }
+  LDO_inserer(&ordres, ., LDO_longueur(ordres)+1);
   return ordres;
 }

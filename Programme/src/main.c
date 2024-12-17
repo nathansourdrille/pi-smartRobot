@@ -65,16 +65,19 @@ int main(){
     LDO_ListeDOrdre listeOrdres;
     listeOrdres = LDO_liste();
     LDO_inserer(&listeOrdres,AV,1);
-    LDO_inserer(&listeOrdres,TD,2);
+    LDO_inserer(&listeOrdres,TG,2);
+    LDO_inserer(&listeOrdres,AV,3);
+    LDO_inserer(&listeOrdres,TG,4);
+    LDO_inserer(&listeOrdres,AV,5);
     //listeOrdres = recupererOrdres();
-  
+  /*
   while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
       CM_setupMoteur(40,40,1,1,0);
   }
   while (CL_detectionIntersection()==0 && CL_sortieLabyrinthe()==0){
     //printf("tourne");
     CM_tourner(DROITE,40,0);//a cause de l'espacement il peut y avoir une sortie du labyrinthe en plein milieu
-  }
+  }*/
   /*
   int vitesse = 40;
   int situation = 1;
@@ -137,7 +140,7 @@ int main(){
   CM_setupMoteur(0,0,1,1,0);
 */
 
-    //PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
+    PL_parcoursLabyrinthe(40, lcdHandle, listeOrdres);
 
     CM_setupMoteur(80,80,1,1,1);
     

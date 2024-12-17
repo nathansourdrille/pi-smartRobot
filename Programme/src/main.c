@@ -23,6 +23,7 @@
 
 
 #include "../include/Types/ListeDOrdre.h"
+#include "../include/Labyrinthe/solution.h"
 
 
 LDO_ListeDOrdre recupererOrdres(){

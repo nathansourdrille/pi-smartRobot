@@ -35,7 +35,7 @@ void afficherListeOrdre(LDO_ListeDOrdre o){
 }
 
 
-int main(int argv, char** argc){
+LDO_ListeDOrdre solution(int argv, char** argc){
   char *nomFichier = argc[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;
@@ -50,5 +50,5 @@ int main(int argv, char** argc){
 
   /* Partie Robot */
   
-  return 0;
+  return ordres;
 }

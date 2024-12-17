@@ -126,8 +126,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case AV://on a deja avancer jusqu'a trouver un tournant 
         break;
       case TD:
-        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-          CM_setupMoteur(vitesse,vitesse,1,1,0);
+        while(digitalRead(capteurAv)==0 && digitalRead(capteurD)==0 && digitalRead(capteurG)==0){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse-3, vitesse-27, 1, 1, 0);
         }
         situation = 2;//droite
         while(CL_detectionIntersection() != 1){
@@ -140,8 +140,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         break;
       case TG:
         printf("avance jusqu'a plus d'inter\n");
-        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-          CM_setupMoteur(vitesse,vitesse,1,1,0);
+        while(digitalRead(capteurAv)==0 && digitalRead(capteurD)==0 && digitalRead(capteurG)==0){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse-27, vitesse-3, 1, 1, 0);
         }
         situation = 3;//gauche
         while(CL_detectionIntersection() != 1){

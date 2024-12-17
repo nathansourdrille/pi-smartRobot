@@ -122,7 +122,6 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   printf("premiere inter");
   while(i <= LDO_longueur(laListeDOrdres)){
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
-    printf("while");
     switch (unOrdre){
       case AV://on a deja avancer jusqu'a trouver un tournant 
         break;
@@ -140,12 +139,11 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         CM_resetEtape();
         break;
       case TG:
-      printf("avance jusqu'a plus d'inter\n");
+        printf("avance jusqu'a plus d'inter\n");
         while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse,vitesse,1,1,0);
         }
         situation = 3;//gauche
-        printf("intersection passer\n");
         while(CL_detectionIntersection() != 1){
           if(obstacle == 0){
             CM_tourner(GAUCHE, vitesse, obstacle);

@@ -108,7 +108,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   printf("0");
   Ordre unOrdre;
   unsigned int i = 2;
-  while(CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1){
+  while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
     if(obstacle == 0){
       situation = 1;//avancer
       CM_avancer(vitesse, obstacle);

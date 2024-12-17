@@ -146,7 +146,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         }
         situation = 3;//gauche
         printf("intersection passer\n");
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
+        while(CL_detectionIntersection() != 1){
           if(obstacle == 0){
             CM_tourner(GAUCHE, vitesse, obstacle);
           }

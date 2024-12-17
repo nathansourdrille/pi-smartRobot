@@ -20,6 +20,6 @@ LDO_ListeDOrdre TLO_trouverOrdres(char* nomFichier){
     
   GF_gestionDuFichier(nomFichier, &largeur, &caseEntree, &caseSortie, &directionPorteEntree, &directionPorteSortie, &listeLiaisons);
   laby = IL_creerLabyrinthe(largeur, caseEntree, caseSortie, directionPorteEntree, directionPorteSortie, listeLiaisons);
-  ordres = resolution(laby);
+  ordres = TL_resolution(laby);
   return ordres;
 }

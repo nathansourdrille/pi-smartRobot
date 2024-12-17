@@ -140,9 +140,9 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         CM_resetEtape();
         break;
       case TG:
+      printf("avance jusqu'a plus d'inter\n");
         while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse,vitesse,1,1,0);
-          printf("avance");
         }
         situation = 3;//gauche
         printf("intersection passer\n");
@@ -152,6 +152,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
           }
           situation = 0;//intersection
         }
+        printf("intersection\n");
         CM_resetEtape();
         break;
       default:

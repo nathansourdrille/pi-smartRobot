@@ -23,7 +23,7 @@ Le robot doit:
 \vspace{1mm}
 
 \begin{itemize}
-        \item \underline{pouvoir s'arrêter d'urgence:} lorsqu'il rencontre un obstacle placé devant lui, le robot doit pouvoir s'arrêter et ne pas heurter cet obstacle.
+        \item \underline{pouvoir effectuer un arrêt d'urgence:} lorsqu'il rencontre un obstacle placé devant lui, le robot doit pouvoir s'arrêter et ne pas heurter cet obstacle.
 \end{itemize}
 \vspace{1mm}
 
@@ -57,7 +57,7 @@ A l'aube du projet, nous avons organiser une réflexion commune sur la méthode 
 \begin{itemize}
     \item \textbf{Principe de parcours: lignes droites et virages}
     \begin{itemize}
-    	\item \textbf{les lignes droites:} Le robot ne peut pas avancer de manière parfaitement droite sur la ligne, il va connaître des écarts de trajectoire qui vont faire que le capteur central ne va plus détecter la ligne. Si cela arrive, il est nécessaire de recentrer le robot sur la ligne. En cela, dès qu'un des deux capteurs latéraux détecte la ligne, le robot se recentre. L'objectif étant qu'il ne diverge pas n'importe ou et surtout qu'il arrive dans une intersection/ un virage le plus droit possible afin de détecter ces derniers efficacement.
+    	\item \textbf{les lignes droites:} Le robot ne peut pas avancer de manière parfaitement droite sur la ligne, il va connaître des écarts de trajectoire qui vont faire que le capteur central ne va plus détecter la ligne. Si cela arrive, il est nécessaire de recentrer le robot sur la ligne. En cela, dès qu'un des deux capteurs latéraux détecte la ligne, le robot se recentre. L'objectif étant qu'il ne diverge pas n'importe ou et surtout qu'il arrive dans une intersection/ un virage le plus droit possible afin de détecter l'intersection/ le virage efficacement.
     	\vspace{1mm}
     	\item \textbf {les virages:} Le robot a pour objectif de sortir du labyrinthe le plus rapidement possible. En cela, nous avons opté pour une prise de virage dans laquelle le robot reste en mouvement lors de la détection du virage/ de l'intersection. \\ Prenons l'exemple d'un virage à gauche: \\ 
 Le capteur gauche détecte une ligne. Le robot continue d'avancer tout en tournant vers la gauche (il à une trajectoire de courbe). Dès lors, le capteur arrière va perdre le contact d'une ligne. Lorsque le capteur arrière détecte une nouvelle ligne, c'est qu'il s'agit de la ligne détectée par le capteur gauche. Alors, le robot s'arrête et effectue une rotation vers la gauche afin que le capteur avant central détecte cette ligne. Cela signifie alors que le robot s'est remis droit. \\ L'avantage de cette méthode est que le robot continue d'avancer lors de la détection d'une ligne donc lorsque qu'il va s'arrêter pour pivoter, la rotation sera inférieure à 45° donc plus rapide qu'une rotation à 90°, ce qui permet un gain de temps. \\ 

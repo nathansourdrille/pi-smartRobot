@@ -25,6 +25,15 @@ Notre volonté consiste à implanter l'algorithme de manière simple. Pour cela,
 \subsection{Les espaces de nommage}
 Les espaces de nommages sont primordiales lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Alors, nous avons définis les conventions suivantes : 
 
+\begin{itemize}
+        \item {Les espaces de nommages sont primordiales lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Alors, nous avons définis les conventions suivantes :} \item chaque type commence par une lettre majuscule, et les nouveaux mots en majuscule ex: ListeDOrdre. chaque type est préfixé de ces initales ex: LDO_ListeDOrdre
+\item les fonctions/ procédures sont toujours préfixés du type qu'elles manipulent. elles commencent toutes par une minuscule et les nouveaux mots en majuscule ex: initilisationLabyrinthe
+\item les variables sont tjrs en minuscule, majuscule a chaque nouveau mot
+\item ouverture d'une accolade sur la meme ligne que l'instruction dont elle dépend, fermeture de l'accolade: sur la ligne suivante de l'instruction
+\item indentation a chaque entrée de boucle, ou a chaque condition
+\end{itemize}
+
+
 \section{Conception détaillée des fonctions principales}
 Ci-dessous sont répertoriés les principales signatures des algorithmes permettant de résoudre le labyrinthe.
 \vspace{0.2mm}
@@ -41,10 +50,10 @@ Ci-dessous sont répertoriés les principales signatures des algorithmes permett
 \input{algo/conceptionDetaillee/plusCourtChemin.tex} 
 \vspace{2mm}
 
-\section{Implémentation en langace C}
+\section{Développement en langage C}
 
 \vspace{2mm}
-
+Comme nous utilisons de nombreux types, il est préférable de présenter les .h directement liés à la sortie du labyrinthe.
 \subsection{Les .h principaux}
 \lstinputlisting[language=C]{../Programme/include/Labyrinthe/trouverLesOrdres.h}
 \lstinputlisting[language=C]{../Programme/include/Labyrinthe/traitementLabyrinthe.h}
@@ -53,8 +62,16 @@ Ci-dessous sont répertoriés les principales signatures des algorithmes permett
 \lstinputlisting[language=C]{../Programme/include/Labyrinthe/gestionFichier.h}
 \vspace{2mm}
 
-\subsection{Le main .c}
-\lstinputlisting[language=C]{../Programme/src/main.c}
+\subsection{Les .c principaux}
+Ci-dessous sont présentés les .c associés aux interfaces précédentes. Veuillez retrouvez les .c liés aux types en Annexe.
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/main.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/trouverLesOrdres.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/traitementLabyrinthe.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/trouverChemin.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/casesEnOrdres.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/gestionFichier.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/initialisationLabyrinthe.c}
+\lstinputlisting[language=C]{../Programme/src/main.c} % note: penser a modifier les input de main.
 \vspace{2mm}
 
 \section{Tests unitaires}
@@ -63,9 +80,13 @@ Ci-dessous sont répertoriés les principales signatures des algorithmes permett
 
 \section{Tests d'intégrations}
 \subsection{Partie algorithmique}
-
+Dylan et Louis:
+tests des fonctions de la sortie du labyrinthe: on donne le fichier du labyrinthe à notre programme et on regarde si chaque partie du programme fonctionne correctement et ressort ce qu'on veut.
+Cela a permis de comprendre les erreurs, et de les corriger, que ce soit en utilisant l'outil de débugage ou en visualisant l'état du programme à différents moments. 
 \vspace{2mm}
 
 \subsection{Partie électronique}
-
+on à testé chaque composant un à un pour vérifier leur fonctionnement
+on a vérifier les fonctions independantes a chaque capteur/ moteurs ... 
+finalement, on a essayé de regrouper ensemble toutes les fonctions puis avons testé de faire sortir le robot du labyrinthe (on appliquait les changements nécessaires à sa sortie)
 

@@ -105,25 +105,22 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         return -1;
     }
   printf("Thread LCD créé avec succès\n");
-  printf("0");
   Ordre unOrdre;
-  unsigned int i = 2;
-  while(CL_detectionIntersection() != 1){
-    if(obstacle == 0){
-      situation = 1;//avancer
-      CM_avancer(vitesse, obstacle);
-      //printf("avancer");
-    }
-    else{
-      situation = 0;//intersection
-    }
-  }
+  unsigned int i = 1;
   CM_setupMoteur(0,0,1,1,1);
-  printf("premiere inter");
   while(i <= LDO_longueur(laListeDOrdres)){
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
     switch (unOrdre){
       case AV://on a deja avancer jusqu'a trouver un tournant 
+        while(!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
+          CM_setupMoteur(vitesse, vitesse, 1, 1, 0);
+        }
+        while(CL_detectionIntersection() != 1){
+          if(obstacle == 0){
+            CM_avancer(vitesse, obstacle);
+          }
+        }
+        situation = 0;//intersection
         break;
       case TD:
         while(!(digitalRead(capteurAv)==0 && digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
@@ -134,8 +131,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
           if(obstacle == 0){
             CM_tourner(DROITE, vitesse, obstacle);
           }
-          situation = 0;//intersection
         }
+        situation = 0;//intersection
         CM_resetEtape();
         break;
       case TG:
@@ -148,8 +145,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
           if(obstacle == 0){
             CM_tourner(GAUCHE, vitesse, obstacle);
           }
-          situation = 0;//intersection
         }
+        situation = 0;//intersection
         printf("intersection\n");
         CM_resetEtape();
         break;

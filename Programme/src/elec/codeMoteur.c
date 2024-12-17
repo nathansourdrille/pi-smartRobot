@@ -89,7 +89,7 @@ void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 		printf("virage\n");
 		}
 	if(etape == 1){
-		CM_avancer(vitesse-20, obstacle);
+		CM_avancer(vitesse, obstacle);
 	}
 }
 

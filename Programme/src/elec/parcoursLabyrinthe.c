@@ -118,6 +118,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       situation = 0;//intersection
     }
   }
+  CM_setupMoteur(0,0,1,1,1);
   printf("premiere inter");
   while(i <= LDO_longueur(laListeDOrdres)){
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
@@ -157,6 +158,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       }
     printf("%i",i);
     i=i+1;
+    CM_setupMoteur(0,0,1,1,1);
   }
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,0);

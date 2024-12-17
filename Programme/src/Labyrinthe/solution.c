@@ -2,7 +2,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdbool.h>
-#include "Labyrinthe/gestionFichier.h"
+#include "../../include/Labyrinthe/gestionFichier.h"
 #include "Labyrinthe/initialisationLabyrinthe.h"
 #include "Labyrinthe/traitementLabyrinthe.h"
 #include "Types/caseEtDirection.h"

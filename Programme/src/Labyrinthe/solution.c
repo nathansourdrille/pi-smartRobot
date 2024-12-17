@@ -15,7 +15,7 @@
 #include "../../include/Types/PileDeNNN.h"
 #include "../../include/Labyrinthe/casesEnOrdres.h"
 #include "../../include/Labyrinthe/traitementLabyrinthe.h"
-#include "../../include/Labyrinthe/solution.h"
+
 
 
 
@@ -36,7 +36,7 @@ void afficherListeOrdre(LDO_ListeDOrdre o){
 }
 
 
-LDO_ListeDOrdre S_solution(int argv, char** argc){
+LDO_ListeDOrdre main(int argv, char** argc){
   char *nomFichier = argc[1];
   unsigned int largeur, caseEntree, caseSortie;
   Direction directionPorteEntree, directionPorteSortie;

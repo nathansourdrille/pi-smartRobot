@@ -22,6 +22,7 @@ DOCDIR = docs
 ELECDIRSRC = src/elec
 
 PRG = bin/main
+BINDIR = bin
 DOC = docs
 TESTS = test
 algo = bin/algo
@@ -40,8 +41,9 @@ INCLUDEALL = -Isrc/elec -Isrc/Types -Iinclude/Types -Iinclude/elec -Iinclude/Lab
 all: $(PRG) $(DOC) $(TESTS)
 
 # sed pour remplacer le .c par .o 
-$(PRG): $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v main | sed -e "s/\.c/.o/g" ) $(SRCDIR)/main.o
-	$(CC) -o $@ $^ $(CFLAGS) $(LDFLAG) 
+$(PRG): $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v main | sed -e "s/\.c/.o/g" ) $(SRCDIR)/main.o $(LabyDIR)/solution.o
+	$(CC) -o $(PRG) $(SRCDIR)/main.o $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v solution | grep -v main | sed -e "s/\.c/.o/g" ) $(CFLAGS) $(LDFLAG)
+	$(CC) -o $(BINDIR)/solution $(LabyDIR)/solution.o $(shell ls $(ELECDIRSRC)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(TYPESDIR)/*.c | sed -e "s/\.c/.o/g" ) $(shell ls $(LabyDIR)/*.c | grep -v solution | grep -v main | sed -e "s/\.c/.o/g" ) $(CFLAGS) $(LDFLAG) 
 
 prg: $(PRG)
 

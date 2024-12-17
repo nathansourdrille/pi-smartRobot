@@ -23,8 +23,8 @@ int etape = 0;//variable globale pour l'étape dans un tournant
  * 
  */
 void CM_rotation(Sens sensRotation, int vitesse, int obstacle) {//plus utiliser
-	unsigned int vitesseMoteurG = vitesse-20; 
-	unsigned int vitesseMoteurD = vitesse-20;
+	unsigned int vitesseMoteurG = vitesse-10; 
+	unsigned int vitesseMoteurD = vitesse-10;
 	int avanceMoteurG;
 	int avanceMoteurD;
 	if (sensRotation == GAUCHE) {
@@ -55,14 +55,14 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 	int avanceMoteurG;
 	int avanceMoteurD;
 	if (sensVirage == GAUCHE) {
-		vitesseMoteurG = vitesse-(vitesse/2); 
-		vitesseMoteurD = vitesse-(vitesse/8);
+		vitesseMoteurG = vitesse-10; 
+		vitesseMoteurD = vitesse;
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
 	else {
-		vitesseMoteurG = vitesse-(vitesse/8); //roue exterieur
-		vitesseMoteurD = vitesse-(vitesse/2);//roue interieur
+		vitesseMoteurG = vitesse; //roue exterieur
+		vitesseMoteurD = vitesse-10;//roue interieur
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}

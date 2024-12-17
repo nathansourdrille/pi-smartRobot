@@ -55,14 +55,14 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 	int avanceMoteurG;
 	int avanceMoteurD;
 	if (sensVirage == GAUCHE) {
-		vitesseMoteurG = vitesse-27; 
-		vitesseMoteurD = vitesse-5;
+		vitesseMoteurG = vitesse-30; 
+		vitesseMoteurD = vitesse-3;
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}
 	else {
-		vitesseMoteurG = vitesse-5; //roue exterieur
-		vitesseMoteurD = vitesse-27;//roue interieur
+		vitesseMoteurG = vitesse-3; //roue exterieur
+		vitesseMoteurD = vitesse-30;//roue interieur
 		avanceMoteurG = 1;
 		avanceMoteurD = 1;
 	}

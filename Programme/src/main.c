@@ -140,7 +140,7 @@ int main(){
   CM_setupMoteur(0,0,1,1,0);
 */
 
-    PL_parcoursLabyrinthe(50, lcdHandle, listeOrdres);
+    PL_parcoursLabyrinthe(45, lcdHandle, listeOrdres);
 
     CM_setupMoteur(80,80,1,1,1);
     

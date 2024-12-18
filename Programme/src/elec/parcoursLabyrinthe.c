@@ -127,7 +127,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         break;
       case TD:
         CM_setupMoteur(vitesse-3, vitesse-27,1,1,0); //test
-        delay(200); //test
+        delay(400); //test
         printf("Tourner Droite\n");
         while((digitalRead(capteurAv)==1) || digitalRead(capteurD)==1){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-3, vitesse-30, 1, 1, 0);
@@ -144,7 +144,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         break;
       case TG:
         CM_setupMoteur(vitesse-27, vitesse-3,1,1,0); //test
-        delay(200); //test
+        delay(400); //test
         printf("Tourner Gauche\n");
         while((digitalRead(capteurAv)==1) || digitalRead(capteurG)==1){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-30, vitesse-3, 1, 1, 0);

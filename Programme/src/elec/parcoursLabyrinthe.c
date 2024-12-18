@@ -107,7 +107,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   Ordre unOrdre;
   unsigned int i = 1;
   CM_setupMoteur(0,0,1,1,1);
-  while(i <= LDO_longueur(laListeDOrdres)){
+  while(i < LDO_longueur(laListeDOrdres)){
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
     printf("ordre : %d\n ", i);
     switch (unOrdre){
@@ -144,7 +144,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         CM_setupMoteur(vitesse, vitesse,1,1,0); //test
         delay(200); //test*/
         printf("Tourner Gauche\n");
-        while((digitalRead(capteurAv)==1) || digitalRead(capteurD)==1){//on avance pour ne plus detecter l'intersection
+        while((digitalRead(capteurAv)==1) || digitalRead(capteurG)==1){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-27, vitesse-3, 1, 1, 0);
         }
         situation = 3;//gauche

@@ -131,3 +131,15 @@ void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, in
     pwmWrite(moteurEnG,(1024*vitesseMoteurG)/100);
     pwmWrite(moteurEnD,(1024*vitesseMoteurD)/100);
 }
+
+void CM_emote(unsigned int vitesse){
+	int k=0;
+	while(k<200000){
+	CM_setupMoteur(vitesse,vitesse,1,0,0);
+	delay(100);
+	CM_setupMoteur(vitesse,vitesse,0,1,0);
+	delay(100);
+	k=k+1;
+	}
+	CM_setupMoteur(0,0,1,1,1);
+}

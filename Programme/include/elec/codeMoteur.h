@@ -54,6 +54,6 @@ void CM_avancer();
  */
 void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, int avanceMoteurG, int avanceMoteurD, int stop);
 
-void CM_emote(int vitesse);
+void CM_emote(unsigned int vitesse);
 
 #endif

@@ -44,7 +44,7 @@ int CL_sortieLabyrinthe() {
  * 
  */
 int CL_seRedresser() {//a ou exclusif b
-	if (((digitalRead(capteurG)==1) && !(digitalRead(capteurD))) || (!(digitalRead(capteurG)==1) && (digitalRead(capteurD)))) {
+	if ((digitalRead(capteurAv)==0) && (((digitalRead(capteurG)==1) && !(digitalRead(capteurD))) || (!(digitalRead(capteurG)==1) && (digitalRead(capteurD))))) {
 		return 1;
 	}
 	else {

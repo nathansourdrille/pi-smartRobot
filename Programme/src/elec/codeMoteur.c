@@ -12,7 +12,6 @@
 #include "../../include/elec/capteurLigne.h"
 
 
-int etape = 0;//variable globale pour l'étape dans un tournant
 
 /**
  * @brief CM_rotation permet au robot d'effectuer une rotation sur lui-même
@@ -69,9 +68,6 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 	while (!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0 && (digitalRead(capteurAv)==1)) && (obstacle == 0) ) {
 		CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, 0);
 	}
-	if((obstacle == 0)){
-		etape = 1;
-	}
 }
 
 
@@ -84,12 +80,7 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
  * 
  */
 void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
-	if(etape == 0){
-		CM_virage(sensTournant, vitesse, obstacle);
-		}
-	if(etape == 1){
-		CM_avancer(vitesse-10, obstacle);
-	}
+	CM_virage(sensTournant, vitesse, obstacle);
 }
 
 /**
@@ -139,8 +130,4 @@ void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, in
     digitalWrite(moteurDb2, !avanceMoteurD && !stop);
     pwmWrite(moteurEnG,(1024*vitesseMoteurG)/100);
     pwmWrite(moteurEnD,(1024*vitesseMoteurD)/100);
-}
-
-void CM_resetEtape(){
-	etape = 0;
 }

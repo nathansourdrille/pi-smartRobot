@@ -66,7 +66,7 @@ int main(int argc ,char **argv){
 
     int lcdHandle = LCD_initLcd();//init écran lcd
   
-    PL_parcoursLabyrinthe(50, lcdHandle, listeOrdres1);
+    PL_parcoursLabyrinthe(55, lcdHandle, listeOrdres1);
 
     CM_setupMoteur(80,80,1,1,1);
 

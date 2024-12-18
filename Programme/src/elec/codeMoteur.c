@@ -106,7 +106,7 @@ void CM_avancer(int vitesse, int obstacle) {
   int avanceMoteurD = 1;
   int stop = 0;
   Sens sensRedressage;
-  
+  /*
   if (CL_seRedresser() == 1) {
     if (digitalRead(capteurG) == 1) {
       sensRedressage = GAUCHE;
@@ -119,9 +119,9 @@ void CM_avancer(int vitesse, int obstacle) {
 	printf("rota\n");
     CM_rotation(sensRedressage, vitesse, obstacle);
   }
-  else{
+  else{*/
 	CM_setupMoteur(vitesseMoteurG, vitesseMoteurD, avanceMoteurG, avanceMoteurD, stop);
-  }
+  //}
 }
 
 /**

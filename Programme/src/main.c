@@ -67,11 +67,6 @@ int main(int argc ,char **argv){
     int lcdHandle = LCD_initLcd();//init écran lcd
 
     LDO_ListeDOrdre listeOrdres = LDO_liste();
-    LDO_inserer(&listeOrdres,AV,1);
-    LDO_inserer(&listeOrdres,TG,2);
-    LDO_inserer(&listeOrdres,AV,3);
-    LDO_inserer(&listeOrdres,TG,4);
-    LDO_inserer(&listeOrdres,AV,5);
     //listeOrdres = recupererOrdres();*/
   
   while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
@@ -142,7 +137,7 @@ int main(int argc ,char **argv){
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,0);
 */
-    PL_parcoursLabyrinthe(50, lcdHandle, listeOrdres);
+    PL_parcoursLabyrinthe(50, lcdHandle, listeOrdres1);
 
     CM_setupMoteur(80,80,1,1,1);
 

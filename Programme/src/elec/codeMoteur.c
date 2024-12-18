@@ -134,7 +134,7 @@ void CM_setupMoteur(unsigned int vitesseMoteurG, unsigned int vitesseMoteurD, in
 
 void CM_emote(unsigned int vitesse){
 	int k=0;
-	while(k<200000){
+	while(k<200){
 	CM_setupMoteur(vitesse,vitesse,1,0,0);
 	delay(100);
 	CM_setupMoteur(vitesse,vitesse,0,1,0);

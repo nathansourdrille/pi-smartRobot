@@ -65,78 +65,7 @@ int main(int argc ,char **argv){
     SET_setupBranchement();
 
     int lcdHandle = LCD_initLcd();//init écran lcd
-
-    LDO_ListeDOrdre listeOrdres = LDO_liste();
-    //listeOrdres = recupererOrdres();*/
   
-  while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-      CM_setupMoteur(40,40,1,1,0);
-  }
-  while (CL_detectionIntersection()==0 && CL_sortieLabyrinthe()==0){
-    //printf("tourne");
-    CM_tourner(DROITE,40,0);//a cause de l'espacement il peut y avoir une sortie du labyrinthe en plein milieu
-  }
-  /*
-  int vitesse = 40;
-  int situation = 1;
-  int obstacle = 0;
-
-  Ordre unOrdre;
-  unsigned int i = 1;
-  unOrdre = LDO_obtenirElement(listeOrdres,i);
-  if(unOrdre == AV){//on avance jusqu'a l'intersection pour le premier ordre si c'est AV
-        while(CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
-          if(obstacle == 0){
-            situation = 1;//avancer
-            CM_avancer(vitesse, obstacle);
-            //printf("avancer");
-          }
-          else{
-            situation = 0;//intersection
-          }
-        }
-  }
-  while(i <= LDO_longueur(listeOrdres)){
-    printf("while");
-    switch (unOrdre){
-      case AV://on a deja avancer jusqu'a trouver un tournant 
-        break;
-      case TD:
-        while(CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-          CM_setupMoteur(vitesse,vitesse,1,1,0);
-        }
-        situation = 2;//droite
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
-          if(obstacle == 0){
-            CM_tourner(DROITE, vitesse, obstacle);
-          }
-          situation = 0;//intersection
-        }
-        CM_resetEtape();
-        break;
-      case TG:
-        while((CL_detectionIntersection()==1){//on avance pour ne plus detecter l'intersection
-          CM_setupMoteur(vitesse,vitesse,1,1,0);
-        }
-        situation = 3;//gauche
-        while((CL_detectionIntersection() != 1) && !(CL_sortieLabyrinthe()==1)){
-          if(obstacle == 0){
-            CM_tourner(GAUCHE, vitesse, obstacle);
-          }
-          situation = 0;//intersection
-        }
-        CM_resetEtape();
-        break;
-      default:
-        break;   
-      }
-    printf("%i",i);
-    i=i+1;
-    unOrdre = LDO_obtenirElement(listeOrdres,i);
-  }
-  situation = 4;//fin du parcours
-  CM_setupMoteur(0,0,1,1,0);
-*/
     PL_parcoursLabyrinthe(50, lcdHandle, listeOrdres1);
 
     CM_setupMoteur(80,80,1,1,1);

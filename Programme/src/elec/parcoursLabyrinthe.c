@@ -115,8 +115,10 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         situation = 1;
         printf("Avancer\n");
         while(!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
+          printf("sort inter\n");
           CM_setupMoteur(vitesse, vitesse, 1, 1, 0);
         }
+        printf("sortie boucle\n");
         while(CL_detectionIntersection() != 1){
           if(obstacle == 0){
             CM_avancer(vitesse, obstacle);

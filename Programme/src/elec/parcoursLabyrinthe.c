@@ -114,7 +114,7 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       case AV://on a deja avancer jusqu'a trouver un tournant 
         situation = 1;
         printf("Avancer\n");
-        while(!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
+        while(!(digitalRead(capteurD)==0 || digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
           printf("sort inter\n");
           CM_setupMoteur(vitesse, vitesse, 1, 1, 0);
         }

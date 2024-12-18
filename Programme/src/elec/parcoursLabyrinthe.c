@@ -165,7 +165,12 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
     CM_setupMoteur(0,0,1,1,1);
     //delay(5000);
   }
-  CM_setupMoteur(vitesse,vitesse,1,1,0);
+  int j = 0;
+  while(j<50000){
+    CM_avancer(vitesse,vitesse,1,1,0);
+    j=j+1;
+  }
+  //CM_setupMoteur(vitesse,vitesse,1,1,0);
   delay(500);
   situation = 4;//fin du parcours
   CM_setupMoteur(0,0,1,1,1);

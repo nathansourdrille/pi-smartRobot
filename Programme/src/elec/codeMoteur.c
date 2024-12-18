@@ -86,7 +86,6 @@ void CM_virage(Sens sensVirage, int vitesse, int obstacle) {
 void CM_tourner(Sens sensTournant, int vitesse, int obstacle) {
 	if(etape == 0){
 		CM_virage(sensTournant, vitesse, obstacle);
-		printf("virage\n");
 		}
 	if(etape == 1){
 		CM_avancer(vitesse-10, obstacle);
@@ -116,7 +115,7 @@ void CM_avancer(int vitesse, int obstacle) {
       sensRedressage = DROITE;
 	  printf("droite\n");
     }
-	printf("rota");
+	printf("rota\n");
     CM_rotation(sensRedressage, vitesse, obstacle);
   }
   else{

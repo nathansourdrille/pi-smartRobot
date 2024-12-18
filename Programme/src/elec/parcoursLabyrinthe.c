@@ -110,8 +110,10 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
   CM_setupMoteur(0,0,1,1,1);
   while(i <= LDO_longueur(laListeDOrdres)){
     unOrdre = LDO_obtenirElement(laListeDOrdres,i);
+    printf("ordre : %d\n ", i);
     switch (unOrdre){
       case AV://on a deja avancer jusqu'a trouver un tournant 
+        printf("Avancer");
         while(!(digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse, vitesse, 1, 1, 0);
         }
@@ -120,9 +122,11 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
             CM_avancer(vitesse, obstacle);
           }
         }
+        printf("Intersection\n");
         situation = 0;//intersection
         break;
       case TD:
+        printf("Tourner Droite\n");
         while(!(digitalRead(capteurAv)==0 && digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-3, vitesse-27, 1, 1, 0);
         }
@@ -132,11 +136,12 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
             CM_tourner(DROITE, vitesse, obstacle);
           }
         }
+        printf("Intersection\n");
         situation = 0;//intersection
         CM_resetEtape();
         break;
       case TG:
-        printf("avance jusqu'a plus d'inter\n");
+        printf("Tourner Gauche\n");
         while(!(digitalRead(capteurAv)==0 && digitalRead(capteurD)==0 && digitalRead(capteurG)==0)){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-27, vitesse-3, 1, 1, 0);
         }
@@ -153,7 +158,6 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
       default:
         break;   
       }
-    printf("%i",i);
     i=i+1;
     CM_setupMoteur(0,0,1,1,1);
     //delay(5000);

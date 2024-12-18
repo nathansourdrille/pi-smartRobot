@@ -140,6 +140,8 @@ void PL_parcoursLabyrinthe (int vitesseInput, int lcdHandleInput, LDO_ListeDOrdr
         situation = 0;//intersection
         break;
       case TG:
+        CM_avancer(vitesse, obstacle); //test
+        delay(50); //test
         printf("Tourner Gauche\n");
         while(!(digitalRead(capteurAv)==0)){//on avance pour ne plus detecter l'intersection
           CM_setupMoteur(vitesse-27, vitesse-3, 1, 1, 0);

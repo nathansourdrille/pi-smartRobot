@@ -19,36 +19,34 @@ La batterie est reliée à la Raspberry pour l'alimenter en électricité, ce qu
 De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin de recevoir ou d'émettre des signaux.
 \subsection{explication des différents GPIO utilisés}
 	\begin{itemize}
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour savoir si on active ou non le moteur 1.
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour savoir si on active ou non le moteur 2.
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{GRD} pour avoir une masse commune.
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (+3.3V).
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 1.
-                \item $\bullet$ \textbf{GPIO n°} relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir la vitesse de rotation du moteur 2.
+                \item $\bullet$ \textbf{GPIO n°19} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour savoir si on active ou non le moteur 1.
+                \item $\bullet$ \textbf{GPIO n°12} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour savoir si on active ou non le moteur 2.
+                \item $\bullet$ \textbf{GPIO n°39} relie la carte moteur à la Raspberry au pin carte moteur \textbf{GRD} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°2} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (+3.3V).
+
+                \item $\bullet$ \textbf{GPIO n°17 - n°4} (17 pour avancer 4 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir le sens de rotation du moteur 1.
+                \item $\bullet$ \textbf{GPIO n°27 - n°9} (27 pour avancer 9 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir le sens de rotation du moteur 2.
+
+                \item $\bullet$ \textbf{GPIO n°3} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SDA} pour la communiquation entre les 2 éléments (I2C).
+                \item $\bullet$ \textbf{GPIO n°5} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SCL} pour la communiquation entre les 2 éléments (I2C).
+                \item $\bullet$ \textbf{GPIO n°39} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{GND} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°2} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{VCC} pour alimenter en électricité l'écran et la carte LCD.
+
+                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} pour avoir une masse commune 
+                \item $\bullet$ \textbf{GPIO n°2} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{VCC} pour alimenter la carte en électricité (+3.3V)
+                \item $\bullet$ \textbf{GPIO n°24} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Trig/Tx} pour 
+                \item $\bullet$ \textbf{GPIO n°23} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Echo/Rx} pour
+                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND}
                 
-                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SDA} pour la communiquation entre les 2 éléments (I2C).
-                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SCL} pour la communiquation entre les 2 éléments (I2C).
-                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{GND} pour avoir une masse commune.
-                \item $\bullet$ \textbf{GPIO n°} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{VCC} pour alimenter en électricité l'écran et la carte LCD.
+                \item $\bullet$ \textbf{GPIO n°5-n°13-n°26-n°6} (capteur Avant,capteur Droite ,capteur Gauche ,capteur Arrière ) relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}
+                \item $\bullet$ \textbf{GPIO n°39} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}
+                \item $\bullet$ \textbf{GPIO n°2} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{VCC}
 
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} pour avoir une masse commune 
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{VCC} pour alimenter la carte en électricité (+3.3V)
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Trig/Tx} pour 
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Echo/Rx} pour
-
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} 
+                \item $\bullet$ \textbf{GPIO n°20} relie le buzzer a la Raspberry au pin de la carte \textbf{+} 
+                \item $\bullet$ \textbf{GPIO n°39} relie le buzzer a la Raspberry au pin de la carte \textbf{-}
 
         \end{itemize}
         \vspace{5mm}
-
-        Le numero de GPIO suivant est valide pour un seul capteur, pours les autres capteurs, ils sont branchés sur les GPIO ..., ont le même pin de masse pour avoir une masse commune, et le même pin d'alimentation.
-        \vspace{5mm}
-
-	\begin{itemize}
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin \textbf{GND} pour avoir une masse commune.
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
-                \item $\bullet$ \textbf{GPIO n°} relie le capteur suiveur de ligne sur son pin. \textbf{}  
-	\end{itemize}
 
         \vspace{5mm}
 \subsection{explication des autres composants branchés}
@@ -65,15 +63,13 @@ De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin
         On utilise la formule \textbf{P = U x I} afin de déterminer la puissance totale de chaque composant
 
         \begin{itemize}
-                \item $\bullet$ \textbf{Les capteurs} ont besoin de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
-                \item $\bullet$ \textbf{La carte moteur} a besoind de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
-                \item $\bullet$ \textbf{Le buzzer} a besoind de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
-                \item $\bullet$ \textbf{L'écran LCD } a besoind de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
-                \item $\bullet$ \textbf{Le capteur à ultrason } a besoind de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
-                \item $\bullet$ \textbf{La LED } a besoind de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = }
+                \item $\bullet$ \textbf{Les capteurs} ont besoin de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = 100 + 200 = 300 mW} (100 pour l'émission du signal de sortie et 200 pour la détection de la ligne)
+                \item $\bullet$ \textbf{La carte moteur} utilise pour fonctionner une puissance de \textbf{ P = 1.6 W } (lecture graphique fig 1 avec T = 25°C )
+                \item $\bullet$ \textbf{Le buzzer} a besoind de \textbf{3.3 volts et ? mA} pour fonctionner soit \textbf{ P = }
+                \item $\bullet$ \textbf{L'écran LCD } a besoind de \textbf{5 volts et 1.1 mA} pour fonctionner soit \textbf{ P = 5.5 mW}
+                \item $\bullet$ \textbf{Le capteur à ultrason } a besoind de \textbf{5 volts et 2 mA} pour fonctionner soit \textbf{ P = 10 mW}
+                \item $\bullet$ \textbf{La LED avec résistance intégrée } a en entrée \textbf{9 volts et ? mA} pour fonctionner soit \textbf{ P = }
         \end{itemize}
 
         
         On a donc une puissance totale de \textbf{P = }
-
-

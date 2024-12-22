@@ -13,6 +13,7 @@
 \usepackage{url}
 \usepackage{verbatim}
 \usepackage{xcolor}
+\usepackage{hyperref}
 
 \begin{document}
 
@@ -34,6 +35,9 @@
 \makeatletter
 \patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}
 \makeatother
+
+% modifie le package hyperref pour eviter les cadre de couleurs autours des hyperliens 
+\hypersetup{pdfborder=0 0 0}
 
 % page de garde
 \begin{titlepage}
@@ -90,6 +94,7 @@
 
 % Annexe
 %\input{Annexe/annexe.tex}
+\input{Annexe/references.tex}
 
 \end{document}
 

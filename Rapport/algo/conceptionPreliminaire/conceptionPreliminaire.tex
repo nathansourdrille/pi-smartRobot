@@ -9,11 +9,11 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 \begin{algorithme}
     \signaturefonction
         {creerLabyrinthe}
-        {caseDeDepart : {\naturelNonNul}, \\ 
-         caseDArrivee : {\naturelNonNul}, \\ 
-         longueur : {\naturelNonNul}, \\ 
-         direction1 : {\direction}, direction2 : {\direction}, \\ 
-         listeChainee : liste<{\cdc}>}
+        {caseDEntree : {\naturelNonNul}, \\ 
+         caseDeSortie : {\naturelNonNul}, \\ 
+         largeurLabyrinthe : {\naturelNonNul}, \\ 
+         directionPorteEntree : {\direction}, directionPorteSortie : {\direction}, \\ 
+         liaisonsCases : liste<{\cdc}>}
         {\Labyrinthe}
 \end{algorithme}
 
@@ -31,14 +31,14 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
     \signatureprocedure
         {creerPassage}
         {\paramEntreeSortie{Laby : {\Labyrinthe}}, \\ 
-         \paramEntree{listeChainee : liste<{\cdc}>}}
+         \paramEntree{liaisonsCases : liste<{\cdc}>}}
 \end{algorithme}
 
 \begin{algorithme}
     \signatureprocedure
         {separationCases}
-        {\paramEntree{cdc : {\cdc}}, \\ 
-         \paramSortie{nn1 : {\naturelNonNul}, nn2 : {\naturelNonNul}}}
+        {\paramEntree{casesASeparer : {\cdc}}, \\ 
+         \paramSortie{case1 : {\naturelNonNul}, case2 : {\naturelNonNul}}}
 \end{algorithme}
 
 \begin{algorithme}
@@ -57,12 +57,9 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 
 % GESTION DU FICHIER
 \begin{algorithme}
-    \signaturefonction
+    \signatureprocedure
         {gestionDuFichier}
-        {chaine : {\cdc}}
-        {{\naturelNonNul}, \\ 
-         {\naturelNonNul}, {\naturelNonNul}, \\ 
-         liste<{\cdc}>, {\direction}, {\direction}}
+        {\paramEntree{nomFichier : {\cdc}}, \paramEntreeSortie{listeLiaisons : liste<{\cdc}}, \paramSortie{largeur : {\nnn}, caseEntree : {\nnn}, caseSortie : {\nnn}, directionPorteEntree : {\direction}, directionPorteSortie : {\direction}}}  \\ 
 \end{algorithme}
 
 % RESOLUTION
@@ -91,7 +88,7 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 \begin{algorithme}
     \signatureprocedure
         {trouverLesChemins}
-        {\paramEntree{labyrinthe : {\Labyrinthe}}, \\ 
+        {\paramEntree{laby : {\Labyrinthe}}, \\ 
          \paramEntreeSortie{cheminCourant : Pile<{\naturelNonNul}>, \\ 
          cheminsPossibles : Ensemble<Pile<{\naturelNonNul}>}}
 \end{algorithme}		
@@ -129,17 +126,17 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 \begin{algorithme}
     \signaturefonction
         {comparaisonChemins}
-        {lesPiles : Ensemble<Pile<{\naturelNonNul}> >}
+        {cheminsPossibles : Ensemble<Pile<{\naturelNonNul}> >}
         {Pile<{\naturelNonNul}>}
 \end{algorithme}
 
 % CONVERSION CASES EN CASES ET DIRECTIONS
 \begin{algorithme}
-    \signatureprocedure
-        {conversionCasesEtDirectionEnOrdre}
-        {\paramEntree{listeCaseEtDirection : liste<{caseEtDirection}>}, \\ 
-         \paramEntree{Laby : {\Labyrinthe}}, \\ 
-         \paramSortie{listeOrdre : liste<{ordre}>}}
+    \signaturefonction
+        {conversionCasesEnCasesEtDirections}
+        {Laby : {\Labyrinthe}, \\ 
+         p : Pile<{\naturelNonNul}>}
+        {liste<{caseEtDirection}}
 \end{algorithme}
 
 \begin{algorithme}
@@ -152,11 +149,26 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 % CONVERSION CASES ET DIRECTIONS EN ORDRE
 \begin{algorithme}
     \signaturefonction
+        {conversionCasesEtDirectionsEnOrdres}
+        {Laby : {\Labyrinthe}, \\ 
+         casesDirections: liste<{caseEtDirection}}
+        {liste<{ordres}}
+\end{algorithme}
+
+\begin{algorithme}
+    \signaturefonction
+        {directionEntreeEtSortie}
+        {Laby : {\Labyrinthe}}
+        {\direction, \direction}
+\end{algorithme}
+
+\begin{algorithme}
+    \signaturefonction
         {choixOrdre}
         {Laby : {\Labyrinthe}, \\ 
-         dir1 : {\direction}, dir2 : {\direction}, \\ 
-         nnn : {\naturelNonNul}, \\ 
-         liste : liste<{ordre}>}
+         directionCasePrecedente : {\direction}, directionCaseActuelle : {\direction}, \\ 
+         caseActuelle : {\naturelNonNul}, \\ 
+         ordres : liste<{ordre}>}
         {\direction, \direction}
 \end{algorithme}
 
@@ -171,6 +183,13 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
 \begin{algorithme}
     \signaturefonction
         {positionPorteEnDirection}
-        {direction : {\direction}}
+        {d : {\direction}}
         {\direction}
+\end{algorithme}
+
+% AUTRE 
+\begin{algorithme}
+    \signatureprocedure
+        {afficherListeOrdre}
+        {\paramEntree{ordres: liste<{ordre}}}
 \end{algorithme}

@@ -5,154 +5,179 @@
 Cette partie répertorie les signatures des principaux algorithmes nécessaires à la résolution du problème du labyrinthe.
 \vspace{0.5mm}
 
+% CREER LABYRINTHE
 \begin{algorithme}
-	\signaturefonction
-		{caseDeSortie}
-		{Laby : {\Labyrinthe}}
-		{\naturelNonNul}
+    \signaturefonction
+        {creerLabyrinthe}
+        {caseDeDepart : {\naturelNonNul}, \\ 
+         caseDArrivee : {\naturelNonNul}, \\ 
+         longueur : {\naturelNonNul}, \\ 
+         direction1 : {\direction}, direction2 : {\direction}, \\ 
+         listeChainee : liste<{\cdc}>}
+        {\Labyrinthe}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{caseDEntree}
-		{Laby : {\Labyrinthe}}
-		{\naturelNonNul}
+    \signaturefonction
+        {labyrinthe}
+        {longueur : {\naturelNonNul}, \\ 
+         caseDeDepart : {\naturelNonNul}, \\ 
+         caseDeFin : {\naturelNonNul}, \\ 
+         direction1 : {\direction}, direction2 : {\direction}}
+        {\Labyrinthe}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{directionsPossible}
-		{Laby : {\Labyrinthe} , case : {\naturelNonNul}}
-		{Direction}
+    \signatureprocedure
+        {creerPassage}
+        {\paramEntreeSortie{Laby : {\Labyrinthe}}, \\ 
+         \paramEntree{listeChainee : liste<{\cdc}>}}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{resolution}
-		{Laby : {\Labyrinthe}}
-		{liste <ordres>}
+    \signatureprocedure
+        {separationCases}
+        {\paramEntree{cdc : {\cdc}}, \\ 
+         \paramSortie{nn1 : {\naturelNonNul}, nn2 : {\naturelNonNul}}}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{conversionCasesEnOrdres}
-		{pile : Pile<{\naturelNonNul}>}\\
-		{liste <ordres>}
+    \signatureprocedure
+        {casserMur}
+        {\paramEntreeSortie{Laby : {\Labyrinthe}}, \\ 
+         \paramEntree{case1 : {\naturelNonNul}, case2 : {\naturelNonNul}}}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{trouverChemin}
-		{Laby : {\Labyrinthe}}
-		{liste <{Direction}>}
+    \signatureprocedure
+        {creerLien}
+        {\paramEntreeSortie{matrice : {MatriceDAdjacence}}, \\ 
+         \paramSortie{nn1 : {\naturelNonNul}, nn2 : {\naturelNonNul}}}
+\end{algorithme}
+
+% GESTION DU FICHIER
+\begin{algorithme}
+    \signaturefonction
+        {gestionDuFichier}
+        {chaine : {\cdc}}
+        {{\naturelNonNul}, \\ 
+         {\naturelNonNul}, {\naturelNonNul}, \\ 
+         liste<{\cdc}>, {\direction}, {\direction}}
+\end{algorithme}
+
+% RESOLUTION
+\begin{algorithme}
+    \signaturefonction
+        {resolution}
+        {Laby : {\Labyrinthe}}
+        {liste<{ordre}>}
+\end{algorithme}
+
+% TROUVER PLUS COURT CHEMIN
+\begin{algorithme}
+    \signaturefonction
+        {trouverPlusCourtChemin}
+        {Laby : {\Labyrinthe}}
+        {pile<{\naturelNonNul}>}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{caseDestination}
- 		{Laby : {\Labyrinthe}, caseActuelle : \\{\naturelNonNul} , directionEnvisagee : {Direction}}
-        {\naturelNonNul}
+    \signaturefonction
+        {caseDEntree}
+        {Laby : {\Labyrinthe}}
+        {caseEtDirection}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{analyseFichier}
-		{Fichier : txt}
-		{{\naturelNonNul}, \\{\naturelNonNul}, {\naturelNonNul}, liste<{\cdc}>}
+    \signatureprocedure
+        {trouverLesChemins}
+        {\paramEntree{labyrinthe : {\Labyrinthe}}, \\ 
+         \paramEntreeSortie{cheminCourant : Pile<{\naturelNonNul}>, \\ 
+         cheminsPossibles : Ensemble<Pile<{\naturelNonNul}>}}
+\end{algorithme}		
+
+\begin{algorithme}
+    \signaturefonction
+        {copiePile}
+        {pile : Pile<{\naturelNonNul}>}
+        {Pile<{\naturelNonNul}>}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{labyrinthe}
-		{longueur : {\naturelNonNul}, caseDeDepart : \\{\naturelNonNul}, caseDeFin : {\naturelNonNul}}
-		{\Labyrinthe}
+    \signaturefonction
+        {caseDeSortie}
+        {Laby : {\Labyrinthe}}
+        {caseEtDirection}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{estCaseAccessible}
-		{caseDeDepart : {\naturelNonNul}, \\caseDArrivee : {\naturelNonNul}, Laby : {\Labyrinthe}}
-		{\booleen}
+    \signaturefonction
+        {casesAccessibles}
+        {uneCase : {\naturelNonNul}, \\ 
+         Laby : {\Labyrinthe}}
+        {lesVoisins : Ensemble<{\naturelNonNul}>}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{creerLabyrinthe}
-		{caseDeDepart : {\naturelNonNul}, \\caseDArrivee : {\naturelNonNul}, longueur: {\naturelNonNul}, \\listeChainee : liste<{\cdc}>}
-		{\Labyrinthe}
+    \signaturefonction
+        {obtenirLiens}
+        {uneCase : {\naturelNonNul}, \\ 
+         matrice : {MatriceDAdjacence}}
+        {lesVoisins : Liste<{\naturelNonNul}>}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{estVide}
-		{pile : Pile<{\naturelNonNul}>}
-		{\booleen}
+    \signaturefonction
+        {comparaisonChemins}
+        {lesPiles : Ensemble<Pile<{\naturelNonNul}> >}
+        {Pile<{\naturelNonNul}>}
+\end{algorithme}
+
+% CONVERSION CASES EN CASES ET DIRECTIONS
+\begin{algorithme}
+    \signatureprocedure
+        {conversionCasesEtDirectionEnOrdre}
+        {\paramEntree{listeCaseEtDirection : liste<{caseEtDirection}>}, \\ 
+         \paramEntree{Laby : {\Labyrinthe}}, \\ 
+         \paramSortie{listeOrdre : liste<{ordre}>}}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{pile}
-		{}
-		{Pile<{\naturelNonNul}>}
+    \signaturefonction
+        {directionEntreeEtSortie}
+        {Laby : {\Labyrinthe}}
+        {\direction, \direction}
+\end{algorithme}
+
+% CONVERSION CASES ET DIRECTIONS EN ORDRE
+\begin{algorithme}
+    \signaturefonction
+        {choixOrdre}
+        {Laby : {\Labyrinthe}, \\ 
+         dir1 : {\direction}, dir2 : {\direction}, \\ 
+         nnn : {\naturelNonNul}, \\ 
+         liste : liste<{ordre}>}
+        {\direction, \direction}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{caseEstPresenteDansLaPile}
-		{pileCase : Pile<{\naturelNonNul}>, pile : Pile<{\naturelNonNul}>}
-		{\booleen}
+    \signaturefonction
+        {directionsPossibles}
+        {Laby : {\Labyrinthe}, \\ 
+         nnn : {\naturelNonNul}}
+        {Ensemble<{\direction}>}
 \end{algorithme}
 
 \begin{algorithme}
-	\signaturefonction
-		{comparaisonChemins}
-		{lesPiles : Ensemble<Pile<\\{\naturelNonNul}> >}
-		{Pile<{\naturelNonNul}>}
+    \signaturefonction
+        {positionPorteEnDirection}
+        {direction : {\direction}}
+        {\direction}
 \end{algorithme}
 
-\begin{algorithme}
-	\signaturefonction
-		{longueur}
-		{pile : <Pile<{\naturelNonNul}> >}\\
-		{\naturelNonNul}
-\end{algorithme}
 
-\begin{algorithme}
-	\signatureprocedure
-		{creerPassage}
-		{\paramEntreeSortie{Laby : {\Labyrinthe}}, \paramEntree{listeChaine : liste<{\cdc}>}}
-\end{algorithme}
 
-\begin{algorithme}
-	\signatureprocedure
-		{casserMur}
-		{\paramEntreeSortie{Laby : {\Labyrinthe}}, \paramEntree{case1 : \\{\naturelNonNul} , case2 : {\naturelNonNul}}}
-\end{algorithme}
 
-\begin{algorithme}
-	\signatureprocedure
-		{empiler}
-		{\paramEntreeSortie{pile : Pile<{\naturelNonNul}>}, 
-        \paramEntree{case : {\naturelNonNul}}}
-\end{algorithme}
 
-\begin{algorithme}
-	\signatureprocedure
-		{depiler}
-		{\paramEntreeSortie{pile : Pile<{\naturelNonNul}}> , 
-        \paramEntree{case: {\naturelNonNul}}}
-\end{algorithme}
 
-\begin{algorithme}
-	\signaturefonction
-		{casesAccessibles}
-		{uneCase : {\naturelNonNul}}
-		{lesVoisins : Liste<{\naturelNonNul}>}
-\end{algorithme}
-
-\begin{algorithme}
-	\signatureprocedure
-		{trouverLesChemins}
-		{\paramEntree {labyrinthe : {\Labyrinthe}}, \paramEntreeSortie \\{cheminCourant : Pile<{\naturelNonNul}>, cheminsPossibles : Ensemble<Pile<{\naturelNonNul}>>}}
-\end{algorithme}
 

@@ -26,12 +26,16 @@ Notre volonté consiste à implanter l'algorithme de manière simple. Pour cela,
 Les espaces de nommages sont primordiales lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Alors, nous avons définis les conventions suivantes : 
 
 \begin{itemize}
-        \item {Les espaces de nommages sont primordiales lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Alors, nous avons définis les conventions suivantes :} \item chaque type commence par une lettre majuscule, et les nouveaux mots en majuscule ex: ListeDOrdre. chaque type est préfixé de ces initales ex: LDO_ListeDOrdre
-\item les fonctions/ procédures sont toujours préfixés du type qu'elles manipulent. elles commencent toutes par une minuscule et les nouveaux mots en majuscule ex: initilisationLabyrinthe
-\item les variables sont tjrs en minuscule, majuscule a chaque nouveau mot
-\item ouverture d'une accolade sur la meme ligne que l'instruction dont elle dépend, fermeture de l'accolade: sur la ligne suivante de l'instruction
-\item indentation a chaque entrée de boucle, ou a chaque condition
+    \item Les espaces de nommage sont primordiaux lors de l'écriture collaborative d'algorithmes afin de garder un code clair et harmonieux. Pour cela, nous avons défini les conventions suivantes :
+    \begin{itemize}
+        \item Chaque type commence par une lettre majuscule, avec chaque nouveau mot également en majuscule. Exemple : \texttt{ListeDOrdre}. Chaque type est préfixé par ses initiales. Exemple : \texttt{LDO\_ListeDOrdre}.
+        \item Les fonctions et procédures sont toujours préfixées par le type qu'elles manipulent. Elles commencent toutes par une minuscule, avec chaque nouveau mot en majuscule. Exemple : \texttt{initialisationLabyrinthe}.
+        \item Les variables sont toujours écrites en minuscules, avec une majuscule pour chaque nouveau mot. Exemple : \texttt{positionActuelle}.
+        \item L'ouverture d'une accolade se fait sur la même ligne que l'instruction dont elle dépend, et la fermeture de l'accolade est sur une nouvelle ligne.
+        \item Une indentation est ajoutée à chaque entrée dans une boucle ou une condition.
+    \end{itemize}
 \end{itemize}
+
 
 
 \section{Conception détaillée des fonctions principales}
@@ -64,7 +68,7 @@ Comme nous utilisons de nombreux types, il est préférable de présenter les .h
 
 \subsection{Les .c principaux}
 Ci-dessous sont présentés les .c associés aux interfaces précédentes. Veuillez retrouvez les .c liés aux types en Annexe.
-\lstinputlisting[language=C]{../Programme/src/Labyrinthe/main.c}
+\lstinputlisting[language=C]{../Programme/src/Labyrinthe/solution.c}
 \lstinputlisting[language=C]{../Programme/src/Labyrinthe/trouverLesOrdres.c}
 \lstinputlisting[language=C]{../Programme/src/Labyrinthe/traitementLabyrinthe.c}
 \lstinputlisting[language=C]{../Programme/src/Labyrinthe/trouverChemin.c}
@@ -80,13 +84,10 @@ Ci-dessous sont présentés les .c associés aux interfaces précédentes. Veuil
 
 \section{Tests d'intégrations}
 \subsection{Partie algorithmique}
-Dylan et Louis:
-tests des fonctions de la sortie du labyrinthe: on donne le fichier du labyrinthe à notre programme et on regarde si chaque partie du programme fonctionne correctement et ressort ce qu'on veut.
-Cela a permis de comprendre les erreurs, et de les corriger, que ce soit en utilisant l'outil de débugage ou en visualisant l'état du programme à différents moments. 
+Il s'agit de tester les fonctions de la sortie du labyrinthe. Pour cela, on donne le fichier du labyrinthe à notre programme, on vérifie si chaque partie du programme donne le résultat attendu puis on ressort ce qu'on veut.
+Cela permet de voir et comprendre les erreurs dui programme pour ainse les corriger, notamment en utilisant l'outil de débuggage permettant de s''arrêter à divers moments de l'exécution.
 \vspace{2mm}
 
 \subsection{Partie électronique}
-on à testé chaque composant un à un pour vérifier leur fonctionnement
-on a vérifier les fonctions independantes a chaque capteur/ moteurs ... 
-finalement, on a essayé de regrouper ensemble toutes les fonctions puis avons testé de faire sortir le robot du labyrinthe (on appliquait les changements nécessaires à sa sortie)
+Il s'agit de tester chaque composant un à un, de manière indépendante, pour vérifier leur fonctionnement. On test ensuite les différentes fonctions. Dès lors, on corrige chaque problème rencontré. Finalement, on regroupe  ensemble toutes les fonctions puis on tente de faire sortir le robot du labyrinthe, c'est la phase de test.
 

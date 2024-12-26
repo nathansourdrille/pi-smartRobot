@@ -2,48 +2,48 @@
 \subsection{explication des différents composants utilisés}
 La Raspberry est relié à différents composants utilisé sur le robot :    
 	\begin{itemize}
-        \item $\bullet$ \textbf{capteur à ultrason} qui permet de détecter les potentiels obstacles devant
-        \item $\bullet$ \textbf{4 capteurs suiveurs de ligne} qui permet au robot de suivre la ligne en détectant la ligne noire 
-        \item $\bullet$ \textbf{2 moteurs} pour permettre au robot de se déplacer 
-        \item $\bullet$ \textbf{une carte moteur  } pour controler les moteurs  
-        \item $\bullet$ \textbf{un écran LCD} pour permettre l'affichage des commandes du robot en cours d'exécution 
-        \item $\bullet$ \textbf{un buzzer} pour émettre un son lors des arrets d'urgences
-        \item $\bullet$ \textbf{une batterie } pour alimenter en électricité la Raspberry
-        \item $\bullet$ \textbf{2 piles } pour alimenter les moteurs en électricité 
-        \item $\bullet$ \textbf{un bouton } pour ouvrir ou fermer le circuit électrique 
-	\item $\bullet$ \textbf{une LED } pour savoir si la batterie a encore des piles
+        \item $\bullet$ \textbf{capteur à ultrason} permet de détecter les potentiels obstacles se plaçant devant le robot.
+        \item $\bullet$ \textbf{4 capteurs suiveurs de ligne} permet au robot de suivre la ligne noir en la détectant continuellement.
+        \item $\bullet$ \textbf{2 moteurs} permet au robot de se déplacer.
+        \item $\bullet$ \textbf{une carte moteur  } permet le contrôle des moteurs.  
+        \item $\bullet$ \textbf{un écran LCD} permet l'affichage des commandes du robot en cours d'exécution.
+        \item $\bullet$ \textbf{un buzzer} permet d'émettre un son lors de l'arrêt d'urgence.
+        \item $\bullet$ \textbf{une batterie } permet d'alimenter en électricité la Raspberry.
+        \item $\bullet$ \textbf{2 piles } permet d'alimenter les moteurs en électricité.
+        \item $\bullet$ \textbf{un bouton } permet d'ouvrir ou fermer le circuit électrique et ainsi démarrer les moteurs.
+	\item $\bullet$ \textbf{une LED } permet d'indiquer l'état de charge de la batterie.
         \end{itemize} 
 \vspace{5mm}
   
-La batterie est reliée à la Raspberry pour l'alimenter en électricité, ce qui permet à celle-ci d'exécuter le programme permettant le déplacement du robot.
-De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin de recevoir ou d'émettre des signaux.
+La batterie est reliée à la carte Raspberry pour l'alimenter en électricité, ce qui permet à celle-ci d'exécuter le programme permettant le déplacement du robot.
+De plus, la carte Raspberry est reliée, via les GPIOs, aux différents composants afin de recevoir ou d'émettre des signaux.
 \subsection{explication des différents GPIO utilisés}
 	\begin{itemize}
-                \item $\bullet$ \textbf{GPIO n°19} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour savoir si on active ou non le moteur 1.
-                \item $\bullet$ \textbf{GPIO n°12} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour savoir si on active ou non le moteur 2.
+                \item $\bullet$ \textbf{GPIO n°19} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN1} pour indiquer ou non l'activation du moteur 1.
+                \item $\bullet$ \textbf{GPIO n°12} relie la carte moteur à la Raspberry au pin carte moteur \textbf{EN2} pour indiquer ou non l'activation du moteur 2.
                 \item $\bullet$ \textbf{GPIO n°39} relie la carte moteur à la Raspberry au pin carte moteur \textbf{GRD} pour avoir une masse commune.
-                \item $\bullet$ \textbf{GPIO n°2} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (+3.3V).
+                \item $\bullet$ \textbf{GPIO n°2} relie la carte moteur à la Raspberry au pin carte moteur \textbf{VCC} pour alimenter la carte en énergie (tension de +3.3V).
 
-                \item $\bullet$ \textbf{GPIO n°17 - n°4} (17 pour avancer 4 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir le sens de rotation du moteur 1.
-                \item $\bullet$ \textbf{GPIO n°27 - n°9} (27 pour avancer 9 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur \textbf{} pour définir le sens de rotation du moteur 2.
+                \item $\bullet$ \textbf{GPIO n°17 - n°4} (17 pour avancer, 4 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur pour définir le sens de rotation du moteur 1.
+                \item $\bullet$ \textbf{GPIO n°27 - n°9} (27 pour avancer, 9 pour reculer) relie la carte moteur à la Raspberry au pin carte moteur pour définir le sens de rotation du moteur 2.
 
                 \item $\bullet$ \textbf{GPIO n°3} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SDA} pour la communiquation entre les 2 éléments (I2C).
                 \item $\bullet$ \textbf{GPIO n°5} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{SCL} pour la communiquation entre les 2 éléments (I2C).
                 \item $\bullet$ \textbf{GPIO n°39} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{GND} pour avoir une masse commune.
                 \item $\bullet$ \textbf{GPIO n°2} relie la carte de l'écran LCD à la Raspberry au pin de la carte LCD \textbf{VCC} pour alimenter en électricité l'écran et la carte LCD.
 
-                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} pour avoir une masse commune 
-                \item $\bullet$ \textbf{GPIO n°2} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{VCC} pour alimenter la carte en électricité (+3.3V)
-                \item $\bullet$ \textbf{GPIO n°24} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Trig/Tx} pour 
-                \item $\bullet$ \textbf{GPIO n°23} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Echo/Rx} pour
-                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND}
+                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND} pour avoir une masse commune.
+                \item $\bullet$ \textbf{GPIO n°2} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{VCC} pour alimenter la carte en électricité (+3.3V).
+                \item $\bullet$ \textbf{GPIO n°24} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Trig/Tx} pour .
+                \item $\bullet$ \textbf{GPIO n°23} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{Echo/Rx} pour .
+                \item $\bullet$ \textbf{GPIO n°39} relie le capteur a ultrason a la Raspberry au pin de la carte \textbf{GND}.
                 
-                \item $\bullet$ \textbf{GPIO n°5-n°13-n°26-n°6} (capteur Avant,capteur Droite ,capteur Gauche ,capteur Arrière ) relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}
-                \item $\bullet$ \textbf{GPIO n°39} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}
-                \item $\bullet$ \textbf{GPIO n°2} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{VCC}
+                \item $\bullet$ \textbf{GPIO n°5-n°13-n°26-n°6} (capteur Avant,capteur Droite ,capteur Gauche ,capteur Arrière ) relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}.
+                \item $\bullet$ \textbf{GPIO n°39} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{GND}.
+                \item $\bullet$ \textbf{GPIO n°2} relie le suiveur de ligne a la Raspberry au pin de la carte \textbf{VCC}.
 
-                \item $\bullet$ \textbf{GPIO n°20} relie le buzzer a la Raspberry au pin de la carte \textbf{+} 
-                \item $\bullet$ \textbf{GPIO n°39} relie le buzzer a la Raspberry au pin de la carte \textbf{-}
+                \item $\bullet$ \textbf{GPIO n°20} relie le buzzer a la Raspberry au pin de la carte \textbf{+}.
+                \item $\bullet$ \textbf{GPIO n°39} relie le buzzer a la Raspberry au pin de la carte \textbf{-}.
 
         \end{itemize}
         \vspace{5mm}
@@ -51,9 +51,9 @@ De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin
         \vspace{5mm}
 \subsection{explication des autres composants branchés}
 
-        La \textbf{LED} est branchée au circuit en parallèle avec une résistance de $\Omega$. 
-        \textbf{Un bouton} (on/off) a été rajouté entre les piles et le moteur pour permettre la désactivation des moteurs et éviter le déchargement des piles lorsque le robot ne fonctionne pas.
-        \textbf{L'écran LCD} est relié à la carte LCD en faisant correspondre les pins, il en vas de même pour les moteurs et la carte moteur.
+        La \textbf{LED} est branchée au circuit en parallèle. C'est un LED avec résistance directement intégrée, sans danger pour le circuit électronique. 
+        \textbf{Un bouton} (on/off) a été rajouté entre les piles et le moteur pour permettre la désactivation des moteurs et éviter le déchargement des piles lorsque le robot n'est pas en fonctionnement.
+        \textbf{L'écran LCD} est relié à la carte LCD en faisant correspondre les pins, de-même pour les moteurs et la carte moteur.
 
 \subsection{Réalisation du bilan énergétique au niveau de la Raspberry}
 

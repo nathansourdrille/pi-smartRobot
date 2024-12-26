@@ -1,6 +1,6 @@
 \chapter{Principe de fonctionnement du robot}
 
-Dans ce chapitre, nous vous partageons le premier principe de fonctionnement du robot qui a été retenue par l'équipe. Avant de vous la présenter, rappelons les objectifs du robot:
+Dans ce chapitre, nous vous partageons le premier principe de fonctionnement du robot qui a été retenu par l'équipe. Rappelons d'abords les différentes capacités à intégrer au robot:
 \vspace{1mm}
 \begin{itemize}
         \item \underline{fonctionner de manière autonome:} le robot doit fonctionner de manière autonome, c'est à dire qu'une fois le script bash lancé, il exécute le code implémenté de a à z.
@@ -18,7 +18,7 @@ Dans ce chapitre, nous vous partageons le premier principe de fonctionnement du 
 \vspace{1mm}
 
 \begin{itemize}
-        \item \underline{aller vite:} les choix effectués lors du placement des capteurs et de l'implémentation du code du robot ont une influence sur la vitesse du robot dans le parcours du labyrinthe.
+        \item \underline{aller vite:} les choix effectués lors du placement des capteurs et de l'implémentation du code du robot ont une influence sur la vitesse du robot dans le parcours du labyrinthe. L'objectif est d'être le groupe le plus rapide à sortir du labyrinthe.
 \end{itemize}
 \vspace{1mm}
 
@@ -57,10 +57,10 @@ A l'aube du projet, nous avons organiser une réflexion commune sur la méthode 
 \begin{itemize}
     \item \textbf{Principe de parcours: lignes droites et virages}
     \begin{itemize}
-    	\item \textbf{les lignes droites:} Le robot ne peut pas avancer de manière parfaitement droite sur la ligne, il va connaître des écarts de trajectoire qui vont faire que le capteur central ne va plus détecter la ligne. Si cela arrive, il est nécessaire de recentrer le robot sur la ligne. En cela, dès qu'un des deux capteurs latéraux détecte la ligne, le robot se recentre. L'objectif étant qu'il ne diverge pas n'importe ou et surtout qu'il arrive dans une intersection/ un virage le plus droit possible afin de détecter l'intersection/ le virage efficacement.
+    	\item \textbf{les lignes droites:} Le robot ne peut pas avancer de manière parfaitement droite sur la ligne, il va connaître des écarts de trajectoire qui vont faire que le capteur central ne va plus détecter la ligne. Si cela arrive, il est nécessaire de recentrer le robot sur la ligne. En cela, dès qu'un des deux capteurs latéraux détecte la ligne, le robot se recentre. L'objectif étant qu'il ne diverge pas n'importe ou et surtout qu'il arrive dans une intersection/ un virage le plus droit possible afin de détecter l'intersection/ le virage suivant efficacement.
     	\vspace{1mm}
     	\item \textbf {les virages:} Le robot a pour objectif de sortir du labyrinthe le plus rapidement possible. En cela, nous avons opté pour une prise de virage dans laquelle le robot reste en mouvement lors de la détection du virage/ de l'intersection. \\ Prenons l'exemple d'un virage à gauche: \\ 
-Le capteur gauche détecte une ligne. Le robot continue d'avancer tout en tournant vers la gauche (il à une trajectoire de courbe). Dès lors, le capteur arrière va perdre le contact d'une ligne. Lorsque le capteur arrière détecte une nouvelle ligne, c'est qu'il s'agit de la ligne détectée par le capteur gauche. Alors, le robot s'arrête et effectue une rotation vers la gauche afin que le capteur avant central détecte cette ligne. Cela signifie alors que le robot s'est remis droit. \\ L'avantage de cette méthode est que le robot continue d'avancer lors de la détection d'une ligne donc lorsque qu'il va s'arrêter pour pivoter, la rotation sera inférieure à 45° donc plus rapide qu'une rotation à 90°, ce qui permet un gain de temps. \\ 
-Cependant, si le labyrinthe ne permet pas cette manoeuvre à certains endroits (par exemple une succession de deux virages à gauche), nous utilisons une rotation classique de 90° lors de la détection du virage.
+Le capteur gauche détecte une ligne. Le robot continue d'avancer tout en tournant vers la gauche (il a une trajectoire de courbe). Dès lors, le capteur arrière va perdre le contact d'une ligne. Lorsque le capteur arrière détecte une nouvelle ligne, c'est qu'il s'agit de la ligne détectée par le capteur gauche. Alors, le robot s'arrête et effectue une rotation vers la gauche jusqu'à ce que le capteur avant central détecte cette ligne. Cela signifie alors que le robot s'est remis droit. \\ L'avantage de cette méthode est que le robot continue d'avancer lors de la détection d'une ligne donc lorsque qu'il va s'arrêter pour pivoter, la rotation sera inférieure à 45° donc plus rapide qu'une rotation à 90°, ce qui permet un gain de temps. \\ 
+D'ailleurs, si le labyrinthe ne permet pas cette manoeuvre à certains endroits (par exemple une succession de deux virages à gauche), nous avions pensé à implementer une rotation classique de 90° lors de la détection du virage. Cependant, les tests et notamment le labyrinthe à résoudre le jour de la soutenance ont montré que le robot gérait parfaitement une succession de plusieurs virages, donc nous n'avons pas eu besoin d'avoir recourt à ce type de virage.
     \end{itemize}
 \end{itemize}

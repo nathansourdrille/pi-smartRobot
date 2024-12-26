@@ -57,19 +57,20 @@ De plus, la Raspberry est reliée, via les GPIO, aux différents composants afin
 
 \subsection{Réalisation du bilan énergétique au niveau de la Raspberry}
 
-        Selon la documentation de la Raspberry, nous savont que chaque pin peut délivrer jusqu'à \textbf{ mA} et \textbf{ V}. Au total on ne doit pas dépasser \textbf{ mA} et \textbf{ V} sur l'ensemble des pins de la Raspberry.
+        Selon la documentation de la Raspberry, nous savont que chaque pin peut délivrer jusqu'à \textbf{3mA/GPIO} et \textbf{5 V max}. Au total on ne doit pas dépasser \textbf{120 mA} et \textbf{5 V}. On a donc une puissance max de sortie côté GPIO de \textbf{396mW}
         \vspace{5mm}
         Détail de la consommation énergétique en prenant le pire des cas : chaque capteur est alimenté et transmet des données (carte moteur comprise même si les moteurs ne sont pas en fonctionnement).
-        On utilise la formule \textbf{P = U x I} afin de déterminer la puissance totale de chaque composant
+        On utilise la formule \textbf{P = U $\times$ I} afin de déterminer la puissance totale de chaque composant
 
         \begin{itemize}
-                \item $\bullet$ \textbf{Les capteurs} ont besoin de \textbf{? volts et ? mA} pour fonctionner soit \textbf{ P = 100 + 200 = 300 mW} (100 pour l'émission du signal de sortie et 200 pour la détection de la ligne)
-                \item $\bullet$ \textbf{La carte moteur} utilise pour fonctionner une puissance de \textbf{ P = 1.6 W } (lecture graphique fig 1 avec T = 25°C )
-                \item $\bullet$ \textbf{Le buzzer} a besoind de \textbf{3.3 volts et ? mA} pour fonctionner soit \textbf{ P = }
+                \item $\bullet$ \textbf{Les capteurs} a besoin de \textbf{3.3 volts et 2.1 mA} pour fonctionner soit \textbf{ P = 2,1 $\times$ 3.3 $\times$ 4 = 27,72 mW} 
+                \item $\bullet$ \textbf{La carte moteur} utilise pour fonctionner une puissance de \textbf{ P = 1.6 W côté moteur et P = 5 $\times$ 16 = 80mW côté RPI} (on néglige la liaison sur les pins PWM qui fonctionnent en micro ampère donc ont une puissance négligeable)
+                \item $\bullet$ \textbf{Le buzzer} a besoind d'une puissance de \textbf{ P = 33 mW} (consomation de 10mA)
                 \item $\bullet$ \textbf{L'écran LCD } a besoind de \textbf{5 volts et 1.1 mA} pour fonctionner soit \textbf{ P = 5.5 mW}
                 \item $\bullet$ \textbf{Le capteur à ultrason } a besoind de \textbf{5 volts et 2 mA} pour fonctionner soit \textbf{ P = 10 mW}
-                \item $\bullet$ \textbf{La LED avec résistance intégrée } a en entrée \textbf{9 volts et ? mA} pour fonctionner soit \textbf{ P = }
+                \item $\bullet$ \textbf{La LED avec résistance intégrée } utilise une puissance de \textbf{ P = 10 mA } (le constructeur sur le site en annexe n'a pas fourni d'information supplémentaires à ce sujet)
+                \item $\bullet$ \textbf{Les moteurs } est alimenté par \textbf{7.4 volts (3.7 $\times$ 2) et 150 mA} donc utilisent une puissance de \textbf{ P = 3.6W }
         \end{itemize}
 
         
-        On a donc une puissance totale de \textbf{P = }
+        On a donc une puissance totale de \textbf{P = 27,72 + 80 + 33 + 5.5 + 10 = 156.22mW} au niveau des pins GPIO et une puissance de \textbf{P = 3.6 + 1.6 = 5.2W} au niveau des piles pour alimenter le moteur. 

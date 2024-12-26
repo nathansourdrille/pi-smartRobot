@@ -25,6 +25,14 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
          caseDeFin : {\naturelNonNul}, \\ 
          direction1 : {\direction}, direction2 : {\direction}}
         {\Labyrinthe}
+    \remarque{
+        Préconditions : \\
+        caseDeDepart différent de caseDeFin : $caseDeDepart \neq caseDeFin$ \\[5pt]
+        caseDeDepart appartient à: \\
+        \quad $[|1, n|] \cup [|n^2 - n, n^2|] \cup \{k \in [|1, n|] \mid k \times n\} \cup \{k \in [|1, n|] \mid k \times n + 1\}$ \\[5pt]
+        caseDeFin appartient à: \\
+        \quad $[|1, n|] \cup [|n^2 - n, n^2|] \cup \{k \in [|1, n|] \mid k \times n\} \cup \{k \in [|1, n|] \mid k \times n + 1\}$.
+    }
 \end{algorithme}
 
 \begin{algorithme}
@@ -46,6 +54,10 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
         {casserMur}
         {\paramEntreeSortie{Laby : {\Labyrinthe}}, \\ 
          \paramEntree{case1 : {\naturelNonNul}, case2 : {\naturelNonNul}}}
+    \remarque{Préconditions:
+    case1 $\neq$ case2, 
+    case1 $\leq$ largeur(Laby)$^2$, 
+    case2 $\leq$ largeur(Laby)$^2$.}
 \end{algorithme}
 
 \begin{algorithme}
@@ -113,6 +125,8 @@ Cette partie répertorie les signatures des principaux algorithmes nécessaires 
         {uneCase : {\naturelNonNul}, \\ 
          Laby : {\Labyrinthe}}
         {lesVoisins : Ensemble<{\naturelNonNul}>}
+        \remarque{Préconditions:
+    uneCase $\leq$ largeur(Laby)$^2$}
 \end{algorithme}
 
 \begin{algorithme}

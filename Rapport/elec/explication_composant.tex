@@ -1,10 +1,26 @@
-\section{Explication des différents composants}
-    \subsection{explication du composant: Capteur a ultrason} 
+\section{Explication du fonctionnement des différents composants}
+    \subsection{Liste des différents composants utilisés}
+    La carte Raspberry est reliée à différents composants ci dessous :    
+	    \begin{itemize}
+            \item $\bullet$ \textbf{1 capteur à ultrason} permet de détecter les potentiels obstacles se plaçant devant le robot.
+            \item $\bullet$ \textbf{4 capteurs suiveurs de ligne} permettent au robot de suivre la ligne noir en la détectant continuellement.
+            \item $\bullet$ \textbf{2 moteurs} permettent au robot de se déplacer.
+            \item $\bullet$ \textbf{1 carte moteur  } permet le contrôle des moteurs.  
+            \item $\bullet$ \textbf{1 écran LCD} permet l'affichage des commandes du robot en cours d'exécution.
+            \item $\bullet$ \textbf{1 buzzer} permet d'émettre un son lors de l'arrêt d'urgence.
+            \item $\bullet$ \textbf{1 batterie } permet d'alimenter en électricité la carte Raspberry.
+            \item $\bullet$ \textbf{2 piles } permettent d'alimenter les moteurs en électricité.
+            \item $\bullet$ \textbf{1 bouton } permet d'ouvrir ou fermer le circuit électrique et ainsi démarrer les moteurs.
+            \item $\bullet$ \textbf{1 LED } permet d'indiquer l'état de charge de la batterie.
+        \end{itemize} 
+    \vspace{5mm}
+     
+    \subsection{Capteur a ultrason} 
 
-        Le capteur à ultrason envoie un signal sonore à l'aide d'un émetteur, puis le signal émis va percuter un obstacle et ainsi être réfléchi. Un capteur a ultrason faisant partie du dispositif va permettre de récupérer le signal réfléchi. Ainsi pour évaluer la distance entre l'objet et le capteur il suffit d'appliquer la formule suivante : \\ \\$\frac{360 \times temps}{2} = distance$ \\ \\Le temps (en seconde) et la distance (en mètre), permettent de déterminer à quelle distance se situe l'objet. Il ne reste ensuite plus qu'a programmer à partir de quel distance minimale le robot doit s'arrêter.
+        Le capteur à ultrason envoie un signal sonore à l'aide d'un émetteur, puis le signal émis va percuter un obstacle et ainsi être réfléchi. Un capteur a ultrason faisant partie du dispositif va permettre de récupérer le signal réfléchi. Ainsi pour évaluer la distance entre l'objet et le capteur il suffit d'appliquer la formule suivante : \\ \\$\frac{360 \times temps \times V_{son}}{2} = distance$ \\ \\Le temps (en seconde) et la distance (en mètre) et $V_{son}$ la vitesse du son dans l'air (344m/s), permettent de déterminer à quelle distance se situe l'objet. Il ne reste ensuite plus qu'a programmer à partir de quel distance minimale le robot doit s'arrêter.
 
 
-    \subsection{explication du composant: Capteur de ligne} 
+    \subsection{Capteur de ligne} 
 
         Le capteur de ligne permet de détecter une ligne sombre sur un fond clair et inversement. Ils sont calibrés grâce à un potentiomètre situé sur le capteur. Ces capteurs possèdent 2 modes de sortie:
         
@@ -15,36 +31,36 @@
         \vspace{5mm}
         \ \ \ Dans notre cas, nous avons utilisé le mode tout ou rien pour détecter une ligne. 
 
-    \subsection{explication du composant: bouton on/off}
+    \subsection{bouton on/off}
     
-        Le bouton on/off est branché en série sur le circuit, il sert d'interrupteur afin de ne pas alimenter les moteurs lorsque le robot n'est pas en fonctionnement. Cela permet d'économiser de la batterie. 
+        Le bouton on/off (activation manuelle) est branché en série sur le circuit, il sert d'interrupteur afin de ne pas alimenter les moteurs lorsque le robot n'est pas en fonctionnement. Cela permet d'économiser de la batterie. 
 
-    \subsection{explication du composant: LED}
+    \subsection{LED}
 
         La LED s'allume quand la valeur du courant qui circule à l'interieur est supérieure à un certain seuil défini en fonction de la couleur de la LED. Dans notre cas la LED est rouge donc elle nécessite une tension comprise entre 1.8V et 2.1V pour s'allumer. Au dessus de cette limite, le fil à l'intérieur de la diode fond donc cette dernière devient inutilisable. En dessous de cette limite, la LED ne s'allume pas (ou très peu) car elle agit comme une diode. 
 
-    \subsection{explication du composant: carte moteur}
+    \subsection{carte moteur}
 
         La carte moteur permet de controler les moteurs. Elle prend en entrée une alimentation externe et une tension définit par la formule suivante: \\ \\ $\frac{1024 \times vitesseMoteur}{100}$ \\ \\ La vitesse du moteur est en pourcentage (de 0 à 100). Ainsi grâce à cette formule, nous sommes capables de définir la vitesse de rotation du moteur, mais aussi d'activer ou de désactiver un moteur.
         
-    \subsection{explication du composant: buzzer}
+    \subsection{Buzzer}
 
-        Le buzzer émet un signal sonore lorsqu'il reçoit une tension en entrée. 
+        Le buzzer émet un signal sonore lorsqu'il reçoit une tension en entrée de 3.3V. 
 
-    \subsection{explication du composant: Ecran LCD}
+    \subsection{Ecran LCD}
 
         L'écran LCD possède différents pixels qu'il faut mettre à jour afin d'afficher le contenu voulu. Pour le mettre à jour, on utilise les ports SDA et SCL de l'écran pour communiquer avec la carte Raspberry.
     
-    \subsection{explication du composant: La carte Raspberry}
+    \subsection{La carte Raspberry}
 
         C'est la carte électronique principale du robot ayant un OS intégré (linux), elle est capable d'éxécuter des lignes de codes grâce à une barette de RAM et un processeur intégré. Elle possède en entrée des GPIOs qui permettent de contrôler des éléments externes comme le buzzer ou la carte moteur. Elle est alimentée via un câble USB-C et possède des ports pour brancher un écran, un clavier, une souris ... Une carte réseau est également intégrée, ce qui permet de contrôller la carte à distance via le protocole SSH. Le stockage est assérée via une carte micro-SD. 
         
-\textbf{Ci-dessous une vision simple du robot, pour saisir sa structure globale}
-\begin{figure}[htbp]
-    \centering
-    \caption{Schéma simplifié du robot}  
-    \includegraphics[width=0.9\textwidth]{imagesRapport/schema_simplifie_robot.pdf} 
-    \label{fig:analyse}
-\end{figure}
+        \textbf{Ci-dessous une vision simple du robot, pour saisir sa structure globale}
+        \begin{figure}[!h]
+            \center 
+            \includegraphics[width=0.9\linewidth]{imagesRapport/schema_simplifie_robot.pdf} 
+            \caption{Schéma simplifié du robot}  
+            \label{fig:analyse}
+        \end{figure}
     
     
